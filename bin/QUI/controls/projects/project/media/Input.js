@@ -21,6 +21,19 @@ define('controls/projects/project/media/Input', [
 
     const lg = 'quiqqer/core';
 
+    function getPreviewUrl(value, size) {
+        const params = new URLSearchParams(value.split('?')[1]);
+        const query = new URLSearchParams({
+            project: params.get('project'),
+            id: params.get('id'),
+            maxwidth: size,
+            maxheight: size,
+            quiadmin: 1
+        });
+
+        return URL_DIR + 'image.php?' + query;
+    }
+
     /**
      * @class controls/projects/Input
      *
@@ -172,16 +185,14 @@ define('controls/projects/project/media/Input', [
                             }
                         }).inject(document.body);
 
-                        let url = self.$Preview.getStyle('background');
-
-                        if (url.indexOf('__') !== -1) {
-                            let p = url.split('__');
-                            url = p[0] + '.' + p[1].split('.')[1];
-                        }
+                        const value = self.getValue();
+                        const background = value.includes('image.php')
+                            ? 'url("' + getPreviewUrl(value, size) + '") no-repeat'
+                            : self.$Preview.style.background;
 
                         new Element('div', {
                             styles: {
-                                background: url,
+                                background: background,
                                 backgroundSize: 'contain',
                                 backgroundPosition: 'center center',
                                 height: '100%',
@@ -376,15 +387,14 @@ define('controls/projects/project/media/Input', [
         $refreshPreview: function () {
             const value = this.$Input.value;
 
-            if (value === '' || value === '0') {
-                this.$Preview.setStyle('background', null);
-                this.$Preview.getElements('.qui-controls-project-media-input-preview-icon').destroy();
-                return;
-            }
-
+            this.$Preview.style.background = '';
             this.$Preview.getElements('.qui-controls-project-media-input-preview-icon').destroy();
             this.$Preview.getElements('.fa-spinner').destroy();
             this.$Preview.getElements('.fa-warning').destroy();
+
+            if (value === '' || value === '0') {
+                return;
+            }
 
             if (!value.match('image.php')) {
                 const Span = new Element('span', {
@@ -412,11 +422,14 @@ define('controls/projects/project/media/Input', [
             const self = this;
 
             Ajax.get([
-                'ajax_media_url_rewrited',
                 'ajax_media_url_getPath',
                 'ajax_media_url_getImageSize'
-            ], function (result, path, size) {
-                const previewUrl = (URL_DIR + result).replace('//', '/');
+            ], function (path, size) {
+                if (self.getValue() !== value) {
+                    return;
+                }
+
+                const previewUrl = getPreviewUrl(value, 30);
 
                 if (self.getAttribute('ratio_warning') && size.width !== size.height) {
                     new Element('span', {
@@ -438,27 +451,22 @@ define('controls/projects/project/media/Input', [
 
                 // load the image
                 require(['image!' + previewUrl], function () {
-                    MiniLoader.destroy();
+                    if (self.getValue() !== value) {
+                        return;
+                    }
 
+                    MiniLoader.destroy();
                     self.$Preview.setStyle(
                         'background',
                         'url(' + previewUrl + ') no-repeat center center'
                     );
                 }, function () {
-                    console.log('error at: ', previewUrl);
-                    self.$Preview
-                        .getElements('.fa-spinner')
-                        .removeClass('fa-spin')
-                        .removeClass('fa-spinner')
-                        .addClass('fa-warning');
+                    MiniLoader.classList.remove('fa-spin', 'fa-spinner');
+                    MiniLoader.classList.add('fa-warning');
                 });
 
             }, {
-                fileurl: value,
-                params: JSON.encode({
-                    height: 30,
-                    width: 30
-                })
+                fileurl: value
             });
         },
 
