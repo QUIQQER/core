@@ -16,11 +16,20 @@ use QUI\Verification\VerificationFactory;
 
 use function array_flip;
 use function array_merge;
+use function array_unique;
 use function class_exists;
 use function class_implements;
+use function filter_var;
+use function is_array;
 use function is_null;
+use function is_string;
+use function is_subclass_of;
+use function parse_url;
+use function preg_match;
 use function str_replace;
 use function strcmp;
+use function strtolower;
+use function strpbrk;
 use function time;
 use function trim;
 use function usort;
@@ -32,6 +41,15 @@ use function usort;
 class Handler
 {
     private const PASSWORD_RESET_MAIL_THROTTLE_SECONDS = 60;
+
+    private const LOGIN_CSP_DIRECTIVES = [
+        'script-src' => true,
+        'style-src' => true,
+        'connect-src' => true,
+        'frame-src' => true,
+        'img-src' => true,
+        'font-src' => true
+    ];
 
     /**
      * global instance
@@ -162,6 +180,76 @@ class Handler
         });
 
         return array_values($authenticators);
+    }
+
+    /**
+     * Collect CSP sources for all enabled frontend login steps.
+     *
+     * @return array<string, list<string>>
+     */
+    public function getFrontendLoginContentSecurityPolicySources(): array
+    {
+        $authenticators = $this->getGlobalFrontendAuthenticators();
+
+        if ((int)QUI::conf('auth_settings', 'secondary_frontend') !== 0) {
+            $authenticators = array_merge($authenticators, $this->getGlobalFrontendSecondaryAuthenticators());
+        }
+
+        $sourcesByDirective = [];
+
+        foreach (array_unique($authenticators) as $authenticator) {
+            if (!is_subclass_of($authenticator, LoginContentSecurityPolicyProviderInterface::class)) {
+                continue;
+            }
+
+            foreach ($authenticator::getLoginContentSecurityPolicySources() as $directive => $sources) {
+                if (!isset(self::LOGIN_CSP_DIRECTIVES[$directive]) || !is_array($sources)) {
+                    continue;
+                }
+
+                foreach ($sources as $source) {
+                    $source = self::normalizeLoginCspSource($source);
+
+                    if ($source !== null) {
+                        $sourcesByDirective[$directive][$source] = true;
+                    }
+                }
+            }
+        }
+
+        return array_map(array_keys(...), $sourcesByDirective);
+    }
+
+    private static function normalizeLoginCspSource(mixed $source): ?string
+    {
+        if (
+            !is_string($source)
+            || preg_match('/[^\x21-\x7e]/', $source) === 1
+            || strpbrk($source, "\\*;,\"'?#") !== false
+            || filter_var($source, FILTER_VALIDATE_URL) === false
+        ) {
+            return null;
+        }
+
+        $url = parse_url($source);
+
+        if (
+            !is_array($url)
+            || strtolower($url['scheme'] ?? '') !== 'https'
+            || !isset($url['host'])
+            || isset($url['user'])
+            || isset($url['pass'])
+        ) {
+            return null;
+        }
+
+        $port = $url['port'] ?? 443;
+
+        if ($port === 0) {
+            return null;
+        }
+
+        return 'https://' . strtolower($url['host']) . ($port === 443 ? '' : ':' . $port) . ($url['path'] ?? '');
     }
 
     /**
