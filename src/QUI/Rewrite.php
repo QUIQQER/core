@@ -1166,6 +1166,8 @@ class Rewrite
      * @param string $url - Bei manchen Error Codes muss eine URL übergeben werden (30*)
      *
      * Redirect responses terminate the request after the errorHeaderShowAfter event.
+     * For a 404, a handler of errorHeaderShowBefore may resolve the request with setSite();
+     * that site is delivered instead of the error site.
      *
      * @return boolean
      */
@@ -1184,10 +1186,18 @@ class Rewrite
             $code = Response::HTTP_MOVED_PERMANENTLY;
         }
 
+        $SiteBefore = $this->site;
+
         try {
             QUI::getEvents()->fireEvent('errorHeaderShowBefore', [$code, $url]);
         } catch (\Exception $e) {
             QUI\System\Log::writeException($e);
+        }
+
+        // A handler resolved the missing page itself (e.g. a permalink) via setSite():
+        // deliver that site with its regular status instead of the error site.
+        if ($code === Response::HTTP_NOT_FOUND && $this->site !== null && $this->site !== $SiteBefore) {
+            return true;
         }
 
         $Response = QUI::getGlobalResponse();
