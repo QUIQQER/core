@@ -504,12 +504,15 @@ define('controls/desktop/panels/XML', [
                 const Save = this.getButtonBar().getElement('save');
                 Save.setAttribute('textimage', 'fa fa-refresh fa-spin');
 
-                Ajax.post('ajax_settings_save', () => {
+                const finish = () => {
                     Save.setAttribute('textimage', 'fa fa-save');
                     this.Loader.hide();
-                }, {
+                };
+
+                Ajax.post('ajax_settings_save', finish, {
                     file: JSON.encode(this.$file),
-                    params: JSON.encode(this.$config)
+                    params: JSON.encode(this.$config),
+                    onError: finish
                 });
 
             }).catch(() => {
