@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiqqer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://www.quiqqer.com/docs/schemas/2.x/locale.xsd">
+<locales>
+    <groups name="quiqqer/core" datatype="js,php">
+        <locale name="panel.save.pending" context="administration">
+            <nl><![CDATA[Opslaan ...]]></nl>
+        </locale>
+        <locale name="panel.save.success" context="administration">
+            <nl><![CDATA[Opgeslagen]]></nl>
+        </locale>
+        <locale name="panel.save.error" context="administration">
+            <nl><![CDATA[Opslaan mislukt]]></nl>
+        </locale>
+        <locale name="panel.actions" context="administration">
+            <nl><![CDATA[Acties]]></nl>
+        </locale>
+        <locale name="panel.site.activate" context="administration">
+            <nl><![CDATA[Klik om de pagina te activeren.]]></nl>
+        </locale>
+        <locale name="panel.site.deactivate" context="administration">
+            <nl><![CDATA[Klik om de pagina uit te schakelen.]]></nl>
+        </locale>
+        <locale name="panel.user.activate" context="administration">
+            <nl><![CDATA[Klik om de gebruiker te activeren.]]></nl>
+        </locale>
+        <locale name="panel.user.deactivate" context="administration">
+            <nl><![CDATA[Klik om de gebruiker te deactiveren.]]></nl>
+        </locale>
+        <locale name="panel.group.activate" context="administration">
+            <nl><![CDATA[Klik om de groep te activeren.]]></nl>
+        </locale>
+        <locale name="panel.group.deactivate" context="administration">
+            <nl><![CDATA[Klik om de groep te deactiveren.]]></nl>
+        </locale>
+        <locale name="menu.search.title">
+            <nl><![CDATA[Zoeken]]></nl>
+        </locale>
+        <locale name="menu.search.sites.title">
+            <nl><![CDATA[Pagina’s zoeken]]></nl>
+        </locale>
+        <locale name="menu.search.users.title">
+            <nl><![CDATA[Gebruikers zoeken]]></nl>
+        </locale>
+        <locale name="menu.search.groups.title">
+            <nl><![CDATA[Zoeken in groepen]]></nl>
+        </locale>
+        <locale name="menu.loged.in">
+            <nl><![CDATA[Aangemeld als: [username]]]></nl>
+        </locale>
+        <locale name="menu.log.out">
+            <nl><![CDATA[Afmelden]]></nl>
+        </locale>
+        <locale name="workspace.fixed">
+            <nl><![CDATA[Werkruimte is vast]]></nl>
+        </locale>
+        <locale name="workspace.flexible">
+            <nl><![CDATA[Werkruimte is flexibel]]></nl>
+        </locale>
+        <locale name="menu.settings.forwardings.text">
+            <nl><![CDATA[Algemene doorverwijzingen]]></nl>
+        </locale>
+        <locale name="control.editor.toolbar.select.search.field.placeholder">
+            <nl><![CDATA[Werkbalken zoeken ...]]></nl>
+        </locale>
+        <locale name="control.editor.button.switch.to.sourcecode">
+            <nl><![CDATA[Overschakelen naar broncode]]></nl>
+        </locale>
+        <locale name="control.editor.button.switch.to.rich.text.editing">
+            <nl><![CDATA[Schakel over naar Rijke tekstbewerking]]></nl>
+        </locale>
+        <locale name="panels.bookmarks.title">
+            <nl><![CDATA[Bladwijzers]]></nl>
+        </locale>
+        <locale name="panels.bookmarks.description">
+            <nl><![CDATA[
+            Gebruik bladwijzers om u te helpen snel uw veelgebruikte functies te bereiken.
+            ]]></nl>
+        </locale>
+        <locale name="menu.profile.userPassword.text">
+            <nl><![CDATA[Wachtwoord wijzigen]]></nl>
+        </locale>
+        <locale name="welcome.message">
+            <nl><![CDATA[Welkom [username]]]></nl>
+        </locale>
+        <locale name="logs.panel.title">
+            <nl><![CDATA[Logbeheer]]></nl>
+        </locale>
+        <locale name="logs.panel.log.file">
+            <nl><![CDATA[Logbestand]]></nl>
+        </locale>
+        <locale name="logs.panel.log.title">
+            <nl><![CDATA[Logboeken: [file]]]></nl>
+        </locale>
+        <locale name="logs.panel.btn.refresh">
+            <nl><![CDATA[Logbestand bijwerken]]></nl>
+        </locale>
+        <locale name="logs.panel.btn.delete.marked">
+            <nl><![CDATA[Geselecteerde logbestanden verwijderen]]></nl>
+        </locale>
+        <locale name="logs.panel.btn.open.log">
+            <nl><![CDATA[Open logboek uit [date]]]></nl>
+        </locale>
+        <locale name="logs.panel.delete.window.title">
+            <nl><![CDATA[Logboek verwijderen [file]]]></nl>
+        </locale>
+        <locale name="logs.panel.delete.window.text">
+            <nl><![CDATA[Wilt u het logbestand verwijderen?]]></nl>
+        </locale>
+        <locale name="logs.panel.search.placeholder">
+            <nl><![CDATA[Zoeken naar...]]></nl>
+        </locale>
+        <locale name="logs.panel.search.btn.start.alt">
+            <nl><![CDATA[Zoeken starten]]></nl>
+        </locale>
+        <locale name="logs.panel.search.btn.start.title">
+            <nl><![CDATA[Zoeken starten]]></nl>
+        </locale>
+        <locale name="editors.settings.title">
+            <nl><![CDATA[Werkbalkbeheer voor de inhoudseditor]]></nl>
+        </locale>
+        <locale name="editors.settings.btn.edit.toolbar">
+            <nl><![CDATA[Werkbalk bewerken]]></nl>
+        </locale>
+        <locale name="editors.settings.btn.delete.toolbar">
+            <nl><![CDATA[Werkbalk verwijderen]]></nl>
+        </locale>
+        <locale name="editors.settings.btn.add.toolbar">
+            <nl><![CDATA[Werkbalk toevoegen]]></nl>
+        </locale>
+        <locale name="editors.settings.table.toolbar.name">
+            <nl><![CDATA[Naam van de werkbalk]]></nl>
+        </locale>
+        <locale name="editors.settings.editsheet.title">
+            <nl><![CDATA[Bewerken [toolbar] werkbalk]]></nl>
+        </locale>
+        <locale name="editors.settings.editsheet.btn.save">
+            <nl><![CDATA[Wijzigingen opslaan]]></nl>
+        </locale>
+        <locale name="editors.settings.delete.window.title">
+            <nl><![CDATA[Werkbalk verwijderen?]]></nl>
+        </locale>
+        <locale name="editors.settings.delete.window.text">
+            <nl><![CDATA[Weet u zeker dat u de werkbalk [toolbar]wilt verwijderen?]]></nl>
+        </locale>
+        <locale name="editors.settings.add.window.title">
+            <nl><![CDATA[Werkbalk toevoegen]]></nl>
+        </locale>
+        <locale name="editors.settings.add.window.text">
+            <nl><![CDATA[Vul een nieuwe werkbalknaam in:]]></nl>
+        </locale>
+        <locale name="lang.popup.title">
+            <nl><![CDATA[Beschikbare talen]]></nl>
+        </locale>
+        <locale name="desktop.panels.xml.btn.cancel">
+            <nl><![CDATA[Wijzigingen annuleren]]></nl>
+        </locale>
+        <locale name="desktop.panels.xml.btn.save">
+            <nl><![CDATA[Wijzigingen opslaan]]></nl>
+        </locale>
+        <locale name="workspace.toolarge.window.title">
+            <nl><![CDATA[De werkruimte is te groot]]></nl>
+        </locale>
+        <locale name="workspace.toolarge.window.text">
+            <nl><![CDATA[
+                <h1>De werkruimte is te groot</h1>
+                <p>De werkruimte is helaas te groot voor uw browservenster. Kies alstublieft een geschikte werkruimte.</p>
+                <h2>Beschikbare bijpassende werkruimten:</h2>
+            ]]></nl>
+        </locale>
+        <locale name="workspace.toolarge.window.noWorkspaces.text">
+            <nl><![CDATA[
+                <h1>De werkruimte is te groot</h1>
+                <p>De werkruimte is helaas te groot en er is geen geschikte werkruimte.</p>
+                <p>Wilt u een nieuwe werkruimte creëren?</p>
+            ]]></nl>
+        </locale>
+        <locale name="grid.is.empty">
+            <nl><![CDATA[De tabel bevat geen gegevens]]></nl>
+        </locale>
+        <locale name="grid.sizing.button.title">
+            <nl><![CDATA[Compacte modus - tabelgrootte verkleinen]]></nl>
+        </locale>
+        <locale name="grid.sizing.button.title.small">
+            <nl><![CDATA[Normale modus - de tabel vergroten]]></nl>
+        </locale>
+        <locale name="grid.export.button.title">
+            <nl><![CDATA[Gegevens exporteren]]></nl>
+        </locale>
+        <locale name="grid.export.type.csv">
+            <nl><![CDATA[CSV]]></nl>
+        </locale>
+        <locale name="grid.export.type.xls">
+            <nl><![CDATA[Excel]]></nl>
+        </locale>
+        <locale name="grid.export.type.pdf">
+            <nl><![CDATA[PDF]]></nl>
+        </locale>
+        <locale name="grid.export.type.json">
+            <nl><![CDATA[JSON]]></nl>
+        </locale>
+        <locale name="grid.export.type.print">
+            <nl><![CDATA[Afdrukken]]></nl>
+        </locale>
+        <locale name="grid.export.nav.fields">
+            <nl><![CDATA[Velden]]></nl>
+        </locale>
+        <locale name="grid.export.nav.export">
+            <nl><![CDATA[Bestandsformaat]]></nl>
+        </locale>
+        <locale name="grid.export.message.title">
+            <nl><![CDATA[Velden selecteren]]></nl>
+        </locale>
+        <locale name="grid.export.message">
+            <nl><![CDATA[Selecteer de te exporteren velden.]]></nl>
+        </locale>
+        <locale name="grid.export.item.noLabel">
+            <nl><![CDATA[Geen label]]></nl>
+        </locale>
+        <locale name="grid.export.message.exportType.title">
+            <nl><![CDATA[Bestandsformaat selecteren]]></nl>
+        </locale>
+        <locale name="grid.export.message.exportType">
+            <nl><![CDATA[Selecteer het bestandsformaat waarin de gegevens moeten worden geëxporteerd.]]></nl>
+        </locale>
+        <locale name="grid.export.button.next">
+            <nl><![CDATA[Volgende]]></nl>
+        </locale>
+        <locale name="grid.export.button.download">
+            <nl><![CDATA[Download]]></nl>
+        </locale>
+        <locale name="grid.export.button.print">
+            <nl><![CDATA[Afdrukken]]></nl>
+        </locale>
+        <locale name="window.grid.sorting.submit">
+            <nl><![CDATA[Aanpassen]]></nl>
+        </locale>
+        <locale name="window.grid.sorting.title">
+            <nl><![CDATA[Pas de tabel aan volgens uw behoeften]]></nl>
+        </locale>
+        <locale name="window.grid.sorting.description" html="true">
+            <nl><![CDATA[
+            <p>U kunt de volgorde van de kolommen eenvoudig wijzigen met behulp van de drag-and-drop functie, of draai
+            ongewenste kolommen aan of uit. Zo kunt u de tabel wijzigen volgens uw ideeën</p>
+            ]]></nl>
+        </locale>
+        <locale name="window.grid.sorting.btn.text">
+            <nl><![CDATA[Beeld resetten]]></nl>
+        </locale>
+        <locale name="window.grid.sorting.errorMsg">
+            <nl><![CDATA[Activeer eerst het selectievakje en klik daarna op de knop.]]></nl>
+        </locale>
+        <locale name="window.grid.sorting.hint">
+            <nl><![CDATA[Door op de knop te klikken wordt de tabel opnieuw ingesteld op de standaardinstellingen.]]></nl>
+        </locale>
+        <locale name="menu.quiqqer.text">
+            <nl><![CDATA[<img src="../bin/quiqqer_logo.svg" />]]></nl>
+        </locale>
+        <locale name="menu.profile.text">
+            <nl><![CDATA[Profiel]]></nl>
+        </locale>
+        <locale name="menu.profile.workspace.text">
+            <nl><![CDATA[Werkruimten]]></nl>
+        </locale>
+        <locale name="menu.profile.userProfile.text">
+            <nl><![CDATA[Instellingen]]></nl>
+        </locale>
+        <locale name="menu.goto.text">
+            <nl><![CDATA[Administratie]]></nl>
+        </locale>
+        <locale name="menu.settings.text">
+            <nl><![CDATA[Instellingen]]></nl>
+        </locale>
+        <locale name="menu.settings.quiqqer.text">
+            <nl><![CDATA[QUIQQER]]></nl>
+        </locale>
+        <locale name="menu.settings.media.text">
+            <nl><![CDATA[Media-instellingen]]></nl>
+        </locale>
+        <locale name="menu.settings.editor.text">
+            <nl><![CDATA[Werkbalkbeheer voor de inhoudseditor]]></nl>
+        </locale>
+        <locale name="menu.settings.vhosts.text">
+            <nl><![CDATA[Virtuele hosts]]></nl>
+        </locale>
+        <locale name="menu.settings.mailqueue.text">
+            <nl><![CDATA[E-mailwachtrij]]></nl>
+        </locale>
+        <locale name="menu.extras.rights.text">
+            <nl><![CDATA[Gebruikersbeheer]]></nl>
+        </locale>
+        <locale name="menu.extras.permissions.text">
+            <nl><![CDATA[Rechten]]></nl>
+        </locale>
+        <locale name="menu.extras.groups.text">
+            <nl><![CDATA[Groepen]]></nl>
+        </locale>
+        <locale name="menu.extras.users.text">
+            <nl><![CDATA[Gebruikers]]></nl>
+        </locale>
+        <locale name="menu.extras.logs.text">
+            <nl><![CDATA[Logs]]></nl>
+        </locale>
+        <locale name="menu.extras.trash.text">
+            <nl><![CDATA[Prullenbak]]></nl>
+        </locale>
+        <locale name="menu.help.text">
+            <nl><![CDATA[QUIQQER]]></nl>
+        </locale>
+        <locale name="menu.help.dashboard.text">
+            <nl><![CDATA[Dashboard]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.gui">
+            <nl><![CDATA[Interface (GUI)]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.gui.title">
+            <nl><![CDATA[Interface-instellingen (GUI)]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.gui.displayTimeMessages.text">
+            <nl><![CDATA[Weergavetijd van de berichten]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.gui.displayTimeMessages.description">
+            <nl><![CDATA[
+                Bepaal hoe lang de weergavetijd van het bericht is.<br /> Berichten zijn succes, informatie, waarschuwingen of foutmeldingen.<br > De waarde wordt opgegeven in milliseconden.            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.gui.panel.task.limit">
+            <nl><![CDATA[Maximale taken in een taakpaneel]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.gui.panel.task.limit.description">
+            <nl><![CDATA[
+                Bepaal het maximum aantal taken in een taakpaneel. Als er te veel taken in een paneel worden geopend, beïnvloedt dit de prestaties van de werkruimte.            ]]></nl>
+        </locale>
+        <locale name="panels.project.title">
+            <nl><![CDATA[Websitepaneel]]></nl>
+        </locale>
+        <locale name="panels.project.description">
+            <nl><![CDATA[Toont alle webpagina's en de webpaginaboom.]]></nl>
+        </locale>
+        <locale name="panels.help.title">
+            <nl><![CDATA[QUIQQER-hulp]]></nl>
+        </locale>
+        <locale name="panels.help.description">
+            <nl><![CDATA[Toont de QUIQQER-hulp.]]></nl>
+        </locale>
+        <locale name="panels.upload.title">
+            <nl><![CDATA[Uploaden]]></nl>
+        </locale>
+        <locale name="panels.upload.description">
+            <nl><![CDATA[Weergave van de geüploade bestanden.]]></nl>
+        </locale>
+        <locale name="panels.messages.description">
+            <nl><![CDATA[Toont berichten en statusberichten.]]></nl>
+        </locale>
+        <locale name="panels.tasks.title">
+            <nl><![CDATA[Taakpaneel]]></nl>
+        </locale>
+        <locale name="panels.tasks.description">
+            <nl><![CDATA[Panel dat meerdere panelen beheert.]]></nl>
+        </locale>
+        <locale name="exception.template.not.found">
+            <nl><![CDATA[Sjabloon niet gevonden.]]></nl>
+        </locale>
+        <locale name="menu.file.search.text">
+            <nl><![CDATA[Pagina’s zoeken…]]></nl>
+        </locale>
+        <locale name="exception.lib.qui.exceptions.handler.nocallback">
+            <nl><![CDATA[Geen callback doorgegeven aan [function] methode]]></nl>
+        </locale>
+        <locale name="exception.lib.qui.exceptions.handler.invalid">
+            <nl><![CDATA[Ongeldige callback doorgegeven aan de [function] methode]]></nl>
+        </locale>
+        <locale name="exception.lib.qui.editor.manager.toolbar.exist">
+            <nl><![CDATA[De werkbalk bestaat al.]]></nl>
+        </locale>
+        <locale name="exception.lib.qui.editor.manager.toolbar.empty">
+            <nl><![CDATA[De werkbalk is leeg en kon niet worden opgeslagen.]]></nl>
+        </locale>
+        <locale name="exception.lib.qui.editor.manager.toolbar.xml.error">
+            <nl><![CDATA[Tijdens het ontleden van een XML-bestand in de werkbalk, is er een fout opgetreden [error]]]></nl>
+        </locale>
+        <locale name="menu.extras.projects.text">
+            <nl><![CDATA[Projectmanager]]></nl>
+        </locale>
+        <locale name="menu.settings.projects.text">
+            <nl><![CDATA[Projectinstellingen]]></nl>
+        </locale>
+        <locale name="control.breadcrumb.text">
+            <nl><![CDATA[U bent hier:]]></nl>
+        </locale>
+        <locale name="menu.apps.text">
+            <nl><![CDATA[Apps]]></nl>
+        </locale>
+        <locale name="message.editor.toolbar.save.success">
+            <nl><![CDATA[De werkbalk is met succes opgeslagen.]]></nl>
+        </locale>
+        <locale name="menu.extras.packages.text">
+            <nl><![CDATA[Systeemadministratie]]></nl>
+        </locale>
+        <locale name="menu.help.about.text">
+            <nl><![CDATA[Over QUIQQER]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.workspace.title">
+            <nl><![CDATA[
+            Opzetten van werkomgeving
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.workspace.description">
+            <nl><![CDATA[
+            Kies de werkomgeving die het beste bij u en uw project past.
+            ]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="php">
+
+        <locale name="exception.custom.css.is.not.writeable">
+            <nl><![CDATA[De aangepaste CSS [file] is niet schrijfbaar. Wijzig a.u.b. de schrijftoestemming.]]></nl>
+        </locale>
+        <locale name="menu.settings.forwarding.text">
+            <nl><![CDATA[Algemene doorverwijzingen]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="js">
+        <locale name="menu.workspaces.edit">
+            <nl><![CDATA[Instellingen]]></nl>
+        </locale>
+        <locale name="window.workspaces.title">
+            <nl><![CDATA[Werkruimten]]></nl>
+        </locale>
+        <locale name="window.workspaces.message">
+            <nl><![CDATA[Dubbelklik op een werkruimte om deze te bewerken.]]></nl>
+        </locale>
+        <locale name="window.workspaces.width">
+            <nl><![CDATA[Vensterbreedte]]></nl>
+        </locale>
+        <locale name="window.workspaces.height">
+            <nl><![CDATA[Vensterhoogte]]></nl>
+        </locale>
+        <locale name="window.workspaces.add">
+            <nl><![CDATA[Nieuwe werkruimte aanmaken]]></nl>
+        </locale>
+        <locale name="window.workspaces.delete">
+            <nl><![CDATA[Geselecteerde werkruimten verwijderen]]></nl>
+        </locale>
+        <locale name="window.workspaces.delete.title">
+            <nl><![CDATA[Werkruimtes verwijderen?]]></nl>
+        </locale>
+        <locale name="window.workspaces.delete.text">
+            <nl><![CDATA[Echt de werkruimtes verwijderen?]]></nl>
+        </locale>
+        <locale name="window.workspaces.delete.information" html="true">
+            <nl><![CDATA[Weet je zeker dat je deze werkruimten wilt verwijderen?<br /><br />[ids]]]></nl>
+        </locale>
+        <locale name="workspaces.2.columns">
+            <nl><![CDATA[2 kolommen]]></nl>
+        </locale>
+        <locale name="workspaces.3.columns">
+            <nl><![CDATA[3 kolommen]]></nl>
+        </locale>
+        <locale name="message.error.in.workspace">
+            <nl><![CDATA[De gegevens in uw werkruimte zijn onjuist.]]></nl>
+        </locale>
+        <locale name="message.workspace.not.found">
+            <nl><![CDATA[Werkruimte niet gevonden.]]></nl>
+        </locale>
+        <locale name="window.workspaces.create.header.title">
+            <nl><![CDATA[Werkbladinstellingen]]></nl>
+        </locale>
+        <locale name="window.workspaces.create.cols">
+            <nl><![CDATA[Kolommen]]></nl>
+        </locale>
+        <locale name="window.workspaces.create.usage">
+            <nl><![CDATA[Gebruik bij]]></nl>
+        </locale>
+        <locale name="window.workspaces.create.usage.minWidth">
+            <nl><![CDATA[Minimale vensterbreedte]]></nl>
+        </locale>
+        <locale name="window.workspaces.create.usage.minHeight">
+            <nl><![CDATA[Minimale vensterhoogte]]></nl>
+        </locale>
+        <locale name="window.workspaces.select.title">
+            <nl><![CDATA[Standaardwerkruimte selecteren]]></nl>
+        </locale>
+        <locale name="window.workspaces.select.text">
+            <nl><![CDATA[<p>Selecteer een werkruimte die u wilt gebruiken</p>]]></nl>
+        </locale>
+        <locale name="window.workspaces.panel.list.title">
+            <nl><![CDATA[Panellijst]]></nl>
+        </locale>
+        <locale name="workspace.contextmenu.add.panel">
+            <nl><![CDATA[Paneel toevoegen]]></nl>
+        </locale>
+        <locale name="workspace.contextmenu.remove.panel">
+            <nl><![CDATA[Paneel verwijderen]]></nl>
+        </locale>
+        <locale name="workspace.contextmenu.add.column">
+            <nl><![CDATA[Kolom toevoegen]]></nl>
+        </locale>
+        <locale name="workspace.contextmenu.add.column.before">
+            <nl><![CDATA[Kolom nefore toevoegen]]></nl>
+        </locale>
+        <locale name="workspace.contextmenu.add.column.after">
+            <nl><![CDATA[Kolom toevoegen na]]></nl>
+        </locale>
+        <locale name="workspace.contextmenu.delete.column">
+            <nl><![CDATA[Kolom verwijderen]]></nl>
+        </locale>
+        <locale name="window.workspace.corrupt.title">
+            <nl><![CDATA[Werkruimte is beschadigd]]></nl>
+        </locale>
+        <locale name="window.workspace.corrupt.text">
+            <nl><![CDATA[De werkruimte is beschadigd en kon niet geladen worden.]]></nl>
+        </locale>
+        <locale name="window.workspace.corrupt.information">
+            <nl><![CDATA[
+            Het spijt ons maar de werkruimte is beschadigd en kon niet worden hersteld. <br />
+            Wij raden aan om een van de QUIQQER standaard werkruimten te laden.
+            ]]></nl>
+        </locale>
+        <locale name="controls.workspace.search.btn.text">
+            <nl><![CDATA[Starten]]></nl>
+        </locale>
+        <locale name="controls.workspace.search.filter.placeholder">
+            <nl><![CDATA[Doorzochte gebieden]]></nl>
+        </locale>
+        <locale name="dialog.projects.media.folder.delete.title">
+            <nl><![CDATA[Map / bestand (en) verwijderen]]></nl>
+        </locale>
+        <locale name="dialog.projects.media.folder.delete.text">
+            <nl><![CDATA[Weet u zeker dat u de volgende mappen of bestanden wilt verwijderen?]]></nl>
+        </locale>
+        <locale name="dialog.projects.media.rename.title">
+            <nl><![CDATA[Hernoemen]]></nl>
+        </locale>
+        <locale name="dialog.projects.media.rename.information">
+            <nl><![CDATA[Voer een nieuwe naam in voor de map of het bestand.]]></nl>
+        </locale>
+        <locale name="dialog.projects.media.file.replace.title">
+            <nl><![CDATA[Bestand vervangen]]></nl>
+        </locale>
+        <locale name="dialog.projects.media.file.replace.information" html="true">
+            <nl><![CDATA[Selecteer een bestand om <b>[file]</b> te vervangen of sleep het vervangende bestand naar dit venster.]]></nl>
+        </locale>
+        <locale name="message.to.much.tasks">
+            <nl><![CDATA[Er staan te veel taken open. Enkele taken zijn gesloten.]]></nl>
+        </locale>
+        <locale name="control.date.button.alt">
+            <nl><![CDATA[Datum wissen]]></nl>
+        </locale>
+        <locale name="control.date.button.title">
+            <nl><![CDATA[Datum wissen]]></nl>
+        </locale>
+        <locale name="control.date.missing.package">
+            <nl><![CDATA[Het agendapakket is niet gevonden. Installeer quiqqer/calendar.]]></nl>
+        </locale>
+        <locale name="help.panel.title">
+            <nl><![CDATA[QUIQQER-hulp]]></nl>
+        </locale>
+        <locale name="help.panel.button.open.text">
+            <nl><![CDATA[Hulp openen]]></nl>
+        </locale>
+
+        <locale name="control.bookmarks.panel.button.add.title">
+            <nl><![CDATA[Bladwijzer toevoegen]]></nl>
+        </locale>
+        <locale name="control.bookmarks.panel.button.edit.title">
+            <nl><![CDATA[Bladwijzers bewerken]]></nl>
+        </locale>
+        <locale name="control.bookmarks.panel.button.sort.title">
+            <nl><![CDATA[Sorteren]]></nl>
+        </locale>
+
+        <locale name="dashboard.messages.empty">
+            <nl><![CDATA[Geen berichten beschikbaar.]]></nl>
+        </locale>
+
+        <locale name="control.server.button.add.text">
+            <nl><![CDATA[Nieuwe server toevoegen]]></nl>
+        </locale>
+        <locale name="control.server.filter.placeholder">
+            <nl><![CDATA[Filter.]]></nl>
+        </locale>
+        <locale name="control.server.filter.submit">
+            <nl><![CDATA[Zoeken starten]]></nl>
+        </locale>
+
+        <locale name="control.icons.confirm.title">
+            <nl><![CDATA[Pictogram selecteren]]></nl>
+        </locale>
+        <locale name="control.icons.confirm.filterIcons">
+            <nl><![CDATA[Pictogrammen zoeken]]></nl>
+        </locale>
+        <locale name="control.icons.confirm.noResultsInfo">
+            <nl><![CDATA[Er zijn geen pictogrammen die overeenkomen met de zoekopdracht]]></nl>
+        </locale>
+        <locale name="control.icons.confirm.category.all">
+            <nl><![CDATA[Alles]]></nl>
+        </locale>
+        <locale name="control.icons.confirm.preview.placeholder">
+            <nl><![CDATA[Selecteer een pictogram]]></nl>
+        </locale>
+        <locale name="control.icons.confirm.preview.cssClass">
+            <nl><![CDATA[CSS-klasse]]></nl>
+        </locale>
+        <locale name="control.icons.confirm.preview.copyHtml">
+            <nl><![CDATA[Code kopiëren]]></nl>
+        </locale>
+        <locale name="control.icons.confirm.preview.copied">
+            <nl><![CDATA[Gekopiëerd]]></nl>
+        </locale>
+        <locale name="control.icons.confirm.cssClassHint">
+            <nl><![CDATA[Kopieer de klasse om het pictogram in uw project te gebruiken.]]></nl>
+        </locale>
+        <locale name="control.grid.menu.button">
+            <nl><![CDATA[Menu]]></nl>
+        </locale>
+        <locale name="panels.messages.title">
+            <nl><![CDATA[Berichten]]></nl>
+        </locale>
+
+        <locale name="message.handler.title">
+            <nl><![CDATA[Kennisgevingen]]></nl>
+        </locale>
+        <locale name="message.handler.clear">
+            <nl><![CDATA[duidelijk]]></nl>
+        </locale>
+        <locale name="message.handler.no.messages">
+            <nl><![CDATA[Geen berichten ontvangen]]></nl>
+        </locale>
+    </groups>
+</locales>
+</quiqqer>

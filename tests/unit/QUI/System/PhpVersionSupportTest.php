@@ -120,7 +120,7 @@ class PhpVersionSupportTest extends TestCase
 
     public function testWarningExistsInEveryExistingLanguage(): void
     {
-        foreach (['de', 'en', 'es', 'fr', 'it', 'pl', 'pt'] as $language) {
+        foreach (['de', 'en', 'es', 'fr', 'it', 'nl', 'pl', 'pt'] as $language) {
             $catalog = simplexml_load_file(dirname(__DIR__, 4) . '/locale/' . $language . '.console.xml');
             self::assertNotFalse($catalog);
             $entries = $catalog->xpath('//locale[@name="system.phpVersion.outdated"]/' . $language);
