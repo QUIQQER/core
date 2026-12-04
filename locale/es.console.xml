@@ -39,7 +39,7 @@
         </locale>
         <locale name="console.systemtool.password-reset">
             <es><![CDATA[Inicia un restablecimiento de contraseña para un nombre de usuario o UUID.
-Uso: ./console password-reset [Benutzername-oder-UUID] [--no-interaction] [--password-stdin]
+Uso: ./console password-reset [nombre-de-usuario-o-UUID] [--no-interaction] [--password-stdin]
 Si se especifica el nombre de usuario o UUID, no se solicita el identificador. Las confirmaciones de seguridad siguen siendo necesarias, salvo que se utilice --no-interaction.
 --no-interaction omite ambas confirmaciones de seguridad y requiere un nombre de usuario o UUID como argumento.
 --password-stdin lee la nueva contraseña de una línea de STDIN, en lugar de generar una, y no muestra la contraseña proporcionada.
@@ -70,10 +70,10 @@ Códigos de salida: 0 = contraseña cambiada; 1 = error de ejecución inesperado
             <es><![CDATA[Muestra una lista completa de todos los permisos.]]></es>
         </locale>
         <locale name="console.tool.permissions.user.description">
-            <es><![CDATA[Muestra todos los permisos o un permiso específico de un usuario. Con --permission=[recht] se puede mostrar únicamente un permiso específico.]]></es>
+            <es><![CDATA[Muestra todos los permisos o un permiso específico de un usuario. Con --permission=[permiso] se puede mostrar únicamente un permiso específico.]]></es>
         </locale>
         <locale name="console.tool.permissions.group.description">
-            <es><![CDATA[Muestra todos los permisos o un permiso específico de un grupo. Con --permission=[recht] se puede mostrar únicamente un permiso específico.]]></es>
+            <es><![CDATA[Muestra todos los permisos o un permiso específico de un grupo. Con --permission=[permiso] se puede mostrar únicamente un permiso específico.]]></es>
         </locale>
 
 
@@ -265,7 +265,7 @@ Códigos de salida: 0 = contraseña cambiada; 1 = error de ejecución inesperado
         </locale>
 
         <locale name="exception.console.execute.user">
-            <es><![CDATA[La consola de QUIQQER se está ejecutando con el usuario [user]. Este usuario no es el propietario del sistema QUIQQER. Si continúas ejecutando la consola con este usuario, pueden producirse problemas graves de permisos en el sistema de archivos de QUIQQER.
+            <es><![CDATA[La consola de QUIQQER se está ejecutando con el usuario [user]. Este usuario no es el propietario ([owner]) del sistema QUIQQER. Si continúas ejecutando la consola con este usuario, pueden producirse problemas graves de permisos en el sistema de archivos de QUIQQER.
 
 Introduce 'yes' para confirmar que quieres continuar ejecutando la consola de QUIQQER, o cualquier otro valor para cancelar.
 También puedes omitir la comprobación de permisos de usuario de la consola con '--ignore-file-permissions'.]]></es>

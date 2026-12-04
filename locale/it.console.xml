@@ -39,7 +39,7 @@
         </locale>
         <locale name="console.systemtool.password-reset">
             <it><![CDATA[Avvia la reimpostazione della password per un nome utente o un UUID.
-Utilizzo: ./console password-reset [Benutzername-oder-UUID] [--no-interaction] [--password-stdin]
+Utilizzo: ./console password-reset [nome-utente-o-UUID] [--no-interaction] [--password-stdin]
 Se viene specificato il nome utente o l'UUID, non viene richiesto l'identificatore. Le conferme di sicurezza rimangono necessarie, a meno che non venga utilizzato --no-interaction.
 --no-interaction salta entrambe le conferme di sicurezza e richiede un nome utente o un UUID come argomento.
 --password-stdin legge la nuova password da una riga su STDIN invece di generarne una e non mostra la password fornita.
@@ -70,10 +70,10 @@ Codici di uscita: 0 = password modificata; 1 = errore imprevisto di esecuzione; 
             <it><![CDATA[Mostra l'elenco completo di tutti i diritti.]]></it>
         </locale>
         <locale name="console.tool.permissions.user.description">
-            <it><![CDATA[Mostra tutti i diritti o un diritto specifico di un utente. Con --permission=[recht] è possibile visualizzare solo un diritto specifico.]]></it>
+            <it><![CDATA[Mostra tutti i diritti o un diritto specifico di un utente. Con --permission=[diritto] è possibile visualizzare solo un diritto specifico.]]></it>
         </locale>
         <locale name="console.tool.permissions.group.description">
-            <it><![CDATA[Mostra tutti i diritti o un diritto specifico di un gruppo. Con --permission=[recht] è possibile visualizzare solo un diritto specifico.]]></it>
+            <it><![CDATA[Mostra tutti i diritti o un diritto specifico di un gruppo. Con --permission=[diritto] è possibile visualizzare solo un diritto specifico.]]></it>
         </locale>
 
 
@@ -265,7 +265,7 @@ Codici di uscita: 0 = password modificata; 1 = errore imprevisto di esecuzione; 
         </locale>
 
         <locale name="exception.console.execute.user">
-            <it><![CDATA[La console QUIQQER viene eseguita con l'utente [user], che non è il proprietario del sistema QUIQQER.
+            <it><![CDATA[La console QUIQQER viene eseguita con l'utente [user], che non è il proprietario ([owner]) del sistema QUIQQER.
 Continuare a eseguire la console con questo utente può causare gravi problemi di permessi nel file system di QUIQQER.
 
 Con 'yes' confermi di voler continuare l'esecuzione della console QUIQQER; qualsiasi altro input annulla l'operazione.

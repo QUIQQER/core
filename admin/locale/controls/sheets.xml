@@ -6,19 +6,39 @@
         <locale name="controls.sheets.first.page" html="true">
             <de><![CDATA[«]]></de>
             <en><![CDATA[«]]></en>
+            <es><![CDATA[«]]></es>
+            <fr><![CDATA[«]]></fr>
+            <it><![CDATA[«]]></it>
+            <pl><![CDATA[«]]></pl>
+            <pt><![CDATA[«]]></pt>
         </locale>
         <locale name="controls.sheets.back">
-            <de><![CDATA[vor]]></de>
-            <en><![CDATA[forward]]></en>
+            <de><![CDATA[zurück]]></de>
+            <en><![CDATA[back]]></en>
+            <es><![CDATA[Anterior]]></es>
+            <fr><![CDATA[Précédent]]></fr>
+            <it><![CDATA[Indietro]]></it>
+            <pl><![CDATA[Wstecz]]></pl>
+            <pt><![CDATA[Anterior]]></pt>
         </locale>
 
         <locale name="controls.sheets.next">
             <de><![CDATA[vor]]></de>
             <en><![CDATA[forward]]></en>
+            <es><![CDATA[Siguiente]]></es>
+            <fr><![CDATA[Suivant]]></fr>
+            <it><![CDATA[Avanti]]></it>
+            <pl><![CDATA[Dalej]]></pl>
+            <pt><![CDATA[Seguinte]]></pt>
         </locale>
         <locale name="controls.sheets.last.page" html="true">
             <de><![CDATA[»]]></de>
             <en><![CDATA[»]]></en>
+            <es><![CDATA[»]]></es>
+            <fr><![CDATA[»]]></fr>
+            <it><![CDATA[»]]></it>
+            <pl><![CDATA[»]]></pl>
+            <pt><![CDATA[»]]></pt>
         </locale>
 
 

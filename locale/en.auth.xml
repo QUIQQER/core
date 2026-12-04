@@ -460,7 +460,7 @@
             <en><![CDATA[At the filesystem]]></en>
         </locale>
         <locale name="quiqqer.settings.auth.sessionType.database">
-            <en><![CDATA[Via QUIQQER Datenbank]]></en>
+            <en><![CDATA[Via the QUIQQER database]]></en>
         </locale>
         <locale name="quiqqer.settings.auth.sessionType.memcached">
             <en><![CDATA[Via Memcached Server]]></en>

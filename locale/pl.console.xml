@@ -38,7 +38,7 @@
             <pl><![CDATA[Uruchamia konfigurację systemu]]></pl>
         </locale>
         <locale name="console.systemtool.password-reset">
-            <pl><![CDATA[Rozpoczyna resetowanie hasła dla nazwy użytkownika lub UUID. Użycie: ./console password-reset [Benutzername-oder-UUID] [--no-interaction] [--password-stdin] Jeśli podano nazwę użytkownika lub UUID, pytanie o identyfikator jest pomijane. Potwierdzenia bezpieczeństwa pozostają wymagane, chyba że użyto --no-interaction. --no-interaction pomija oba potwierdzenia bezpieczeństwa i wymaga nazwy użytkownika lub UUID jako argumentu. --password-stdin odczytuje nowe hasło z jednego wiersza STDIN zamiast je generować i nie wyświetla podanego hasła. Kody wyjścia: 0 = hasło zmienione; 1 = nieoczekiwany błąd wykonania; 2 = nieprawidłowy identyfikator lub nie znaleziono użytkownika; 3 = anulowano lub brak wymaganych danych.]]></pl>
+            <pl><![CDATA[Rozpoczyna resetowanie hasła dla nazwy użytkownika lub UUID. Użycie: ./console password-reset [nazwa-użytkownika-lub-UUID] [--no-interaction] [--password-stdin] Jeśli podano nazwę użytkownika lub UUID, pytanie o identyfikator jest pomijane. Potwierdzenia bezpieczeństwa pozostają wymagane, chyba że użyto --no-interaction. --no-interaction pomija oba potwierdzenia bezpieczeństwa i wymaga nazwy użytkownika lub UUID jako argumentu. --password-stdin odczytuje nowe hasło z jednego wiersza STDIN zamiast je generować i nie wyświetla podanego hasła. Kody wyjścia: 0 = hasło zmienione; 1 = nieoczekiwany błąd wykonania; 2 = nieprawidłowy identyfikator lub nie znaleziono użytkownika; 3 = anulowano lub brak wymaganych danych.]]></pl>
         </locale>
         <locale name="console.systemtool.clear-cache-path">
             <pl><![CDATA[Usuwa wskazaną ścieżkę pamięci podręcznej.]]></pl>
@@ -65,10 +65,10 @@
             <pl><![CDATA[Wyświetla pełną listę uprawnień.]]></pl>
         </locale>
         <locale name="console.tool.permissions.user.description">
-            <pl><![CDATA[Wyświetla wszystkie uprawnienia lub wybrane uprawnienie użytkownika. Parametr --permission=[recht] pozwala wyświetlić tylko konkretne uprawnienie.]]></pl>
+            <pl><![CDATA[Wyświetla wszystkie uprawnienia lub wybrane uprawnienie użytkownika. Parametr --permission=[uprawnienie] pozwala wyświetlić tylko konkretne uprawnienie.]]></pl>
         </locale>
         <locale name="console.tool.permissions.group.description">
-            <pl><![CDATA[Wyświetla wszystkie uprawnienia lub wybrane uprawnienie grupy. Parametr --permission=[recht] pozwala wyświetlić tylko konkretne uprawnienie.]]></pl>
+            <pl><![CDATA[Wyświetla wszystkie uprawnienia lub wybrane uprawnienie grupy. Parametr --permission=[uprawnienie] pozwala wyświetlić tylko konkretne uprawnienie.]]></pl>
         </locale>
 
 
@@ -259,7 +259,7 @@
         </locale>
 
         <locale name="exception.console.execute.user">
-            <pl><![CDATA[Konsola QUIQQER jest uruchamiana jako użytkownik [user], który nie jest właścicielem systemu QUIQQER. Dalsze używanie konsoli jako ten użytkownik może spowodować poważne problemy z uprawnieniami w systemie plików QUIQQER. Wpisz 'yes', aby kontynuować, lub dowolny inny tekst, aby anulować. Możesz też pominąć sprawdzanie uprawnień użytkownika konsoli za pomocą '--ignore-file-permissions'.]]></pl>
+            <pl><![CDATA[Konsola QUIQQER jest uruchamiana jako użytkownik [user], który nie jest właścicielem systemu QUIQQER ([owner]). Dalsze używanie konsoli jako ten użytkownik może spowodować poważne problemy z uprawnieniami w systemie plików QUIQQER. Wpisz 'yes', aby kontynuować, lub dowolny inny tekst, aby anulować. Możesz też pominąć sprawdzanie uprawnień użytkownika konsoli za pomocą '--ignore-file-permissions'.]]></pl>
         </locale>
         <locale name="console.execute-user.question">
             <pl><![CDATA[Kontynuować mimo to? [yes / BELIEBIGE EINGABE] :]]></pl>

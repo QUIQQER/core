@@ -124,10 +124,10 @@
             <en><![CDATA[,]]></en>
         </locale>
         <locale name="text.unverified">
-            <en><![CDATA[Nicht verifiziert]]></en>
+            <en><![CDATA[Not verified]]></en>
         </locale>
         <locale name="text.verified">
-            <en><![CDATA[Verifiziert]]></en>
+            <en><![CDATA[Verified]]></en>
         </locale>
         <locale name="activate">
             <en><![CDATA[Activate]]></en>

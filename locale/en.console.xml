@@ -2,7 +2,7 @@
 <quiqqer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="https://www.quiqqer.com/docs/schemas/2.x/locale.xsd">
 <locales>
-    <groups name="quiqqer/core" datatype="js,php">
+    <groups name="quiqqer/core" datatype="php">
         <locale name="system.phpVersion.outdated">
             <en><![CDATA[Your PHP version [version] is outdated. Please upgrade to PHP 8.3 or higher. Future QUIQQER updates require at least PHP 8.3.]]></en>
         </locale>
@@ -18,9 +18,6 @@ You can also ignore the console user permissions check with '--ignore-file-permi
         <locale name="console.execute-user.question">
             <en><![CDATA[Continue anyway? [yes / ANY KEY] :]]></en>
         </locale>
-    </groups>
-    <groups name="quiqqer/core" datatype="php">
-
         <locale name="exception.console.execute.only.in.cli">
             <en><![CDATA[System tools can only be run in the CLI.]]></en>
         </locale>

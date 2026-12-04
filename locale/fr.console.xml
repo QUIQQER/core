@@ -40,7 +40,7 @@
         <locale name="console.systemtool.password-reset">
             <fr><![CDATA[
             Lance la réinitialisation du mot de passe pour un nom d’utilisateur ou un UUID.
-            Utilisation : ./console password-reset [Benutzername-oder-UUID] [--no-interaction] [--password-stdin]
+            Utilisation : ./console password-reset [nom-utilisateur-ou-UUID] [--no-interaction] [--password-stdin]
             Si le nom d’utilisateur ou l’UUID est indiqué, l’identifiant n’est pas demandé. Les confirmations de sécurité restent obligatoires, sauf avec --no-interaction.
             --no-interaction ignore les deux confirmations de sécurité et exige un nom d’utilisateur ou un UUID comme argument.
             --password-stdin lit le nouveau mot de passe sur une ligne de STDIN au lieu d’en générer un, et n’affiche pas le mot de passe fourni.
@@ -72,10 +72,10 @@
             <fr><![CDATA[Affiche la liste complète de tous les droits.]]></fr>
         </locale>
         <locale name="console.tool.permissions.user.description">
-            <fr><![CDATA[Affiche tous les droits ou un droit précis d’un utilisateur. L’option --permission=[recht] permet d’afficher un droit précis uniquement.]]></fr>
+            <fr><![CDATA[Affiche tous les droits ou un droit précis d’un utilisateur. L’option --permission=[droit] permet d’afficher un droit précis uniquement.]]></fr>
         </locale>
         <locale name="console.tool.permissions.group.description">
-            <fr><![CDATA[Affiche tous les droits ou un droit précis d’un groupe. L’option --permission=[recht] permet d’afficher un droit précis uniquement.]]></fr>
+            <fr><![CDATA[Affiche tous les droits ou un droit précis d’un groupe. L’option --permission=[droit] permet d’afficher un droit précis uniquement.]]></fr>
         </locale>
 
 
@@ -268,7 +268,7 @@
 
         <locale name="exception.console.execute.user">
             <fr><![CDATA[
-La console QUIQQER est exécutée avec l’utilisateur [user]. Cet utilisateur n’est pas propriétaire du système QUIQQER.
+La console QUIQQER est exécutée avec l’utilisateur [user]. Cet utilisateur n’est pas le propriétaire ([owner]) du système QUIQQER.
 Continuer à exécuter la console avec cet utilisateur peut provoquer de graves problèmes de droits d’accès dans le système de fichiers QUIQQER.
 
 Confirmez la poursuite de l’exécution de la console QUIQQER avec 'yes', ou annulez avec toute autre saisie.

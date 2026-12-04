@@ -39,7 +39,7 @@
         </locale>
         <locale name="console.systemtool.password-reset">
             <pt><![CDATA[Inicia a redefinição da palavra-passe para um nome de utilizador ou UUID.
-Utilização: ./console password-reset [Benutzername-oder-UUID] [--no-interaction] [--password-stdin]
+Utilização: ./console password-reset [nome-de-utilizador-ou-UUID] [--no-interaction] [--password-stdin]
 Se for indicado um nome de utilizador ou UUID, não será pedido o identificador. As confirmações de segurança continuam a ser obrigatórias, exceto se for utilizado --no-interaction.
 --no-interaction ignora ambas as confirmações de segurança e requer um nome de utilizador ou UUID como argumento.
 --password-stdin lê a nova palavra-passe a partir de uma linha em STDIN, em vez de gerar uma, e não apresenta a palavra-passe fornecida.
@@ -70,10 +70,10 @@ Códigos de saída: 0 = palavra-passe alterada; 1 = erro de execução inesperad
             <pt><![CDATA[Apresenta uma lista completa de todas as permissões.]]></pt>
         </locale>
         <locale name="console.tool.permissions.user.description">
-            <pt><![CDATA[Apresenta todas as permissões ou uma permissão específica de um utilizador. O parâmetro --permission=[recht] permite apresentar apenas uma permissão específica.]]></pt>
+            <pt><![CDATA[Apresenta todas as permissões ou uma permissão específica de um utilizador. O parâmetro --permission=[permissão] permite apresentar apenas uma permissão específica.]]></pt>
         </locale>
         <locale name="console.tool.permissions.group.description">
-            <pt><![CDATA[Apresenta todas as permissões ou uma permissão específica de um grupo. O parâmetro --permission=[recht] permite apresentar apenas uma permissão específica.]]></pt>
+            <pt><![CDATA[Apresenta todas as permissões ou uma permissão específica de um grupo. O parâmetro --permission=[permissão] permite apresentar apenas uma permissão específica.]]></pt>
         </locale>
 
 
@@ -265,7 +265,7 @@ Códigos de saída: 0 = palavra-passe alterada; 1 = erro de execução inesperad
         </locale>
 
         <locale name="exception.console.execute.user">
-            <pt><![CDATA[A consola QUIQQER está a ser executada pelo utilizador [user]. Este utilizador não é o proprietário do sistema QUIQQER.
+            <pt><![CDATA[A consola QUIQQER está a ser executada pelo utilizador [user]. Este utilizador não é o proprietário ([owner]) do sistema QUIQQER.
 Continuar a executar a consola com este utilizador pode provocar problemas graves de permissões no sistema de ficheiros do QUIQQER.
 
 Confirme com 'yes' para continuar a execução da consola QUIQQER ou introduza qualquer outro texto para cancelar.
