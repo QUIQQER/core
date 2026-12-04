@@ -166,7 +166,12 @@ final class MaintenanceLock
     private function acquireOwner(string $path, string $lockDirectory, ?string $runId, float $deadline): void
     {
         $this->Lock = Locker::createFilesystemLock('system-maintenance', $lockDirectory);
-        self::acquireUntil(fn(): bool => $this->Lock->acquire(), $deadline);
+
+        // Capture the initialized lock locally so PHPStan retains its non-null type inside the callback.
+        // Reading the nullable property directly inside the callback would lose that guarantee.
+        $Lock = $this->Lock;
+
+        self::acquireUntil(fn(): bool => $Lock->acquire(), $deadline);
 
         // Only token-authorized children may retain their own guard across process launches.
         $handle = @fopen($path, 'x+e');
