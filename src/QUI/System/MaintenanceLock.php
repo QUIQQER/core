@@ -165,8 +165,9 @@ final class MaintenanceLock
 
     private function acquireOwner(string $path, string $lockDirectory, ?string $runId, float $deadline): void
     {
-        $this->Lock = Locker::createFilesystemLock('system-maintenance', $lockDirectory);
-        self::acquireUntil(fn(): bool => $this->Lock->acquire(), $deadline);
+        $Lock = Locker::createFilesystemLock('system-maintenance', $lockDirectory);
+        $this->Lock = $Lock;
+        self::acquireUntil(static fn(): bool => $Lock->acquire(), $deadline);
 
         // Only token-authorized children may retain their own guard across process launches.
         $handle = @fopen($path, 'x+e');
