@@ -167,13 +167,11 @@ final class MaintenanceLock
     {
         $this->Lock = Locker::createFilesystemLock('system-maintenance', $lockDirectory);
 
-        self::acquireUntil(function (): bool {
-            if ($this->Lock === null) {
-                throw new RuntimeException('The maintenance lock has not been initialized.');
-            }
+        // Capture the initialized lock locally so PHPStan retains its non-null type inside the callback.
+        // Reading the nullable property directly inside the callback would lose that guarantee.
+        $Lock = $this->Lock;
 
-            return $this->Lock->acquire();
-        }, $deadline);
+        self::acquireUntil(fn(): bool => $Lock->acquire(), $deadline);
 
         // Only token-authorized children may retain their own guard across process launches.
         $handle = @fopen($path, 'x+e');
