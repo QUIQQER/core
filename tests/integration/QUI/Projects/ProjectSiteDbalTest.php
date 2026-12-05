@@ -56,6 +56,46 @@ class ProjectSiteDbalTest extends ProjectIntegrationTestCase
         ], $query);
     }
 
+    public function testUrlRewrittenEventsReceiveTheUrlParameters(): void
+    {
+        $Site = self::getTestProject()->firstChild();
+        $received = [];
+        $listener = static function ($EventSite, &$result, $params = null, $getParams = null) use (&$received): void {
+            $received[] = [$params, $getParams];
+        };
+
+        $Site->Events->addEvent('onGetUrlRewritten', $listener);
+        QUI::getEvents()->addEvent('onSiteGetUrlRewritten', $listener);
+
+        try {
+            $Site->getUrlRewritten(['page' => 2], ['sort' => 'date']);
+        } finally {
+            $Site->Events->removeEvent('onGetUrlRewritten', $listener);
+            QUI::getEvents()->removeEvent('onSiteGetUrlRewritten', $listener);
+        }
+
+        self::assertSame([
+            [['page' => 2], ['sort' => 'date']],
+            [['page' => 2], ['sort' => 'date']]
+        ], $received);
+    }
+
+    public function testUrlRewrittenEventResultReplacesTheUrl(): void
+    {
+        $Site = self::getTestProject()->firstChild();
+        $listener = static function ($EventSite, &$result): void {
+            $result = '/replaced-by-handler';
+        };
+
+        QUI::getEvents()->addEvent('onSiteGetUrlRewritten', $listener);
+
+        try {
+            self::assertSame('/replaced-by-handler', $Site->getUrlRewritten());
+        } finally {
+            QUI::getEvents()->removeEvent('onSiteGetUrlRewritten', $listener);
+        }
+    }
+
     public function testLanguageLinksUseTheConfiguredDatabasePrefix(): void
     {
         $Project = self::getTestProject();
