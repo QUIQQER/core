@@ -1,0 +1,709 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiqqer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://www.quiqqer.com/docs/schemas/2.x/locale.xsd">
+<locales>
+    <groups name="quiqqer/core" datatype="js,php">
+        <locale name="users.user.address.count.one">
+            <nl><![CDATA[[count] adres]]></nl>
+        </locale>
+        <locale name="users.user.address.count.other">
+            <nl><![CDATA[[count] adressen]]></nl>
+        </locale>
+        <locale name="address.suffix">
+            <nl><![CDATA[Adresachtervoegsel]]></nl>
+        </locale>
+        <locale name="nobody.name">
+            <nl><![CDATA[Niemand]]></nl>
+        </locale>
+        <locale name="nobody.username">
+            <nl><![CDATA[niemand]]></nl>
+        </locale>
+        <locale name="user.panel.2fa">
+            <nl><![CDATA[2FA-authenticatie]]></nl>
+        </locale>
+        <locale name="user.panel.details">
+            <nl><![CDATA[Gegevens]]></nl>
+        </locale>
+        <locale name="user.panel.personalData">
+            <nl><![CDATA[Persoonsgegevens / Adressen]]></nl>
+        </locale>
+        <locale name="user.panel.personal">
+            <nl><![CDATA[Persoonlijke gegevens]]></nl>
+        </locale>
+        <locale name="user.panel.avatar">
+            <nl><![CDATA[Gebruikersavatar]]></nl>
+        </locale>
+        <locale name="user.panel.editorToolbar">
+            <nl><![CDATA[Editor werkbalk]]></nl>
+        </locale>
+        <locale name="user.panel.userlanguage">
+            <nl><![CDATA[Gebruikerstaal]]></nl>
+        </locale>
+        <locale name="user.panel.created">
+            <nl><![CDATA[Aangemaakt op]]></nl>
+        </locale>
+        <locale name="user.panel.lastChanged">
+            <nl><![CDATA[Laatst gewijzigd op]]></nl>
+        </locale>
+        <locale name="user.panel.lastLogin">
+            <nl><![CDATA[Laatste aanmelding]]></nl>
+        </locale>
+        <locale name="user.panel.browser">
+            <nl><![CDATA[Gebruiker-agent van de browser]]></nl>
+        </locale>
+        <locale name="user.panel.search.title">
+            <nl><![CDATA[Zoeken:]]></nl>
+        </locale>
+        <locale name="user.panel.search.in.title">
+            <nl><![CDATA[Zoeken in:]]></nl>
+        </locale>
+        <locale name="user.panel.search.filter.title">
+            <nl><![CDATA[Filter:]]></nl>
+        </locale>
+        <locale name="user.panel.search.filter.regdate.first">
+            <nl><![CDATA[Gemaakt van:]]></nl>
+        </locale>
+        <locale name="user.panel.search.filter.regdate.last">
+            <nl><![CDATA[Aangemaakt om:]]></nl>
+        </locale>
+        <locale name="user.panel.search.placeholder">
+            <nl><![CDATA[Voer zoekterm in.]]></nl>
+        </locale>
+        <locale name="user.toolbar.title">
+            <nl><![CDATA[Werkbalk]]></nl>
+        </locale>
+        <locale name="user.panel.assignedToolbars">
+            <nl><![CDATA[Specifiek toegewezen werkbalken]]></nl>
+        </locale>
+        <locale name="message.user.saved" html="true">
+            <nl><![CDATA[De gebruiker <b>[username] #[id]</b> met succes opgeslagen.]]></nl>
+        </locale>
+        <locale name="message.group.saved" html="true">
+            <nl><![CDATA[De groep <b>[groupname] #[id]</b> met succes gered.]]></nl>
+        </locale>
+        <locale name="message.group.deleted" html="true">
+            <nl><![CDATA[De groep <b>[groupname] #[id]</b> met succes geschrapt.]]></nl>
+        </locale>
+        <locale name="message.groups.deleted" html="true">
+            <nl><![CDATA[De groepen <b>[groups]</b> zijn met succes geschrapt.]]></nl>
+        </locale>
+        <locale name="exception.user.no.address.exists">
+            <nl><![CDATA[Helaas heeft de gebruiker geen adres.]]></nl>
+        </locale>
+        <locale name="exception.user.name.already.exists">
+            <nl><![CDATA[Deze gebruikersnaam bestaat al.]]></nl>
+        </locale>
+        <locale name="user.settings.expire">
+            <nl><![CDATA[Datum van het verstrijken]]></nl>
+        </locale>
+        <locale name="user.settings.expire.always">
+            <nl><![CDATA[Altijd]]></nl>
+        </locale>
+        <locale name="user.settings.expire.date">
+            <nl><![CDATA[Datum / tijd]]></nl>
+        </locale>
+        <locale name="user.settings.authenticators">
+            <nl><![CDATA[Tweefactorauthenticatie]]></nl>
+        </locale>
+        <locale name="user.settings.authenticators.additionalSettings">
+            <nl><![CDATA[Aanvullende authenticatie-instellingen]]></nl>
+        </locale>
+        <locale name="user.settings.authenticators.2faList">
+            <nl><![CDATA[tweefactorauthenticatie methoden beschikbaar voor deze gebruiker]]></nl>
+        </locale>
+        <locale name="user.settings.authenticators.2faList.empty">
+            <nl><![CDATA[Geen tweefactorauthenticatie beschikbaar]]></nl>
+        </locale>
+        <locale name="user.settings.hasSeen2faInfo">
+            <nl><![CDATA[Heeft de notitie over tweefactorauthenticatie gezien]]></nl>
+        </locale>
+        <locale name="user.settings.hasSeen2faInfo.description" html="true">
+            <nl><![CDATA[
+            Deze instelling geeft aan of de gebruiker de tweefactorauthenticatie notificatie al heeft gezien.<br />
+             Als de optie niet is ingeschakeld, zal de gebruiker het bericht opnieuw zien de volgende keer dat ze inloggen.
+            De instelling treedt alleen in werking als de globale instellingen voor de Tecundaire Authenticator specificeren
+             dat gebruikers een bericht ontvangen en een tweede authenticatie kunnen instellen.
+            ]]></nl>
+        </locale>
+        <locale name="default.address">
+            <nl><![CDATA[Standaardadres]]></nl>
+        </locale>
+        <locale name="address.salutation.male">
+            <nl><![CDATA[De heer]]></nl>
+        </locale>
+        <locale name="address.salutation.female">
+            <nl><![CDATA[Mevrouw]]></nl>
+        </locale>
+        <locale name="address.salutation.company">
+            <nl><![CDATA[Onderneming]]></nl>
+        </locale>
+        <locale name="message.unknown.root.group">
+            <nl><![CDATA[Onbekende ROOT-groep. Neem contact op met een beheerder.]]></nl>
+        </locale>
+        <locale name="exception.guest.group.cannot.be.deleted">
+            <nl><![CDATA[De gastgroep kan niet verwijderd worden.]]></nl>
+        </locale>
+        <locale name="exception.everyone.group.cannot.be.deleted">
+            <nl><![CDATA[De Everyone-groep kan niet verwijderd worden.]]></nl>
+        </locale>
+        <locale name="usersAndGroups.input.search.placeholder">
+            <nl><![CDATA[Zoek naar een groep of gebruiker ...]]></nl>
+        </locale>
+        <locale name="usersAndGroups.no.results">
+            <nl><![CDATA[Geen resultaten gevonden]]></nl>
+        </locale>
+        <locale name="groups.group.title">
+            <nl><![CDATA[Groep: [group]]]></nl>
+        </locale>
+        <locale name="groups.group.delete.title">
+            <nl><![CDATA[Weet u zeker dat u de groep wilt verwijderen?]]></nl>
+        </locale>
+        <locale name="groups.group.delete.text">
+            <nl><![CDATA[Weet u zeker dat u de groep [group]wilt verwijderen?]]></nl>
+        </locale>
+        <locale name="groups.group.delete.information">
+            <nl><![CDATA[De groep zal volledig uit het systeem verwijderd worden en kan niet hersteld worden]]></nl>
+        </locale>
+        <locale name="groups.group.btn.save">
+            <nl><![CDATA[Opslaan]]></nl>
+        </locale>
+        <locale name="groups.group.btn.sendMail">
+            <nl><![CDATA[E-mail versturen]]></nl>
+        </locale>
+        <locale name="groups.group.btn.sendMail.no_permission">
+            <nl><![CDATA[U heeft niet de nodige toestemming om e-mails te sturen naar de gebruikers van deze groep]]></nl>
+        </locale>
+        <locale name="groups.group.btn.delete">
+            <nl><![CDATA[Groep verwijderen]]></nl>
+        </locale>
+        <locale name="groups.group.btn.permissions.alt">
+            <nl><![CDATA[Groepsrechten instellen]]></nl>
+        </locale>
+        <locale name="groups.group.btn.permissions.title">
+            <nl><![CDATA[Groepsrechten instellen]]></nl>
+        </locale>
+        <locale name="groups.input.no.results">
+            <nl><![CDATA[Geen resultaten gevonden]]></nl>
+        </locale>
+        <locale name="groups.panel.title">
+            <nl><![CDATA[Groepsbeheerder]]></nl>
+        </locale>
+        <locale name="groups.panel.btn.search">
+            <nl><![CDATA[Zoekgroep]]></nl>
+        </locale>
+        <locale name="groups.panel.btn.create">
+            <nl><![CDATA[Nieuwe groep aanmaken]]></nl>
+        </locale>
+        <locale name="groups.panel.btn.edit">
+            <nl><![CDATA[Groep bewerken]]></nl>
+        </locale>
+        <locale name="groups.panel.btn.delete">
+            <nl><![CDATA[Groep verwijderen]]></nl>
+        </locale>
+        <locale name="groups.panel.grid.admin">
+            <nl><![CDATA[Toegestaan om de administratie binnen te gaan]]></nl>
+        </locale>
+        <locale name="groups.panel.grid.users">
+            <nl><![CDATA[Gebruikers]]></nl>
+        </locale>
+        <locale name="groups.panel.search.title">
+            <nl><![CDATA[Groepszoeking]]></nl>
+        </locale>
+        <locale name="groups.panel.search.btn.search">
+            <nl><![CDATA[Start zoeken...]]></nl>
+        </locale>
+        <locale name="groups.panel.search.active.message">
+            <nl><![CDATA[
+                Zoekparameters zijn ingeschakeld. <br /> Klik hier om de searc te stoppen en alle groepen opnieuw te bekijken.]]></nl>
+        </locale>
+        <locale name="groups.panel.create.window.title">
+            <nl><![CDATA[Groep aanmaken]]></nl>
+        </locale>
+        <locale name="groups.panel.create.window.text">
+            <nl><![CDATA[Nieuwe groep aanmaken]]></nl>
+        </locale>
+        <locale name="groups.panel.create.window.sitemap.text">
+            <nl><![CDATA[Nieuwe groep]]></nl>
+        </locale>
+        <locale name="groups.panel.create.window.sitemap.information">
+            <nl><![CDATA[In welke groep moet de nieuwe groep worden opgericht?]]></nl>
+        </locale>
+        <locale name="groups.panel.create.window.new.group.title">
+            <nl><![CDATA[Nieuwe groepsnaam]]></nl>
+        </locale>
+        <locale name="groups.panel.create.window.new.group.text">
+            <nl><![CDATA[Nieuwe groepsnaam]]></nl>
+        </locale>
+        <locale name="groups.panel.create.window.new.group.information">
+            <nl><![CDATA[Voer de nieuwe groepsnaam in]]></nl>
+        </locale>
+        <locale name="groups.panel.delete.window.title">
+            <nl><![CDATA[Groepen verwijderen]]></nl>
+        </locale>
+        <locale name="groups.panel.delete.window.text">
+            <nl><![CDATA[U wilt de volgende groepen verwijderen:]]></nl>
+        </locale>
+        <locale name="groups.panel.delete.window.information">
+            <nl><![CDATA[De groepen zijn volledig uit het systeem verwijderd en kunnen niet hersteld worden]]></nl>
+        </locale>
+        <locale name="groups.entry.btn.remove">
+            <nl><![CDATA[Groep verwijderen]]></nl>
+        </locale>
+        <locale name="groups.sitemap.window.title">
+            <nl><![CDATA[Groepselectie]]></nl>
+        </locale>
+        <locale name="groups.sitemap.window.information">
+            <nl><![CDATA[Kies een groep.]]></nl>
+        </locale>
+        <locale name="users.user.title">
+            <nl><![CDATA[Gebruiker: [username]]]></nl>
+        </locale>
+        <locale name="users.user.btn.save">
+            <nl><![CDATA[Opslaan]]></nl>
+        </locale>
+        <locale name="users.user.btn.delete">
+            <nl><![CDATA[Verwijderen]]></nl>
+        </locale>
+        <locale name="users.user.btn.permissions.title">
+            <nl><![CDATA[Gebruikersrechten instellen]]></nl>
+        </locale>
+        <locale name="users.user.btn.permissions.alt">
+            <nl><![CDATA[Gebruikersrechten instellen]]></nl>
+        </locale>
+        <locale name="users.user.btn.sendMail">
+            <nl><![CDATA[E-mail versturen]]></nl>
+        </locale>
+        <locale name="users.user.btn.sendMail.no_permission">
+            <nl><![CDATA[U heeft niet de nodige toestemming om e-mails naar gebruikers te sturen]]></nl>
+        </locale>
+        <locale name="users.user.window.delete.title">
+            <nl><![CDATA[Gebruiker verwijderen]]></nl>
+        </locale>
+        <locale name="users.user.window.delete.information">
+            <nl><![CDATA[De gebruiker is volledig uit het systeem verwijderd en kan niet hersteld worden]]></nl>
+        </locale>
+        <locale name="users.user.window.delete.text">
+            <nl><![CDATA[U wilt de volgende gebruiker verwijderen:<br /><br />[userid]]]></nl>
+        </locale>
+        <locale name="users.user.address.table.phone">
+            <nl><![CDATA[Tel. / Fax / Mobil]]></nl>
+        </locale>
+        <locale name="users.user.address.table.btn.add">
+            <nl><![CDATA[Adres toevoegen]]></nl>
+        </locale>
+        <locale name="users.user.address.table.btn.delete">
+            <nl><![CDATA[Adres verwijderen]]></nl>
+        </locale>
+        <locale name="users.user.address.table.btn.edit">
+            <nl><![CDATA[Adres bewerken]]></nl>
+        </locale>
+        <locale name="users.user.table.phone">
+            <nl><![CDATA[Tel. / Fax / Mobil]]></nl>
+        </locale>
+        <locale name="users.user.address.edit">
+            <nl><![CDATA[Adres bewerken]]></nl>
+        </locale>
+        <locale name="users.user.address.window.delete.title">
+            <nl><![CDATA[Adres verwijderen]]></nl>
+        </locale>
+        <locale name="users.user.address.window.delete.text">
+            <nl><![CDATA[Wilt u het adres verwijderen?]]></nl>
+        </locale>
+        <locale name="users.user.address.window.delete.information">
+            <nl><![CDATA[Het adres kan niet hersteld worden]]></nl>
+        </locale>
+        <locale name="exception.users.address.delete.default">
+            <nl><![CDATA[Het standaardadres kan niet verwijderd worden. Stel eerst een ander adres in als standaardadres.]]></nl>
+        </locale>
+        <locale name="users.input.no.results">
+            <nl><![CDATA[Geen resultaten gevonden]]></nl>
+        </locale>
+        <locale name="users.address.btn.add">
+            <nl><![CDATA[Tel, fax, mobiel toevoegen]]></nl>
+        </locale>
+        <locale name="users.address.btn.edit">
+            <nl><![CDATA[Gemarkeerde nummer bewerken]]></nl>
+        </locale>
+        <locale name="users.address.btn.delete">
+            <nl><![CDATA[Gemarkeerde nummer verwijderen]]></nl>
+        </locale>
+        <locale name="users.address.mail.btn.add">
+            <nl><![CDATA[E-mailadres toevoegen]]></nl>
+        </locale>
+        <locale name="users.address.mail.btn.edit">
+            <nl><![CDATA[Bewerken van gemarkeerde e-mail]]></nl>
+        </locale>
+        <locale name="users.address.mail.btn.delete">
+            <nl><![CDATA[Verwijder gemarkeerde e-mail]]></nl>
+        </locale>
+        <locale name="users.address.phone.window.title">
+            <nl><![CDATA[Telefoon / Fax / Mobiel]]></nl>
+        </locale>
+        <locale name="users.address.phone.title">
+            <nl><![CDATA[Telefoon / Fax / Mobiel]]></nl>
+        </locale>
+        <locale name="users.address.phone.window.text">
+            <nl><![CDATA[Voer een telefoon, fax of mobiel nummer in.]]></nl>
+        </locale>
+        <locale name="users.address.phone.window.information">
+            <nl><![CDATA[Telefoon / Fax / Mobiel]]></nl>
+        </locale>
+        <locale name="users.address.phone.window.input.placeholder">
+            <nl><![CDATA[Telefoon, fax of mobiel nummer ...]]></nl>
+        </locale>
+        <locale name="users.address.phone.delete.window.title">
+            <nl><![CDATA[Telefoon / Fax / Mobiel]]></nl>
+        </locale>
+        <locale name="users.address.phone.delete.window.text">
+            <nl><![CDATA[Wilt u de telefooninvoer verwijderen?]]></nl>
+        </locale>
+        <locale name="users.address.phone.delete.window.information">
+            <nl><![CDATA[De ingang kan niet hersteld worden.]]></nl>
+        </locale>
+        <locale name="users.address.email.window.title">
+            <nl><![CDATA[E-mailadres]]></nl>
+        </locale>
+        <locale name="users.address.email.window.text">
+            <nl><![CDATA[Voer een e-mailadres in.]]></nl>
+        </locale>
+        <locale name="users.address.email.window.input.placeholder">
+            <nl><![CDATA[E-mailadres invoegen]]></nl>
+        </locale>
+        <locale name="users.address.email.delete.window.title">
+            <nl><![CDATA[E-mailadres verwijderen]]></nl>
+        </locale>
+        <locale name="users.address.email.delete.window.text">
+            <nl><![CDATA[Wilt u het e-mailadres verwijderen?]]></nl>
+        </locale>
+        <locale name="users.address.email.delete.window.information">
+            <nl><![CDATA[De ingang kan niet hersteld worden.]]></nl>
+        </locale>
+        <locale name="users.panel.title">
+            <nl><![CDATA[Gebruikersbeheer]]></nl>
+        </locale>
+        <locale name="users.panel.search.info">
+            <nl><![CDATA[
+                Zoekparameters worden geactiveerd.
+                Klik hier om de zoekopdracht te beëindigen en om alle gebruikers opnieuw weer te tonen.
+            ]]></nl>
+        </locale>
+        <locale name="users.panel.user.is.active">
+            <nl><![CDATA[Gebruiker is actief. Klik op de knop om de gebruiker uit te schakelen.]]></nl>
+        </locale>
+        <locale name="users.panel.user.is.deactive">
+            <nl><![CDATA[Gebruiker is inactief. Klik op de knop om de gebruiker te activeren.]]></nl>
+        </locale>
+        <locale name="users.panel.search.title">
+            <nl><![CDATA[Gebruikerszoekopdracht]]></nl>
+        </locale>
+        <locale name="users.panel.btn.search.alt">
+            <nl><![CDATA[Gebruiker zoeken]]></nl>
+        </locale>
+        <locale name="users.panel.btn.search.title">
+            <nl><![CDATA[Gebruiker zoeken]]></nl>
+        </locale>
+        <locale name="users.panel.btn.create">
+            <nl><![CDATA[Nieuwe gebruiker aanmaken]]></nl>
+        </locale>
+        <locale name="users.panel.btn.delete">
+            <nl><![CDATA[Gebruiker verwijderen]]></nl>
+        </locale>
+        <locale name="users.panel.btn.remove">
+            <nl><![CDATA[Gebruiker verwijderen]]></nl>
+        </locale>
+        <locale name="users.panel.search.btn.start">
+            <nl><![CDATA[Zoeken]]></nl>
+        </locale>
+        <locale name="users.panel.create.window.title">
+            <nl><![CDATA[Nieuwe gebruiker aanmaken]]></nl>
+        </locale>
+        <locale name="users.panel.create.window.text">
+            <nl><![CDATA[Nieuwe gebruikersnaam:]]></nl>
+        </locale>
+        <locale name="users.panel.create.window.submit">
+            <nl><![CDATA[Aanmaken]]></nl>
+        </locale>
+        <locale name="users.panel.create.window.information">
+            <nl><![CDATA[Maak één gebruiker aan met een gebruikersnaam of e-mailadres. Om inloggegevens per e-mail te versturen, gebruik Invite gebruiker.]]></nl>
+        </locale>
+        <locale name="users.panel.create.window.placeholder">
+            <nl><![CDATA[Gebruikersnaam of e-mailadres]]></nl>
+        </locale>
+        <locale name="users.panel.create.window.invite.button">
+            <nl><![CDATA[Gebruiker uitnodigen]]></nl>
+        </locale>
+        <locale name="users.panel.create.window.value.required">
+            <nl><![CDATA[Voer een gebruikersnaam of e-mailadres in.]]></nl>
+        </locale>
+        <locale name="users.panel.invite.window.title">
+            <nl><![CDATA[Gebruiker uitnodigen]]></nl>
+        </locale>
+        <locale name="users.panel.invite.window.headline">
+            <nl><![CDATA[Gebruiker per e-mail uitnodigen]]></nl>
+        </locale>
+        <locale name="users.panel.invite.window.information">
+            <nl><![CDATA[Voer het e-mailadres in en selecteer de groepen. De gebruiker ontvangt een wachtwoord per e-mail en moet het wijzigen bij eerste aanmelding.]]></nl>
+        </locale>
+        <locale name="users.panel.invite.window.email.title">
+            <nl><![CDATA[E-mailadres invoeren]]></nl>
+        </locale>
+        <locale name="users.panel.invite.window.email.description">
+            <nl><![CDATA[De logingegevens worden naar dit adres gestuurd. Het adres wordt ook opgeslagen als gebruikersnaam en e-mailadres.]]></nl>
+        </locale>
+        <locale name="users.panel.invite.window.groups.title">
+            <nl><![CDATA[Groepen selecteren]]></nl>
+        </locale>
+        <locale name="users.panel.invite.window.groups.description">
+            <nl><![CDATA[Kies de groepen waaraan de nieuwe gebruiker direct na het aanmaken moet worden toegewezen.]]></nl>
+        </locale>
+        <locale name="users.panel.invite.window.submit">
+            <nl><![CDATA[Uitnodigen]]></nl>
+        </locale>
+        <locale name="users.panel.invite.window.email.required">
+            <nl><![CDATA[Voer een e-mailadres in.]]></nl>
+        </locale>
+        <locale name="users.panel.invite.window.groups.required">
+            <nl><![CDATA[Selecteer ten minste één groep.]]></nl>
+        </locale>
+        <locale name="exception.create.user.exists">
+            <nl><![CDATA[De gebruikersnaam bestaat al.<br />Voer een andere gebruikersnaam in.]]></nl>
+        </locale>
+        <locale name="users.panel.delete.window.title">
+            <nl><![CDATA[Gebruikers verwijderen]]></nl>
+        </locale>
+        <locale name="users.panel.delete.window.text">
+            <nl><![CDATA[Gebruikersaccounts definitief verwijderen?]]></nl>
+        </locale>
+        <locale name="users.panel.delete.window.submit.user">
+            <nl><![CDATA[Gebruiker permanent verwijderen]]></nl>
+        </locale>
+        <locale name="users.panel.delete.window.submit.users">
+            <nl><![CDATA[Gebruikers permanent verwijderen]]></nl>
+        </locale>
+        <locale name="users.panel.delete.window.information">
+            <nl><![CDATA[Deze actie kan niet ongedaan worden gemaakt. De gebruikersrecords met hun ID's/UUID's zullen ook verwijderd worden. Om deze records te behouden, annuleer en kies de gegevens van de gebruiker wissen.]]></nl>
+        </locale>
+        <locale name="users.entry.user.remove">
+            <nl><![CDATA[Gebruiker verwijderen]]></nl>
+        </locale>
+        <locale name="users.panel.btn.edit">
+            <nl><![CDATA[Gebruiker bewerken]]></nl>
+        </locale>
+        <locale name="users.panel.deactivate.window.title">
+            <nl><![CDATA[Deaktivieren verwijderen]]></nl>
+        </locale>
+        <locale name="users.panel.deactivate.window.information">
+            <nl><![CDATA[
+                <p>Wilt u de gebruiker echt uitschakelen?</p> <p>De gebruiker kan niet inloggen op het systeem.</p>]]></nl>
+        </locale>
+        <locale name="users.panel.deactivate.window.text">
+            <nl><![CDATA[
+                U wilt de volgende gebruiker deactiveren: <br /><br /> [userid] - [username]]]></nl>
+        </locale>
+        <locale name="groups.panel.group.is.deactive">
+            <nl><![CDATA[Groep is inactief. Klik op de knop om de groep te activeren.]]></nl>
+        </locale>
+        <locale name="groups.panel.group.is.active">
+            <nl><![CDATA[Groep is actief. Klik op de knop om de groep uit te schakelen.]]></nl>
+        </locale>
+        <locale name="controls.group.table.btns.adduser">
+            <nl><![CDATA[Gebruiker(s) toevoegen]]></nl>
+        </locale>
+        <locale name="controls.group.table.btns.removeuser">
+            <nl><![CDATA[Gebruiker(s) verwijderen]]></nl>
+        </locale>
+        <locale name="controls.group.deleteusers.confirm.info">
+            <nl><![CDATA[Weet je zeker dat je de volgende gebruikers uit de groep <b>[groupName]</b> (#[groupId]) wilt verwijderen?<br/><br/>[users]]]></nl>
+        </locale>
+        <locale name="controls.group.deleteusers.confirm.title">
+            <nl><![CDATA[Gebruiker(s) verwijderen]]></nl>
+        </locale>
+        <locale name="exception.lib.user.exist">
+            <nl><![CDATA[Deze gebruikersnaam bestaat al]]></nl>
+        </locale>
+        <locale name="exception.lib.user.specify.username">
+            <nl><![CDATA[Voer een gebruikersnaam in]]></nl>
+        </locale>
+        <locale name="exception.user.register.email.exists">
+            <nl><![CDATA[Dit e-mailadres bestaat al, gebruik dan een ander e-mailadres.]]></nl>
+        </locale>
+        <locale name="exception.lib.user.not.found">
+            <nl><![CDATA[De gevraagde gebruiker werd niet gevonden in het systeem]]></nl>
+        </locale>
+        <locale name="exception.user.inactive">
+            <nl><![CDATA[Uw account is inactief.]]></nl>
+        </locale>
+        <locale name="exception.lib.user.illegal.signs">
+            <nl><![CDATA[
+                De gebruikersnaam bevat ongeldige tekens. Gebruik alleen letters, cijfers en speciale tekens _ ä ö ü ß            ]]></nl>
+        </locale>
+        <locale name="exception.lib.user.nobody.add.address">
+            <nl><![CDATA[
+                Deze gebruiker bestaat niet, daarom kan geen adres worden gedeponeerd. Maak een gebruiker aan.            ]]></nl>
+        </locale>
+        <locale name="exception.lib.user.wrong.uid">
+            <nl><![CDATA[Het werd doorgegeven geen of een onjuiste gebruiker ID]]></nl>
+        </locale>
+        <locale name="exception.lib.user.no.edit.rights">
+            <nl><![CDATA[U heeft geen rechten om deze gebruiker te bewerken]]></nl>
+        </locale>
+        <locale name="exception.lib.user.no.delete.permission">
+            <nl><![CDATA[U heeft geen rechten om deze gebruiker te verwijderen]]></nl>
+        </locale>
+        <locale name="exception.lib.user.address.mail.wrong.syntax">
+            <nl><![CDATA[E-mail syntaxis is onjuist]]></nl>
+        </locale>
+        <locale name="exception.lib.user.address.no.country">
+            <nl><![CDATA[Het adres is geen land toegewezen.]]></nl>
+        </locale>
+        <locale name="exception.lib.qui.group.doesnt.exist">
+            <nl><![CDATA[De groep bestaat niet.]]></nl>
+        </locale>
+        <locale name="exception.lib.qui.group.root.delete">
+            <nl><![CDATA[De hoofdgroep kan niet verwijderd worden]]></nl>
+        </locale>
+        <locale name="exception.lib.qui.group.no.edit.permissions">
+            <nl><![CDATA[U heeft geen rechten om groepen te bewerken.]]></nl>
+        </locale>
+        <locale name="exception.lib.qui.group.user.not.found">
+            <nl><![CDATA[Gebruiker niet gevonden.]]></nl>
+        </locale>
+        <locale name="exception.lib.qui.group.not.found">
+            <nl><![CDATA[Groep met identificatienummer:[groupId].]]></nl>
+        </locale>
+        <locale name="exception.lib.qui.manager.no.groupid">
+            <nl><![CDATA[Er wordt geen groeps-ID doorgegeven.]]></nl>
+        </locale>
+        <locale name="exception.usergroups.search.cannot.search.users.without.parameters">
+            <nl><![CDATA[De zoekopdracht van de gebruiker kan niet uitgevoerd worden zonder zoekparameters.]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.groups.title">
+            <nl><![CDATA[Groepsinstellingen]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.groups.description">
+            <nl><![CDATA[
+            <p>Wilt u QUIQQER gebruiken met een team of meer mensen?</p>
+            <p>We maken nu gebruikersgroepen en permissies in QUIQQER.
+             Afhankelijk van hoe u QUIQQER wilt gebruiken kunnen we verschillende gebruikersgroepen maken met verschillende permissies.
+            Kies welke setup beter past bij uw project.</p>
+            <p></p>
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.groups.text">
+            <nl><![CDATA[
+            Ik gebruik QUIQQER in een team met anderen en wil graag onderscheid maken tussen systeembeheerder, beheerder en editor.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.groups.alone.text">
+            <nl><![CDATA[Ik gebruik QUIQQER alleen of samen met enkele gebruikers die allemaal dezelfde beheerdersrechten hebben.]]></nl>
+        </locale>
+        <locale name="users.user.btn.wipe">
+            <nl><![CDATA[Gebruikersgegevens wissen]]></nl>
+        </locale>
+        <locale name="users.panel.wipe.window.title">
+            <nl><![CDATA[Gebruikersgegevens wissen]]></nl>
+        </locale>
+        <locale name="users.panel.wipe.window.text">
+            <nl><![CDATA[Permanent wissen van gebruikersgegevens?]]></nl>
+        </locale>
+        <locale name="users.panel.wipe.window.description">
+            <nl><![CDATA[De volgende accounts worden gemarkeerd als verwijderd. Namen, e-mailadressen, referenties, groepen en andere accountgegevens worden gewist; opgeslagen gebruikersadressen worden verwijderd.]]></nl>
+        </locale>
+        <locale name="users.panel.wipe.window.information">
+            <nl><![CDATA[Deze actie kan niet ongedaan worden gemaakt. De gebruiker registreert met zijn ID's/UUID's, maar aanmelden is niet langer mogelijk. Gegevens in andere modules, zoals facturen, worden niet automatisch verwijderd.]]></nl>
+        </locale>
+        <locale name="users.panel.delete.window.description">
+            <nl><![CDATA[De volgende gebruikersaccounts en hun opgeslagen adressen zullen volledig uit de gebruikersdatabase worden verwijderd.]]></nl>
+        </locale>
+        <locale name="message.user.wiped.successful">
+            <nl><![CDATA[De gebruikersgegevens zijn gewist. De accounts blijven gemarkeerd als verwijderd.]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="php">
+
+        <locale name="exception.lib.user.nobody.get.address">
+            <nl><![CDATA[De gebruiker Niemand kan geen adres hebben.]]></nl>
+        </locale>
+        <locale name="exception.lib.user.address.not.found">
+            <nl><![CDATA[Kon het adres [addressId] voor de gebruiker [userId] niet vinden.]]></nl>
+        </locale>
+        <locale name="user.create.new.username">
+            <nl><![CDATA[Nieuwe gebruiker]]></nl>
+        </locale>
+        <locale name="message.users.activated">
+            <nl><![CDATA[De gebruikers [users] zijn succesvol geactiveerd.]]></nl>
+        </locale>
+        <locale name="message.users.deactivated">
+            <nl><![CDATA[De gebruikers [users] zijn met succes gedeactiveerd.]]></nl>
+        </locale>
+
+        <locale name="exception.user.one.superuser.must.exists">
+            <nl><![CDATA[
+                Gebruiker kan niet worden vernietigd of gedeactiveerd.
+                Er moet ten minste één supergebruiker in het systeem zitten.
+            ]]></nl>
+        </locale>
+        <locale name="exception.user.save.one.superuser.must.exists">
+            <nl><![CDATA[
+                Gebruiker kan niet worden opgeslagen. Er moet minstens één supergebruiker in het systeem zitten.
+            ]]></nl>
+        </locale>
+        <locale name="exception.user_cannot_delete_himself">
+            <nl><![CDATA[U kunt uw eigen gebruikersaccount niet verwijderen.]]></nl>
+        </locale>
+        <locale name="exception.superuser_cannot_delete_himself">
+            <nl><![CDATA[U als Super User kunt uw eigen gebruikersaccount niet verwijderen.]]></nl>
+        </locale>
+        <locale name="exception.user.one.active.user.must.exists">
+            <nl><![CDATA[
+                Gebruiker kan niet worden vernietigd of gedeactiveerd.
+                Er moet ten minste één actieve gebruiker in het systeem zijn.
+            ]]></nl>
+        </locale>
+
+        <locale name="message.user.deleted.successful">
+            <nl><![CDATA[
+            De gebruikers [ids] zijn succesvol verwijderd
+            ]]></nl>
+        </locale>
+        <locale name="exception.group.create.id.creation.error">
+            <nl><![CDATA[
+                De groep kon niet worden aangemaakt.
+                Er is een fout opgetreden bij het aanmaken van het ID.
+            ]]></nl>
+        </locale>
+        <locale name="exception.too.many.addresses">
+            <nl><![CDATA[U kunt geen verdere adressen aanmaken.]]></nl>
+        </locale>
+        <locale name="user.settings.showNamesInSitemap">
+            <nl><![CDATA[Sitenamen tonen in de sitemap]]></nl>
+        </locale>
+        <locale name="user.settings.showNamesInSitemap.description">
+            <nl><![CDATA[
+                 Standaard wordt de titel van elke site weergegeven in de projectsitemap.
+                 Als u echter wilt dat de naam in de sitemap wordt weergegeven, kunt u deze hier wijzigen.
+            ]]></nl>
+        </locale>
+
+        <locale name="exception.user.save.mail.exists">
+            <nl><![CDATA[
+                De gebruiker kon niet worden opgeslagen. Het e-mailadres van de gebruiker wordt al gebruikt door een andere gebruiker.
+                Zolang e-mail login is geactiveerd, kunnen gebruikers niet hetzelfde e-mailadres hebben.
+            ]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="js">
+        <locale name="control.groups.select.search.field.placeholder">
+            <nl><![CDATA[Zoek naar een groep ...]]></nl>
+        </locale>
+        <locale name="control.users.select.search.field.placeholder">
+            <nl><![CDATA[Zoek naar een gebruiker ...]]></nl>
+        </locale>
+        <locale name="control.usersgroups.select.search.field.placeholder">
+            <nl><![CDATA[Zoek naar een groep of een gebruiker ...]]></nl>
+        </locale>
+        <locale name="control.usersgroups.window.search.title">
+            <nl><![CDATA[Gebruiker en groep zoeken]]></nl>
+        </locale>
+    </groups>
+</locales>
+</quiqqer>

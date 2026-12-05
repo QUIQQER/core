@@ -1,0 +1,598 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiqqer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://www.quiqqer.com/docs/schemas/2.x/locale.xsd">
+<locales>
+    <groups name="quiqqer/core" datatype="js,php">
+        <locale name="text.mail.subject">
+            <nl><![CDATA[QUIQQER Test E-mail]]></nl>
+        </locale>
+        <locale name="text.mail.body" html="true">
+            <nl><![CDATA[Dit is een test email]]></nl>
+        </locale>
+        <locale name="test.mail.button">
+            <nl><![CDATA[test e-mailinstellingen]]></nl>
+        </locale>
+        <locale name="mail.settings.verify_peer">
+            <nl><![CDATA[Vereist verificatie van de SSL-certificaten.]]></nl>
+        </locale>
+        <locale name="mail.settings.verify_peer_name">
+            <nl><![CDATA[Vereist verificatie van de naam van de peer.]]></nl>
+        </locale>
+        <locale name="mail.settings.allow_self_signed">
+            <nl><![CDATA[Zelf ondertekende certificaten toestaan.]]></nl>
+        </locale>
+        <locale name="message.testmail.success" html="true">
+            <nl><![CDATA[
+            Test Email succesvol verzenden. U kunt een gedetailleerde Log in mailtest.log of debug.log vinden.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.verified.mail2fa.mail.subject">
+            <nl><![CDATA[
+            Uw login code voor [host]
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.verified.mail2fa.mail.content" html="true">
+            <nl><![CDATA[<p>Hallo,</p><p>Je verificatiecode voor het aanmelden bij <strong>[host]</strong> is:</p><p style="font-size: 1.5em; font-weight: bold; letter-spacing: 2px;">[code]</p><p>Voer deze code in om verder te gaan. De code is maar kort geldig.</p><p>Heb je deze code niet aangevraagd? Dan kun je dit bericht negeren.</p><p>Met vriendelijke groet,<br>Het team van [host]</p>]]></nl>
+        </locale>
+        <locale name="quiqqer.enable.mail2fa.mail.subject">
+            <nl><![CDATA[[host]: Controleer uw e-mailadres]]></nl>
+        </locale>
+        <locale name="quiqqer.enable.mail2fa.mail.content" html="true">
+            <nl><![CDATA[<p>Hallo,</p><p>Je code om je e-mailadres te verifiëren bij <strong>[host]</strong> is:</p><p>Met deze bevestiging schakel je tweefactorauthenticatie nog niet in. Je kunt dit daarna apart instellen.</p><p style="font-size: 1.5em; font-weight: bold; letter-spacing: 2px;">[code]</p><p>Voer deze code in om verder te gaan. De code is maar kort geldig.</p><p>Heb je deze code niet aangevraagd? Dan kun je dit bericht negeren.</p><p>Met vriendelijke groet, het team van [host]</p>]]></nl>
+        </locale>
+        <locale name="message.contact.successful">
+            <nl><![CDATA[Bedankt voor uw e-mail. Wij nemen zo spoedig mogelijk contact met u op.]]></nl>
+        </locale>
+        <locale name="control.contact.send.button">
+            <nl><![CDATA[Verzenden]]></nl>
+        </locale>
+        <locale name="users.invite.mail.subject">
+            <nl><![CDATA[Uitnodiging om een gebruiker te registreren voor [domain]]]></nl>
+        </locale>
+        <locale name="users.invite.mail.body">
+            <nl><![CDATA[Hallo [email],<br><br>[username] heeft je uitgenodigd om een account te activeren in het systeem [domain].<br>Meld je bij <a href="[backendUrl]">[backendUrl]</a> aan met de gebruikersnaam <b>[email]</b> en het wachtwoord <b>[password]</b> om je account te activeren.<br><br>Na je eerste aanmelding vragen we je om je wachtwoord te wijzigen. Kies een sterk wachtwoord.<br><br>Meer informatie en instructies staan op: <a href="https://www.quiqqer.de/FAQ/onboarding">www.quiqqer.de/FAQ/onboarding</a>.]]></nl>
+        </locale>
+        <locale name="mail.auth.password_reset_confirm.subject">
+            <nl><![CDATA[Wachtwoord resetten]]></nl>
+        </locale>
+        <locale name="mail.auth.password_reset_confirm.body">
+            <nl><![CDATA[<h1>Hallo [username],</h1><p>Je hebt op [date] gevraagd om je wachtwoord opnieuw in te stellen. Je ontvangt een wachtwoord waarmee je je kunt aanmelden om een nieuw wachtwoord te kiezen. Bevestig je aanvraag via deze link:<br><br><a href="[confirmLink]">[confirmLink]</a></p><p><b>Let op:</b> Heb je dit niet aangevraagd? Dan kun je dit bericht negeren.</p>]]></nl>
+        </locale>
+        <locale name="mail.auth.password_reset_newpassword.subject">
+            <nl><![CDATA[Nieuw login-wachtwoord]]></nl>
+        </locale>
+        <locale name="mail.auth.password_reset_newpassword.body">
+            <nl><![CDATA[<h1>Hallo [username],</h1><p>Je hebt gevraagd om je wachtwoord opnieuw in te stellen. Je kunt je aanmelden met het volgende wachtwoord.<br><br><b>Wachtwoord:</b> [newPassword]</p>]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.title">
+            <nl><![CDATA[E-mailinstellingen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.admin">
+            <nl><![CDATA[Administratie e-mail]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.admin.desc">
+            <nl><![CDATA[Foutmeldingen / informatie zal naar deze e-mail worden verzonden]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.smtp.title">
+            <nl><![CDATA[SMTP-instellingen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.smtp.activasion">
+            <nl><![CDATA[SMTP-e-maillevering activeren]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.smtp.server">
+            <nl><![CDATA[SMTP-server]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.smtp.port">
+            <nl><![CDATA[SMTP-poort]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.smtp.secure">
+            <nl><![CDATA[Verbindingszekerheid]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.SMTPIpVersion">
+            <nl><![CDATA[IP-versie]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.SMTPIpVersion.option.auto">
+            <nl><![CDATA[automatisch]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.SMTPIpVersion.option.ipv4">
+            <nl><![CDATA[IPv4]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.SMTPIpVersion.option.ipv6">
+            <nl><![CDATA[IPv6]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.smtp.auth.title">
+            <nl><![CDATA[SMTP-authenticatie]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.smtp.auth.activasion">
+            <nl><![CDATA[SMTP-authenticatie activeren?]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.smtp.auth.user">
+            <nl><![CDATA[SMTP-gebruiker]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.smtp.auth.password">
+            <nl><![CDATA[SMTP-wachtwoord]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.smtp.auth.MAILFrom">
+            <nl><![CDATA[E-mailadres van de afzender]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.smtp.auth.MAILFrom.description">
+            <nl><![CDATA[E-mailadres van de afzender dat door de ontvanger wordt weergegeven]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.smtp.auth.MAILReplyTo">
+            <nl><![CDATA[Beantwoorden aan e-mailadres]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.smtp.auth.MAILReplyTo.description">
+            <nl><![CDATA[E-mailadres waarnaar het antwoord moet worden verzonden.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.logging">
+            <nl><![CDATA[E-mailloggen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.logging.description">
+            <nl><![CDATA[De volledige postzending wordt door QUIQQER gelogd]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.smtp.debug">
+            <nl><![CDATA[SMTP-debugniveau]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.admin_bcc">
+            <nl><![CDATA[Administratie E-mail als BCC]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.admin_bcc.description">
+            <nl><![CDATA[
+            Elke e-mail wordt bovendien verzonden naar de administratie e-mail als BCC.
+            Deze instelling kan worden gebruikt om te controleren of de e-mail soepel wordt verzonden.
+            ]]></nl>
+        </locale>
+        <locale name="control.contact.name">
+            <nl><![CDATA[Naam]]></nl>
+        </locale>
+        <locale name="control.contact.name.placeholder">
+            <nl><![CDATA[Voer hier uw voor- en achternaam in]]></nl>
+        </locale>
+        <locale name="control.contact.email">
+            <nl><![CDATA[E-mail]]></nl>
+        </locale>
+        <locale name="control.contact.email.placeholder">
+            <nl><![CDATA[Voer hier uw e-mailadres in]]></nl>
+        </locale>
+        <locale name="control.contact.message">
+            <nl><![CDATA[Bericht]]></nl>
+        </locale>
+        <locale name="control.contact.message.placeholder">
+            <nl><![CDATA[Uw bericht aan ons]]></nl>
+        </locale>
+        <locale name="exception.contact.params.empty">
+            <nl><![CDATA[Contact E-mail kon niet verzonden worden. Vul alle benodigde velden in.]]></nl>
+        </locale>
+        <locale name="exception.contact.wrong.email">
+            <nl><![CDATA[Contact E-mail kon niet verzonden worden. Voer een geldige e-mail in.]]></nl>
+        </locale>
+        <locale name="exception.not.correct.email">
+            <nl><![CDATA[Voer een geldig e-mailadres in.]]></nl>
+        </locale>
+        <locale name="exception.contact.send.mail">
+            <nl><![CDATA[
+                <p>Sorry, cour contact E-mail kon niet worden verzonden.</p>
+                <p>Probeer het opnieuw per a later.</p>
+            ]]></nl>
+        </locale>
+        <locale name="lib.qui.exceptions.handler.mail.subject">
+            <nl><![CDATA[Fout op [host] op [url]]]></nl>
+        </locale>
+        <locale name="templates.mail.header.title">
+            <nl><![CDATA[]]></nl>
+        </locale>
+        <locale name="templates.mail.footer.links">
+            <nl><![CDATA[&nbsp;]]></nl>
+        </locale>
+        <locale name="templates.mail.footer.text">
+            <nl><![CDATA[&nbsp;]]></nl>
+        </locale>
+        <locale name="templates.mail.body.header.social" html="true">
+            <nl><![CDATA[
+                 <a href="https://www.facebook.com/Quiqqer" target="_blank" rel="noreferrer" style="color: #666666; text-decoration: none; padding: 0 10px;">
+                    <img alt="QUIQQER auf Facebook" src="https://www.quiqqer.com/media/cache/quiqqer/email/facebook.png" />
+                 </a>
+
+                 <a href="https://twitter.com/PCSG_DEV" target="_blank" rel="noreferrer" style="color: #666666; text-decoration: none; padding: 0 10px;">
+                     <img width="15" height="15" src="https://www.quiqqer.com/media/cache/quiqqer/email/twitter.png"
+                          alt="QUIQQER auf Twitter">
+                 </a>
+
+                 <a href="https://dev.quiqqer.com/" target="_blank" rel="noreferrer" style="color: #666666; text-decoration: none; padding: 0 10px;">
+                     <img width="15" height="15" src="https://www.quiqqer.com/media/cache/quiqqer/email/gitlab.png"
+                          alt="QUIQQER auf Gitlab">
+                 </a>
+
+                 <a href="https://discord.gg/tjaMEgv" target="_blank" rel="noreferrer" style="color: #666666; text-decoration: none; padding: 0 10px;">
+                     <img width="15" height="15" src="https://www.quiqqer.com/media/cache/quiqqer/email/discord.png"
+                          alt="QUIQQER bei Discord">
+                 </a>
+             ]]></nl>
+        </locale>
+        <locale name="templates.mail.body.footer.text" html="true">
+            <nl><![CDATA[
+                <p style="padding: 0; margin: 0;">&copy; [year]<br/>Bezoek <a href="https://www.quiqqer.com">QUIQQQER</a> website</p>]]></nl>
+        </locale>
+        <locale name="templates.mail.body.footer.social" html="true">
+            <nl><![CDATA[
+                 <a href="https://www.facebook.com/Quiqqer" target="_blank" rel="noreferrer" style="color: #666666; text-decoration: none; padding: 0 10px;">
+                    <img alt="QUIQQER auf Facebook" src="https://www.quiqqer.com/media/cache/quiqqer/email/facebook.png" />
+                 </a>
+
+                 <a href="https://twitter.com/PCSG_DEV" target="_blank" rel="noreferrer" style="color: #666666; text-decoration: none; padding: 0 10px;">
+                     <img width="15" height="15" src="https://www.quiqqer.com/media/cache/quiqqer/email/twitter.png"
+                          alt="QUIQQER auf Twitter">
+                 </a>
+
+                 <a href="https://dev.quiqqer.com/" target="_blank" rel="noreferrer" style="color: #666666; text-decoration: none; padding: 0 10px;">
+                     <img width="15" height="15" src="https://www.quiqqer.com/media/cache/quiqqer/email/gitlab.png"
+                          alt="QUIQQER auf Gitlab">
+                 </a>
+
+                 <a href="https://discord.gg/tjaMEgv" target="_blank" rel="noreferrer" style="color: #666666; text-decoration: none; padding: 0 10px;">
+                     <img width="15" height="15" src="https://www.quiqqer.com/media/cache/quiqqer/email/discord.png"
+                          alt="QUIQQER bei Discord">
+                 </a>
+             ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.smtp.auth.MAILFromText.description">
+            <nl><![CDATA[Naam van de afzender die aan de ontvanger wordt getoond.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.smtp.auth.MAILFromText">
+            <nl><![CDATA[Weergegeven afzendernaam]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.queueLimitPerHour">
+            <nl><![CDATA[Max. aantal mails per uur]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.queueLimitPerHour.desc">
+            <nl><![CDATA[
+                Geeft het maximum aantal e-mails aan dat binnen een uur verzonden kan worden. <b>0 = no limit</b>.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.queueMaxRetries">
+            <nl><![CDATA[Max. herhalingen per post in de wachtrij]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.queueMaxRetries.desc">
+            <nl><![CDATA[
+                Bepaalt hoe vaak een in de wachtrij geplaatste e-mail wordt opgehaald na fouten voordat deze wordt geannuleerd. <b>0 = geen limiet</b>.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.queue.desc">
+            <nl><![CDATA[E-mails worden opgeslagen in een wachtrij totdat het zeker is dat ze zijn verzonden.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.queue">
+            <nl><![CDATA[E-mailwachtrij inschakelen]]></nl>
+        </locale>
+        <locale name="mailqueue.panel.title">
+            <nl><![CDATA[E-mailwachtrij]]></nl>
+        </locale>
+        <locale name="mailqueue.filter.search.placeholder">
+            <nl><![CDATA[E-mails in de wachtrij zoeken (subject, afzender, ontvanger, inhoud ...)]]></nl>
+        </locale>
+        <locale name="mailqueue.grid.header.lastsend">
+            <nl><![CDATA[Laatste verzending]]></nl>
+        </locale>
+        <locale name="mailqueue.grid.header.status">
+            <nl><![CDATA[Status]]></nl>
+        </locale>
+        <locale name="mailqueue.grid.header.retry">
+            <nl><![CDATA[Herhalingen]]></nl>
+        </locale>
+        <locale name="mailqueue.grid.header.subject">
+            <nl><![CDATA[Onderwerp]]></nl>
+        </locale>
+        <locale name="mailqueue.grid.header.to">
+            <nl><![CDATA[Aan]]></nl>
+        </locale>
+        <locale name="mailqueue.delete.button">
+            <nl><![CDATA[Verwijderen]]></nl>
+        </locale>
+        <locale name="mailqueue.delete.dialog.title">
+            <nl><![CDATA[E-mails in de wachtrij verwijderen]]></nl>
+        </locale>
+        <locale name="mailqueue.delete.dialog.text">
+            <nl><![CDATA[Weet u zeker dat u de geselecteerde e-mails in de wachtrij wilt verwijderen?]]></nl>
+        </locale>
+        <locale name="mailqueue.status.added">
+            <nl><![CDATA[Toegevoegd]]></nl>
+        </locale>
+        <locale name="mailqueue.status.sent">
+            <nl><![CDATA[Verzonden]]></nl>
+        </locale>
+        <locale name="mailqueue.status.sending">
+            <nl><![CDATA[Verzenden]]></nl>
+        </locale>
+        <locale name="mailqueue.status.error">
+            <nl><![CDATA[Fout]]></nl>
+        </locale>
+        <locale name="mailqueue.status.canceled">
+            <nl><![CDATA[Geannuleerd]]></nl>
+        </locale>
+        <locale name="mailqueue.mail.panel.title">
+            <nl><![CDATA[E-mail in de wachtrij]]></nl>
+        </locale>
+        <locale name="mailqueue.mail.panel.error.no_mail_id">
+            <nl><![CDATA[Geen post-id opgegeven.]]></nl>
+        </locale>
+        <locale name="mailqueue.mail.panel.error.not_found">
+            <nl><![CDATA[Post niet gevonden.]]></nl>
+        </locale>
+        <locale name="mailqueue.mail.field.status">
+            <nl><![CDATA[Status]]></nl>
+        </locale>
+        <locale name="mailqueue.mail.field.lastsend">
+            <nl><![CDATA[Laatste verzending]]></nl>
+        </locale>
+        <locale name="mailqueue.mail.field.retry">
+            <nl><![CDATA[Herhalingen]]></nl>
+        </locale>
+        <locale name="mailqueue.mail.field.from">
+            <nl><![CDATA[Van]]></nl>
+        </locale>
+        <locale name="mailqueue.mail.field.to">
+            <nl><![CDATA[Aan]]></nl>
+        </locale>
+        <locale name="mailqueue.mail.field.reply_to">
+            <nl><![CDATA[Antwoord-naar]]></nl>
+        </locale>
+        <locale name="mailqueue.mail.field.cc">
+            <nl><![CDATA[CC]]></nl>
+        </locale>
+        <locale name="mailqueue.mail.field.bcc">
+            <nl><![CDATA[BCC]]></nl>
+        </locale>
+        <locale name="mailqueue.mail.field.errors">
+            <nl><![CDATA[Fouten]]></nl>
+        </locale>
+        <locale name="mailqueue.mail.field.body_html">
+            <nl><![CDATA[Lichaam (HTML)]]></nl>
+        </locale>
+        <locale name="mailqueue.mail.field.body_text">
+            <nl><![CDATA[Lichaam (tekst)]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.maxAttachmentSize">
+            <nl><![CDATA[Max. bijlagegrootte (Byte)]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.email.maxAttachmentSize.desc">
+            <nl><![CDATA[Bepaalt de maximale grootte van één e-mailbijlage in bytes. Standaard: <b>52428800</b> (50 MB).]]></nl>
+        </locale>
+        <locale name="message.missing.admin.mail">
+            <nl><![CDATA[
+            Opmerking: Stel een administratie e-mail in onder Instellingen -> Systeem -> E-Mail.
+            Op deze manier kan QUIQQER u op de hoogte brengen van fouten.
+            ]]></nl>
+        </locale>
+
+
+        <locale name="quiqqer.setup.mail.title">
+            <nl><![CDATA[E-mail beheerder]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.mail.description">
+            <nl><![CDATA[
+                Voer een e-mailadres in dat gebruikt zal worden als algemeen e-mailadres.
+                Dit is waar u foutmeldingen en informatie ontvangt.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.mail.label">
+            <nl><![CDATA[E-mailadres]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.mail.placeholder">
+            <nl><![CDATA[hello@email.tld]]></nl>
+        </locale>
+
+        <locale name="quiqqer.setup.mail.smtp.title">
+            <nl><![CDATA[Instellingen voor SMTP-mailserver]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.mail.smtp.description">
+            <nl><![CDATA[
+            De SMPT-server is verantwoordelijk voor het versturen van e-mails.
+            Als u een SMPT-server gebruikt voor het versturen van e-mails, vul dan de gegevens van de server in.
+            ]]></nl>
+        </locale>
+
+
+        <locale name="security.update.console.mail.failure.subject">
+            <nl><![CDATA[Geautomatiseerde beveiligingsupdate mislukt - [host]]]></nl>
+        </locale>
+        <locale name="security.update.console.mail.failure.body" html="true">
+            <nl><![CDATA[<p>De automatische beveiligingsupdate is mislukt. Bekijk a.u.b. de onderstaande fout en het updatelogboek. Als de installatie al was gestart, blijft de onderhoudsmodus ingeschakeld totdat de installatie is gecontroleerd en gerepareerd.</p>]]></nl>
+        </locale>
+        <locale name="security.update.console.mail.subject">
+            <nl><![CDATA[Geautomatiseerde beveiligingsupdate werd uitgevoerd - [host]]]></nl>
+        </locale>
+        <locale name="security.update.console.mail.body" html="true">
+            <nl><![CDATA[
+            <p>Hallo,</p>
+            <br />
+            <p> Ik wil u graag informeren dat een geautomatiseerde beveiligingsupdate succesvol is uitgevoerd.
+            U kunt het logbestand van de update vinden in de bijlage van deze e-mail.</p>
+            <p> Controleer het logbestand.</o>
+           ]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="php">
+
+        <locale name="message.ajax.user.sendMail.success">
+            <nl><![CDATA[De e-mail is succesvol verzonden naar gebruiker [user].]]></nl>
+        </locale>
+        <locale name="message.ajax.groups.sendMail.success">
+            <nl><![CDATA[De e-mail is met succes verzonden naar [count] unieke e-mailadres(es) van groep [group].]]></nl>
+        </locale>
+        <locale name="mails.user.new_password.subject">
+            <nl><![CDATA[Uw nieuwe login-wachtwoord]]></nl>
+        </locale>
+        <locale name="mails.user.new_password.body">
+            <nl><![CDATA[Hallo [name],<br/><br/>Een beheerder heeft je wachtwoord opnieuw ingesteld. Je kunt je nu aanmelden met je e-mailadres en het volgende wachtwoord:<br/><br/>[password]<br/><br/>[forceNewMsg]]]></nl>
+        </locale>
+        <locale name="mails.user.new_password.body.force_new">
+            <nl><![CDATA[
+Na het inloggen wordt u gevraagd een nieuw wachtwoord in te stellen.
+]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="js">
+        <locale name="controls.SendUserMail.title">
+            <nl><![CDATA[E-mail naar gebruiker sturen]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.tpl.labelMailSubject">
+            <nl><![CDATA[Onderwerp]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.tpl.labelMailContent">
+            <nl><![CDATA[Inhoud]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.tpl.labelPlaceholders">
+            <nl><![CDATA[Beschikbare plaatshouders]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.tpl.placeholdersHint">
+            <nl><![CDATA[Adresgegevens worden ontleend aan het standaardadres. Velden mogen leeg blijven als er geen waarde in het adres is opgeslagen. Gebruik altijd plaatshouders met vierkante haakjes.]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.placeholder.userUuid">
+            <nl><![CDATA[Gebruiker UUID]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.placeholder.userId">
+            <nl><![CDATA[Gebruikers-ID]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.placeholder.userSalutation">
+            <nl><![CDATA[Gegroet]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.placeholder.userFirstname">
+            <nl><![CDATA[Voornaam]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.placeholder.userLastname">
+            <nl><![CDATA[Achternaam]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.placeholder.userStreetNo">
+            <nl><![CDATA[Straat en huisnummer]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.placeholder.userCity">
+            <nl><![CDATA[Stad]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.placeholder.userCountry">
+            <nl><![CDATA[Land]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.placeholder.userEmail">
+            <nl><![CDATA[Gebruikers e-mailadres]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.placeholder.userCompany">
+            <nl><![CDATA[Onderneming]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.placeholder.userZip">
+            <nl><![CDATA[Postcode]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.placeholder.userUsername">
+            <nl><![CDATA[Gebruikersnaam]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.submit">
+            <nl><![CDATA[E-mail nu versturen]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.user_no_mail">
+            <nl><![CDATA[
+                Er kan momenteel geen e-mail naar deze gebruiker worden verzonden omdat er geen e-mailadres in de gebruikersgegevens zit. Stel eerst een e-mailadres in voor deze gebruiker.]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.empty_subject">
+            <nl><![CDATA[Geef een e-mail onderwerp.]]></nl>
+        </locale>
+        <locale name="controls.SendUserMail.empty_body">
+            <nl><![CDATA[Geef inhoud voor de e-mail.]]></nl>
+        </locale>
+
+        <locale name="controls.SendGroupMail.title">
+            <nl><![CDATA[E-mail versturen naar groepsgebruikers]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.tpl.labelRecipientCount">
+            <nl><![CDATA[Unieke e-mailadressen]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.tpl.labelMailSubject">
+            <nl><![CDATA[Onderwerp]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.tpl.labelMailContent">
+            <nl><![CDATA[Inhoud]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.tpl.labelPlaceholders">
+            <nl><![CDATA[Beschikbare plaatshouders]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.tpl.placeholdersHint">
+            <nl><![CDATA[Adresgegevens worden ontleend aan het standaardadres. Velden mogen leeg blijven als er geen waarde in het adres is opgeslagen. Gebruik altijd plaatshouders met vierkante haakjes.]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.placeholder.userUuid">
+            <nl><![CDATA[Gebruiker UUID]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.placeholder.userId">
+            <nl><![CDATA[Gebruikers-ID]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.placeholder.userSalutation">
+            <nl><![CDATA[Gegroet]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.placeholder.userFirstname">
+            <nl><![CDATA[Voornaam]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.placeholder.userLastname">
+            <nl><![CDATA[Achternaam]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.placeholder.userStreetNo">
+            <nl><![CDATA[Straat en huisnummer]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.placeholder.userCity">
+            <nl><![CDATA[Stad]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.placeholder.userCountry">
+            <nl><![CDATA[Land]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.placeholder.userEmail">
+            <nl><![CDATA[Gebruikers e-mailadres]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.placeholder.userCompany">
+            <nl><![CDATA[Onderneming]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.placeholder.userZip">
+            <nl><![CDATA[Postcode]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.placeholder.userUsername">
+            <nl><![CDATA[Gebruikersnaam]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.placeholder.groupTitle">
+            <nl><![CDATA[Groepstitel]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.placeholder.groupUuid">
+            <nl><![CDATA[Groep UUID]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.placeholder.groupId">
+            <nl><![CDATA[Groeps-ID]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.submit">
+            <nl><![CDATA[E-mail bevestigen met voorbeeld]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.no_recipients">
+            <nl><![CDATA[Momenteel kan geen e-mail naar deze groep worden verzonden omdat geen van de groepsgebruikers een e-mailadres heeft opgeslagen.]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.empty_subject">
+            <nl><![CDATA[Geef een e-mail onderwerp.]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.empty_body">
+            <nl><![CDATA[Geef inhoud voor de e-mail.]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.confirm.title">
+            <nl><![CDATA[Bevestig e-mail verzenden]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.confirm.information">
+            <nl><![CDATA[U staat op het punt om een e-mail te sturen naar [count] unieke e-mailadres(es) van de groep "[group]."]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.confirm.text">
+            <nl><![CDATA[Wilt u de e-mail nu versturen?]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.confirm.preview.title">
+            <nl><![CDATA[Voorbeeld van de laatste e-mail]]></nl>
+        </locale>
+        <locale name="controls.SendGroupMail.confirm.submit">
+            <nl><![CDATA[E-mail nu versturen]]></nl>
+        </locale>
+
+        <locale name="controls.email.select.email_invalid">
+            <nl><![CDATA[Dit e-mailadres is ongeldig. Voer een geldig e-mailadres in.]]></nl>
+        </locale>
+        <locale name="controls.email.select.email_already_added">
+            <nl><![CDATA[Dit e-mailadres is al toegevoegd.]]></nl>
+        </locale>
+        <locale name="control.email.select.placeholder">
+            <nl><![CDATA[E-mailadres]]></nl>
+        </locale>
+    </groups>
+</locales>
+</quiqqer>

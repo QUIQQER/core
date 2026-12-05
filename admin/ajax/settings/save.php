@@ -101,8 +101,10 @@ QUI::getAjax()->registerFunction(
                     unset($params['db']);
                 }
 
+                $configuredVersion = QUI::conf('globals', 'quiqqer_version');
+
                 if (empty($params['globals']['quiqqer_version'])) {
-                    $params['globals']['quiqqer_version'] = QUI::conf('globals', 'quiqqer_version');
+                    $params['globals']['quiqqer_version'] = $configuredVersion;
                 }
 
                     // nonce check
@@ -115,6 +117,22 @@ QUI::getAjax()->registerFunction(
 
                 if ($currentNonce !== $oldNonce) {
                     throw new QUI\Exception('Could not save QUIQQER config');
+                }
+
+                $version = $params['globals']['quiqqer_version'];
+
+                if ($version !== $configuredVersion) {
+                    QUI\Permissions\Permission::checkPermission('quiqqer.system.update');
+
+                    if (!is_string($version)) {
+                        throw new QUI\Exception('Invalid QUIQQER version', 400);
+                    }
+
+                    try {
+                        QUI::getPackageManager()->validateQuiqqerVersion($version);
+                    } catch (UnexpectedValueException) {
+                        throw new QUI\Exception(QUI::getLocale()->get('quiqqer/core', 'quiqqer.config.version.invalid'), 400);
+                    }
                 }
 
                 unset($params['globals']['nonce']);

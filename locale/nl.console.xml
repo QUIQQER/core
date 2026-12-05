@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiqqer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://www.quiqqer.com/docs/schemas/2.x/locale.xsd">
+<locales>
+    <groups name="quiqqer/core" datatype="php">
+        <locale name="system.phpVersion.outdated">
+            <nl><![CDATA[Je PHP-versie [version] is verouderd. Werk bij naar PHP 8.3 of hoger. Voor toekomstige QUIQQER-updates is minimaal PHP 8.3 vereist.]]></nl>
+        </locale>
+
+        <locale name="exception.console.execute.only.in.cli">
+            <nl><![CDATA[Systeemgereedschappen kunnen alleen in de CLI worden uitgevoerd.]]></nl>
+        </locale>
+        <locale name="console.systemtool.clear-all">
+            <nl><![CDATA[Wist alle variabele gegevens (cache, temp, sessies, slot)]]></nl>
+        </locale>
+        <locale name="console.systemtool.clear-all-quiqqer-cache">
+            <nl><![CDATA[Wis de VOLLE Cache]]></nl>
+        </locale>
+        <locale name="console.systemtool.clear-cache">
+            <nl><![CDATA[Wis de QUIQQER-cache]]></nl>
+        </locale>
+        <locale name="console.systemtool.clear-tmp">
+            <nl><![CDATA[Wist de tijdelijke map]]></nl>
+        </locale>
+        <locale name="console.systemtool.clear-sessions">
+            <nl><![CDATA[Verwijdert alle sessies]]></nl>
+        </locale>
+        <locale name="console.systemtool.clear-lock">
+            <nl><![CDATA[Verwijdert alle Lock-bestanden]]></nl>
+        </locale>
+        <locale name="console.systemtool.cron">
+            <nl><![CDATA[Executeert Cron verwerking]]></nl>
+        </locale>
+        <locale name="console.systemtool.update">
+            <nl><![CDATA[Een systeemupdate uitvoeren]]></nl>
+        </locale>
+        <locale name="console.systemtool.setup">
+            <nl><![CDATA[Een systeemopstelling uitvoeren]]></nl>
+        </locale>
+        <locale name="console.systemtool.password-reset">
+            <nl><![CDATA[Stelt het wachtwoord voor een gebruikersnaam of UUID opnieuw in.
+            Gebruik: ./console password-reset [username-or-UUID] [--no-interaction] [--password-stdin]
+            Als je een gebruikersnaam of UUID opgeeft, wordt niet meer naar de gebruikersidentificatie gevraagd. Bevestigingen blijven vereist tenzij je --no-interaction gebruikt.
+            --no-interaction slaat beide bevestigingen over en vereist een gebruikersnaam of UUID als argument.
+            --password-stdin leest het nieuwe wachtwoord van één regel op STDIN, genereert geen wachtwoord en toont het opgegeven wachtwoord niet.
+            Exitcodes: 0 = wachtwoord gewijzigd, 1 = onverwachte uitvoeringsfout, 2 = ongeldige gebruikersidentificatie of gebruiker niet gevonden, 3 = geannuleerd of vereiste invoer ontbreekt.]]></nl>
+        </locale>
+        <locale name="console.systemtool.clear-cache-path">
+            <nl><![CDATA[Verwijdert een specifiek cache pad. (--path="")]]></nl>
+        </locale>
+        <locale name="console.systemtool.composer">
+            <nl><![CDATA[Voert Composer-opdrachten rechtstreeks uit zonder QUIQQER te starten. Gebruik deze opdracht alleen als je weet wat je doet.]]></nl>
+        </locale>
+        <locale name="console.tool.project.rename.description">
+            <nl><![CDATA[Wijzigt de naam van een bestaand project.]]></nl>
+        </locale>
+        <locale name="console.tool.project.delete.description">
+            <nl><![CDATA[Verwijdert een project.]]></nl>
+        </locale>
+        <locale name="console.permissions.user">
+            <nl><![CDATA[Rechten voor de gebruiker: [username] - [user]]]></nl>
+        </locale>
+        <locale name="console.permissions.group">
+            <nl><![CDATA[Rechten voor de groep: [group]]]></nl>
+        </locale>
+        <locale name="console.tool.permissions.help.description">
+            <nl><![CDATA[Toont deze hulptekst.]]></nl>
+        </locale>
+        <locale name="console.tool.permissions.list.description">
+            <nl><![CDATA[Toont een volledige lijst van alle machtigingen.]]></nl>
+        </locale>
+        <locale name="console.tool.permissions.user.description">
+            <nl><![CDATA[
+            Toont alle rechten of een specifieke toestemming van een gebruiker. Bovendien met --permission=[permission] kan alleen een specifieke toestemming worden weergegeven.
+            ]]></nl>
+        </locale>
+        <locale name="console.tool.permissions.group.description">
+            <nl><![CDATA[
+            Toont alle rechten of een specifieke toestemming van een groep. Bovendien met --permission=[permission] kan alleen een specifieke toestemming worden weergegeven.
+            ]]></nl>
+        </locale>
+
+
+        <locale name="console.tool.passwordreset.header">
+            <nl><![CDATA[Wachtwoord resetten]]></nl>
+        </locale>
+        <locale name="console.tool.passwordreset.warning">
+            <nl><![CDATA[ATTENTIE! Deze tool zal onherroepelijk het wachtwoord van een gebruiker resetten!]]></nl>
+        </locale>
+        <locale name="console.tool.passwordreset.prompt.identifier">
+            <nl><![CDATA[Gebruikersnaam of UUID:]]></nl>
+        </locale>
+        <locale name="console.tool.passwordreset.prompt.confirm">
+            <nl><![CDATA[Weet je zeker dat je het wachtwoord van gebruiker '[username]' (UUID: [uuid]) opnieuw wilt instellen? (y/N)]]></nl>
+        </locale>
+        <locale name="console.tool.passwordreset.prompt.confirm2">
+            <nl><![CDATA[Weet je het zeker? Deze verandering kan niet ongedaan worden gemaakt! (j/N)]]></nl>
+        </locale>
+        <locale name="console.tool.passwordreset.user.not.found">
+            <nl><![CDATA[De opgegeven gebruiker is niet gevonden]]></nl>
+        </locale>
+        <locale name="console.tool.passwordreset.identifier.required">
+            <nl><![CDATA[Een gebruikersnaam of UUID is vereist bij gebruik van --no-interaction]]></nl>
+        </locale>
+        <locale name="console.tool.passwordreset.password.stdin.required">
+            <nl><![CDATA[--password-stdin vereist een niet-lege wachtwoord op STDIN]]></nl>
+        </locale>
+        <locale name="console.tool.passwordreset.cancelled">
+            <nl><![CDATA[Het wachtwoord-reset is geannuleerd]]></nl>
+        </locale>
+        <locale name="console.tool.passwordreset.error">
+            <nl><![CDATA[Het opnieuw instellen van het wachtwoord is onverwacht mislukt]]></nl>
+        </locale>
+        <locale name="console.tool.passwordreset.success">
+            <nl><![CDATA[Het wachtwoord is succesvol gewijzigd. Het nieuwe wachtwoord is:]]></nl>
+        </locale>
+        <locale name="console.tool.passwordreset.success.custom">
+            <nl><![CDATA[Het wachtwoord is succesvol gewijzigd.]]></nl>
+        </locale>
+        <locale name="console.tool.project.rename.project.not.found">
+            <nl><![CDATA[Het geselecteerde project is niet gevonden.]]></nl>
+        </locale>
+        <locale name="console.tool.project.rename.prompt.new.name">
+            <nl><![CDATA[Vul de nieuwe projectnaam in: ]]></nl>
+        </locale>
+        <locale name="console.tool.project.rename.validation.invalid.signs">
+            <nl><![CDATA[De gekozen naam bevat ongeldige tekens.]]></nl>
+        </locale>
+        <locale name="console.tool.project.rename.validation.clear.name">
+            <nl><![CDATA[De naam is automatisch gewist: ]]></nl>
+        </locale>
+        <locale name="console.tool.project.rename.prompt.continue.new.name">
+            <nl><![CDATA[Wilt u doorgaan met de naam? (j/n) ]]></nl>
+        </locale>
+        <locale name="console.tool.project.rename.finished.success">
+            <nl><![CDATA[Het project is succesvol hernoemd]]></nl>
+        </locale>
+        <locale name="console.tool.project.rename.prompt.projectname">
+            <nl><![CDATA[Projectnaam: ]]></nl>
+        </locale>
+        <locale name="console.tool.project.rename.prompt.projectname.info">
+            <nl><![CDATA[Welk project moet worden hernoemd: ]]></nl>
+        </locale>
+        <locale name="console.tool.project.delete.warning.header">
+            <nl><![CDATA[Attentie!]]></nl>
+        </locale>
+        <locale name="console.tool.project.delete.warning">
+            <nl><![CDATA[Een project verwijderen kan niet ongedaan worden gemaakt!]]></nl>
+        </locale>
+        <locale name="console.tool.project.delete.prompt.projectname.info">
+            <nl><![CDATA[Welk project moet worden verwijderd?]]></nl>
+        </locale>
+        <locale name="console.tool.project.delete.prompt.projectname">
+            <nl><![CDATA[Projectnaam:]]></nl>
+        </locale>
+        <locale name="console.tool.project.delete.project.not.found">
+            <nl><![CDATA[Het geselecteerde project is niet gevonden.]]></nl>
+        </locale>
+        <locale name="console.tool.project.delete.project.delete.last.project">
+            <nl><![CDATA[
+            Fout: U hebt geprobeerd het laatste project te verwijderen. Er moet minstens één project op een gegeven moment bestaan!
+            ]]></nl>
+        </locale>
+        <locale name="console.tool.project.delete.prompt.warning.confirm">
+            <nl><![CDATA[
+            Weet u zeker dat het project verwijderd moet worden? Bevestig door de naam van de projecten opnieuw in te voeren:
+            ]]></nl>
+        </locale>
+        <locale name="console.tool.project.delete.prompt.projectname.confirm">
+            <nl><![CDATA[Projectnaam:]]></nl>
+        </locale>
+        <locale name="console.tool.project.delete.error.confirm.mismatch">
+            <nl><![CDATA[De bevestiging klopte niet.]]></nl>
+        </locale>
+        <locale name="console.tool.project.delete.success.finished">
+            <nl><![CDATA[Het project is succesvol verwijderd.]]></nl>
+        </locale>
+        <locale name="console.tool.setup.start.message">
+            <nl><![CDATA[Start QUIQQER installatie ...]]></nl>
+        </locale>
+        <locale name="console.tool.setup.start.package_setup">
+            <nl><![CDATA[Start setup voor pakket "[package]"]]></nl>
+        </locale>
+        <locale name="console.tool.setup.start.data" html="1">
+            <nl><![CDATA[
+            Huidig systeem<br />
+            Versie: [version]<br />
+            Van: [versionDate]<br />
+             Referentie: [ref]<br />
+             Laatste update controle: [date]
+            ]]></nl>
+        </locale>
+        <locale name="console.tool.setup.message.success">
+            <nl><![CDATA[De opzet was succesvol.]]></nl>
+        </locale>
+        <locale name="console.systemtool.package">
+            <nl><![CDATA[Pakketbeheer]]></nl>
+        </locale>
+        <locale name="console.tool.package.help.description">
+            <nl><![CDATA[Toon het hulpbericht.]]></nl>
+        </locale>
+        <locale name="console.tool.package.installed.description">
+            <nl><![CDATA[Alle geïnstalleerde pakketten tonen.]]></nl>
+        </locale>
+        <locale name="console.tool.package.setup.description">
+            <nl><![CDATA[Voer een pakket setup uit.]]></nl>
+        </locale>
+        <locale name="console.tool.package.install.description">
+            <nl><![CDATA[Installeer een nieuw pakket.]]></nl>
+        </locale>
+        <locale name="console.tool.package.show.description">
+            <nl><![CDATA[Toont informatie over een geïnstalleerd pakket.]]></nl>
+        </locale>
+        <locale name="console.tool.package.search.description">
+            <nl><![CDATA[Zoek naar beschikbare pakketten.]]></nl>
+        </locale>
+        <locale name="console.tool.package.search.resultMessage">
+            <nl><![CDATA[[count] pakketten gevonden:]]></nl>
+        </locale>
+        <locale name="console.tool.package.message.setup.execute">
+            <nl><![CDATA[Voer de setup uit voor het volgende pakket:]]></nl>
+        </locale>
+        <locale name="console.tool.package.message.install.execute">
+            <nl><![CDATA[Het pakket [package] wordt doorzocht en geïnstalleerd:]]></nl>
+        </locale>
+        <locale name="console.tool.package.message.install.noPackage">
+            <nl><![CDATA[Geef een pakket aan dat geïnstalleerd moet worden. (--install=pakket)]]></nl>
+        </locale>
+        <locale name="console.tool.package.cannot.be.removed">
+            <nl><![CDATA[Het pakket [package] kan niet worden verwijderd.]]></nl>
+        </locale>
+        <locale name="console.tool.package.can.removed">
+            <nl><![CDATA[De volgende pakketten kunnen worden verwijderd:]]></nl>
+        </locale>
+        <locale name="console.tool.package.removing.update">
+            <nl><![CDATA[Pakket [package] is verwijderd uit composer.json. Wil je nu een update uitvoeren? [N,y]:]]></nl>
+        </locale>
+        <!-- region Update-Server Console Tool -->
+        <locale name="console.tool.updateserver.help">
+            <nl><![CDATA[Geen argumenten aangenomen, afsluitend. Geldige argumenten zijn 'toevoegen' en 'verwijderen'.]]></nl>
+        </locale>
+
+        <locale name="console.tool.updateserver.add.description">
+            <nl><![CDATA[Voegt de opgegeven server toe aan de lijst met updateservers.]]></nl>
+        </locale>
+        <locale name="console.tool.updateserver.add.server.missing">
+            <nl><![CDATA[Geen server om toe te voegen opgegeven. Geef het door via een gelijk teken na de 'add'-parameter.]]></nl>
+        </locale>
+        <locale name="console.tool.updateserver.add.type.missing">
+            <nl><![CDATA[
+                Geen servertype opgegeven - aannemend 'vcs'. U kunt een type doorgeven via de 'type'-parameter.]]></nl>
+        </locale>
+        <locale name="console.tool.updateserver.add.success">
+            <nl><![CDATA[De updateserver is succesvol toegevoegd.]]></nl>
+        </locale>
+
+        <locale name="console.tool.updateserver.remove.description">
+            <nl><![CDATA[Voegt de opgegeven server toe aan de lijst met updateservers.]]></nl>
+        </locale>
+        <locale name="console.tool.updateserver.remove.server.missing">
+            <nl><![CDATA[Geen server om te verwijderen opgegeven. Pass het via een gelijk teken na de 'verwijderen'-parameter.]]></nl>
+        </locale>
+        <locale name="console.tool.updateserver.remove.success">
+            <nl><![CDATA[De updateserver is succesvol verwijderd.]]></nl>
+        </locale>
+        <locale name="console.update.clearCache">
+            <nl><![CDATA[Voordat u de Update uitvoert, verwijdert u de volledige updatecache.]]></nl>
+        </locale>
+        <locale name="console.update.setDevelopment">
+            <nl><![CDATA[Stel QUIQQER in op de ontwikkelingsversie.]]></nl>
+        </locale>
+        <locale name="console.update.check">
+            <nl><![CDATA[Controles op nieuwe updates.]]></nl>
+        </locale>
+        <locale name="console.update.set-date">
+            <nl><![CDATA[Update alleen de quiqqer-update.]]></nl>
+        </locale>
+        <locale name="console.update.package.update.check">
+            <nl><![CDATA[Update één pakket.]]></nl>
+        </locale>
+
+        <locale name="exception.console.execute.user">
+            <nl><![CDATA[
+De QUIQQER-console draait onder gebruiker [user]. Deze gebruiker is niet de eigenaar ([owner]) van het QUIQQER-systeem.
+Als je de console onder deze gebruiker blijft uitvoeren, kunnen er ernstige problemen met de rechten op het bestandssysteem van QUIQQER ontstaan.
+
+Bevestig met 'yes' om door te gaan. Voer iets anders in om af te breken.
+Je kunt de controle op gebruikersrechten ook overslaan met '--ignore-file-permissions'.
+            ]]></nl>
+        </locale>
+        <locale name="console.execute-user.question">
+            <nl><![CDATA[Toch doorgaan? [yes / ELKE ANDERE TOETS]:]]></nl>
+        </locale>
+
+        <locale name="console.systemtool.permissions">
+            <nl><![CDATA[Toestemmingshulpmiddel voor de console - Toestemming Explorer]]></nl>
+        </locale>
+        <locale name="console.systemtool.htaccess">
+            <nl><![CDATA[HTACCESS-bestandsgeneratie]]></nl>
+        </locale>
+        <locale name="console.systemtool.nginx">
+            <nl><![CDATA[NGINX-configuratiegeneratie]]></nl>
+        </locale>
+        <locale name="console.systemtool.licence">
+            <nl><![CDATA[Toont de QUIQQER-licentie]]></nl>
+        </locale>
+    </groups>
+</locales>
+</quiqqer>

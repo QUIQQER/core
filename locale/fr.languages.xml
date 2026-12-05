@@ -489,6 +489,9 @@
         <locale name="language.fa">
             <fr><![CDATA[persan]]></fr>
         </locale>
+        <locale name="language.fa-AF">
+            <fr><![CDATA[dari]]></fr>
+        </locale>
         <locale name="language.fan">
             <fr><![CDATA[fang]]></fr>
         </locale>
@@ -915,6 +918,9 @@
         <locale name="language.ky">
             <fr><![CDATA[kirghize]]></fr>
         </locale>
+        <locale name="language.ky-alt-variant">
+            <fr><![CDATA[kirghiz]]></fr>
+        </locale>
         <locale name="language.la">
             <fr><![CDATA[latin]]></fr>
         </locale>
@@ -1131,6 +1137,9 @@
         <locale name="language.my">
             <fr><![CDATA[birman]]></fr>
         </locale>
+        <locale name="language.my-alt-variant">
+            <fr><![CDATA[langue du Myanmar]]></fr>
+        </locale>
         <locale name="language.mye">
             <fr><![CDATA[myènè]]></fr>
         </locale>
@@ -1321,6 +1330,9 @@
             <fr><![CDATA[provençal ancien]]></fr>
         </locale>
         <locale name="language.ps">
+            <fr><![CDATA[pachto]]></fr>
+        </locale>
+        <locale name="language.ps-alt-variant">
             <fr><![CDATA[pachto]]></fr>
         </locale>
         <locale name="language.pt">
@@ -1708,6 +1720,9 @@
             <fr><![CDATA[oudmourte]]></fr>
         </locale>
         <locale name="language.ug">
+            <fr><![CDATA[ouïghour]]></fr>
+        </locale>
+        <locale name="language.ug-alt-variant">
             <fr><![CDATA[ouïghour]]></fr>
         </locale>
         <locale name="language.uga">

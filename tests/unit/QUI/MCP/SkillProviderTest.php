@@ -62,6 +62,9 @@ class SkillProviderTest extends TestCase
             'quiqqer_frontend_accessibility',
             'quiqqer_secure_coding'
         ];
+        if (is_file(OPT_DIR . 'bin/qui/skills/developer/quiqqer_qui_action_menu.md')) {
+            $names[] = 'quiqqer_qui_action_menu';
+        }
         $files = [];
         // Record the provider's real registrations without relying on the optional package's parser.
         $Repository = $this->createMock(SkillRepository::class);

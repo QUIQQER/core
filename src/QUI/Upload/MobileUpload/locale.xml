@@ -6,46 +6,112 @@
             <locale name="upload.mobileUpload.cookiesRequired">
                 <de>Bitte diesen Link über HTTPS öffnen und Cookies für diese Website erlauben, damit dein Gerät wiedererkannt werden kann.</de>
                 <en>Please open this link over HTTPS and allow cookies for this website so your device can be recognized.</en>
+                <es>Abre este enlace mediante HTTPS y permite las cookies de este sitio web para que podamos reconocer tu dispositivo.</es>
+                <fr>Ouvre ce lien en HTTPS et autorise les cookies de ce site pour que ton appareil puisse être reconnu.</fr>
+                <it>Apri questo link tramite HTTPS e consenti i cookie per questo sito, così potremo riconoscere il tuo dispositivo.</it>
+                <pl>Otwórz ten link przez HTTPS i zezwól na pliki cookie w tej witrynie, aby można było rozpoznać Twoje urządzenie.</pl>
+                <pt>Abre esta ligação por HTTPS e permite os cookies deste site para que o teu dispositivo possa ser reconhecido.</pt>
+                <nl>Open deze link via HTTPS en sta cookies voor deze website toe, zodat je apparaat kan worden herkend.</nl>
             </locale>
             <locale name="upload.mobileUpload.codeLabel">
                 <de>6-stelliger Freigabecode</de>
                 <en>6-digit verification code</en>
+                <es>Código de verificación de 6 dígitos</es>
+                <fr>Code de vérification à 6 chiffres</fr>
+                <it>Codice di verifica a 6 cifre</it>
+                <pl>6-cyfrowy kod weryfikacyjny</pl>
+                <pt>Código de verificação de 6 dígitos</pt>
+                <nl>6-cijferige verificatiecode</nl>
             </locale>
             <locale name="upload.mobileUpload.codeChanges">
                 <de>Neuer Code in</de>
                 <en>New code in</en>
+                <es>Nuevo código en</es>
+                <fr>Nouveau code dans</fr>
+                <it>Nuovo codice tra</it>
+                <pl>Nowy kod za</pl>
+                <pt>Novo código em</pt>
+                <nl>Nieuwe code over</nl>
             </locale>
             <locale name="upload.mobileUpload.freshCode">
                 <de>Bitte auf einen neuen Code im QR-Fenster warten.</de>
                 <en>Please wait for a new code in the QR window.</en>
+                <es>Espera a que aparezca un nuevo código en la ventana del código QR.</es>
+                <fr>Attends qu’un nouveau code s’affiche dans la fenêtre du code QR.</fr>
+                <it>Attendi che nella finestra del codice QR compaia un nuovo codice.</it>
+                <pl>Poczekaj na nowy kod w oknie z kodem QR.</pl>
+                <pt>Aguarda até aparecer um novo código na janela do código QR.</pt>
+                <nl>Wacht tot er een nieuwe code in het QR-venster verschijnt.</nl>
             </locale>
             <locale name="upload.mobileUpload.codeInvalid">
                 <de>Der Code ist falsch oder abgelaufen. Bitte den aktuellen Code eingeben.</de>
                 <en>The code is incorrect or has expired. Please enter the current code.</en>
+                <es>El código es incorrecto o ha caducado. Introduce el código actual.</es>
+                <fr>Le code est incorrect ou a expiré. Saisis le code actuel.</fr>
+                <it>Il codice è errato o scaduto. Inserisci il codice attuale.</it>
+                <pl>Kod jest nieprawidłowy lub wygasł. Wpisz aktualny kod.</pl>
+                <pt>O código está incorreto ou expirou. Introduz o código atual.</pt>
+                <nl>De code is onjuist of verlopen. Voer de huidige code in.</nl>
             </locale>
             <locale name="upload.mobileUpload.registerTitle">
                 <de>Gerät zuerst erlauben</de>
                 <en>Allow this device first</en>
+                <es>Autoriza primero este dispositivo</es>
+                <fr>Autorise d’abord cet appareil</fr>
+                <it>Autorizza prima questo dispositivo</it>
+                <pl>Najpierw zezwól na to urządzenie</pl>
+                <pt>Autoriza primeiro este dispositivo</pt>
+                <nl>Geef dit apparaat eerst toestemming</nl>
             </locale>
             <locale name="upload.mobileUpload.registerHint">
                 <de>Füge diesen Browser zu den erlaubten Upload-Geräten deines Benutzers hinzu. Vergib einen Namen und gib den Code aus dem QR-Fenster ein. Anschließend schaltest du den Upload mit einem neuen Code frei.</de>
                 <en>Add this browser to your user's allowed upload devices. Give it a name and enter the code from the QR window. Afterwards, unlock uploads with a new code.</en>
+                <es>Añade este navegador a los dispositivos autorizados para cargar archivos desde tu cuenta. Ponle un nombre e introduce el código que aparece en la ventana del código QR. Después, habilita la carga con un código nuevo.</es>
+                <fr>Ajoute ce navigateur aux appareils autorisés à téléverser des fichiers avec ton compte. Donne-lui un nom et saisis le code affiché dans la fenêtre du code QR. Utilise ensuite un nouveau code pour activer le téléversement.</fr>
+                <it>Aggiungi questo browser ai dispositivi autorizzati a caricare file con il tuo account. Assegnagli un nome e inserisci il codice visualizzato nella finestra del codice QR. Poi abilita il caricamento con un nuovo codice.</it>
+                <pl>Dodaj tę przeglądarkę do urządzeń uprawnionych do przesyłania plików z Twojego konta. Nadaj jej nazwę i wpisz kod z okna z kodem QR. Następnie odblokuj przesyłanie za pomocą nowego kodu.</pl>
+                <pt>Adiciona este navegador aos dispositivos autorizados a enviar ficheiros na tua conta. Atribui-lhe um nome e introduz o código que aparece na janela do código QR. Depois, ativa o envio com um novo código.</pt>
+                <nl>Voeg deze browser toe aan de apparaten die via je account bestanden mogen uploaden. Geef het apparaat een naam en voer de code uit het QR-venster in. Gebruik daarna een nieuwe code om uploads toe te staan.</nl>
             </locale>
             <locale name="upload.mobileUpload.registerDevice">
                 <de>Gerät erlauben</de>
                 <en>Allow device</en>
+                <es>Autorizar dispositivo</es>
+                <fr>Autoriser l’appareil</fr>
+                <it>Autorizza dispositivo</it>
+                <pl>Zezwól na urządzenie</pl>
+                <pt>Autorizar dispositivo</pt>
+                <nl>Apparaat toestaan</nl>
             </locale>
             <locale name="upload.mobileUpload.unlockTitle">
                 <de>Upload freischalten</de>
                 <en>Unlock uploads</en>
+                <es>Habilitar la carga</es>
+                <fr>Activer le téléversement</fr>
+                <it>Abilita il caricamento</it>
+                <pl>Odblokuj przesyłanie</pl>
+                <pt>Ativar o envio</pt>
+                <nl>Uploads toestaan</nl>
             </locale>
             <locale name="upload.mobileUpload.unlockHint">
                 <de>Dieses Gerät ist erlaubt. Gib einen frischen Code aus dem QR-Fenster ein, um für 30 Minuten Dateien hochzuladen.</de>
                 <en>This device is allowed. Enter a fresh code from the QR window to upload files for 30 minutes.</en>
+                <es>Este dispositivo está autorizado. Introduce un nuevo código de la ventana del código QR para poder cargar archivos durante 30 minutos.</es>
+                <fr>Cet appareil est autorisé. Saisis un nouveau code affiché dans la fenêtre du code QR pour pouvoir téléverser des fichiers pendant 30 minutes.</fr>
+                <it>Questo dispositivo è autorizzato. Inserisci un nuovo codice dalla finestra del codice QR per poter caricare file per 30 minuti.</it>
+                <pl>To urządzenie jest już uprawnione. Wpisz nowy kod z okna z kodem QR, aby przesyłać pliki przez 30 minut.</pl>
+                <pt>Este dispositivo está autorizado. Introduz um novo código da janela do código QR para poderes enviar ficheiros durante 30 minutos.</pt>
+                <nl>Dit apparaat heeft toestemming. Voer een nieuwe code uit het QR-venster in om 30 minuten lang bestanden te kunnen uploaden.</nl>
             </locale>
             <locale name="upload.mobileUpload.unlockUpload">
                 <de>Upload für 30 Minuten freischalten</de>
                 <en>Unlock uploads for 30 minutes</en>
+                <es>Habilitar la carga durante 30 minutos</es>
+                <fr>Activer le téléversement pendant 30 minutes</fr>
+                <it>Abilita il caricamento per 30 minuti</it>
+                <pl>Odblokuj przesyłanie na 30 minut</pl>
+                <pt>Ativar o envio durante 30 minutos</pt>
+                <nl>Uploads 30 minuten toestaan</nl>
             </locale>
             <locale name="upload.mobileUpload.devicesCategory">
                 <de>Erlaubte Geräte</de>
@@ -55,6 +121,7 @@
                 <it>Dispositivi autorizzati</it>
                 <pl>Dozwolone urządzenia</pl>
                 <pt>Dispositivos autorizados</pt>
+                <nl>Toegestane apparaten</nl>
             </locale>
             <locale name="upload.mobileUpload.deviceBrowser">
                 <de>Browser / Gerät</de>
@@ -64,6 +131,7 @@
                 <it>Browser / dispositivo</it>
                 <pl>Przeglądarka / urządzenie</pl>
                 <pt>Navegador / dispositivo</pt>
+                <nl>Browser / apparaat</nl>
             </locale>
             <locale name="upload.mobileUpload.deviceEditHint">
                 <de>Vergib einen eindeutigen Namen, damit du dieses Gerät bei zukünftigen Uploads schnell wiedererkennst.</de>
@@ -73,6 +141,7 @@
                 <it>Scegli un nome chiaro per riconoscere facilmente questo dispositivo nei caricamenti futuri.</it>
                 <pl>Nadaj czytelną nazwę, aby łatwo rozpoznać to urządzenie przy kolejnych przesyłaniach.</pl>
                 <pt>Escolhe um nome claro para reconhecer facilmente este dispositivo em futuros envios.</pt>
+                <nl>Kies een herkenbare naam, zodat je dit apparaat bij volgende uploads snel terugvindt.</nl>
             </locale>
             <locale name="upload.mobileUpload.deviceEdit">
                 <de>Gerät umbenennen</de>
@@ -82,6 +151,7 @@
                 <it>Rinomina dispositivo</it>
                 <pl>Zmień nazwę urządzenia</pl>
                 <pt>Renomear dispositivo</pt>
+                <nl>Apparaat hernoemen</nl>
             </locale>
             <locale name="upload.mobileUpload.deviceName">
                 <de>Gerätename</de>
@@ -91,6 +161,7 @@
                 <it>Nome del dispositivo</it>
                 <pl>Nazwa urządzenia</pl>
                 <pt>Nome do dispositivo</pt>
+                <nl>Apparaatnaam</nl>
             </locale>
             <locale name="upload.mobileUpload.devicesTitle">
                 <de>Erlaubte Geräte für Uploads</de>
@@ -100,6 +171,7 @@
                 <it>Dispositivi autorizzati per i caricamenti</it>
                 <pl>Urządzenia dozwolone do przesyłania plików</pl>
                 <pt>Dispositivos autorizados para envios</pt>
+                <nl>Apparaten met uploadtoegang</nl>
             </locale>
             <locale name="upload.mobileUpload.devicesHint">
                 <de>Geräte werden beim mobilen Upload mit einem Freigabecode hinzugefügt. Die Freigabe gilt für den jeweiligen Browser. Entfernen beendet auch laufende Upload-Freigaben dieses Geräts.</de>
@@ -109,6 +181,7 @@
                 <it>I dispositivi vengono aggiunti durante il caricamento mobile tramite un codice di verifica. L’autorizzazione vale per il browser utilizzato. Rimuovendo un dispositivo si revocano anche i suoi accessi di caricamento attivi.</it>
                 <pl>Urządzenia są dodawane podczas przesyłania z telefonu za pomocą kodu weryfikacyjnego. Zezwolenie dotyczy danej przeglądarki. Usunięcie urządzenia cofa również jego aktywne zezwolenia na przesyłanie.</pl>
                 <pt>Os dispositivos são adicionados durante o envio móvel através de um código de verificação. A autorização aplica-se ao navegador utilizado. A remoção de um dispositivo também revoga os seus acessos de envio ativos.</pt>
+                <nl>Je voegt apparaten tijdens een mobiele upload toe met een verificatiecode. De toestemming geldt voor de gebruikte browser. Als je een apparaat verwijdert, vervalt ook de huidige uploadtoegang van dat apparaat.</nl>
             </locale>
             <locale name="upload.mobileUpload.devicesEmpty">
                 <de>Noch keine Geräte erlaubt.</de>
@@ -118,6 +191,7 @@
                 <it>Nessun dispositivo ancora autorizzato.</it>
                 <pl>Brak dozwolonych urządzeń.</pl>
                 <pt>Ainda não existem dispositivos autorizados.</pt>
+                <nl>Er zijn nog geen apparaten toegestaan.</nl>
             </locale>
             <locale name="upload.mobileUpload.deviceCreated">
                 <de>Erlaubt seit</de>
@@ -127,6 +201,7 @@
                 <it>Autorizzato dal</it>
                 <pl>Dozwolone od</pl>
                 <pt>Autorizado desde</pt>
+                <nl>Toegestaan sinds</nl>
             </locale>
             <locale name="upload.mobileUpload.deviceLastUsed">
                 <de>Zuletzt verwendet</de>
@@ -136,6 +211,7 @@
                 <it>Ultimo utilizzo</it>
                 <pl>Ostatnio używane</pl>
                 <pt>Última utilização</pt>
+                <nl>Laatst gebruikt</nl>
             </locale>
             <locale name="upload.mobileUpload.deviceRename">
                 <de>Namen speichern</de>
@@ -145,6 +221,7 @@
                 <it>Salva nome</it>
                 <pl>Zapisz nazwę</pl>
                 <pt>Guardar nome</pt>
+                <nl>Naam opslaan</nl>
             </locale>
             <locale name="upload.mobileUpload.deviceSaved">
                 <de>Gerätename gespeichert.</de>
@@ -154,6 +231,7 @@
                 <it>Nome del dispositivo salvato.</it>
                 <pl>Nazwa urządzenia została zapisana.</pl>
                 <pt>Nome do dispositivo guardado.</pt>
+                <nl>Apparaatnaam opgeslagen.</nl>
             </locale>
             <locale name="upload.mobileUpload.deviceRevoke">
                 <de>Gerät entfernen</de>
@@ -163,6 +241,7 @@
                 <it>Rimuovi dispositivo</it>
                 <pl>Usuń urządzenie</pl>
                 <pt>Remover dispositivo</pt>
+                <nl>Apparaat verwijderen</nl>
             </locale>
             <locale name="upload.mobileUpload.deviceRevokeConfirm">
                 <de>Wenn du dieses Gerät entfernst, werden alle seine Upload-Freigaben widerrufen. Vor dem nächsten Upload musst du das Gerät erneut mit einem Freigabecode zulassen. Bereits hochgeladene Dateien bleiben erhalten.</de>
@@ -172,6 +251,7 @@
                 <it>Rimuovendo questo dispositivo, verranno revocate tutte le sue autorizzazioni al caricamento. Prima di caricare nuovamente dei file, dovrai autorizzare il dispositivo con un nuovo codice di autorizzazione. I file già caricati verranno conservati.</it>
                 <pl>Usunięcie tego urządzenia cofnie wszystkie jego zezwolenia na przesyłanie plików. Przed kolejnym przesyłaniem musisz ponownie autoryzować urządzenie nowym kodem autoryzacyjnym. Już przesłane pliki zostaną zachowane.</pl>
                 <pt>Ao remover este dispositivo, todas as suas autorizações de envio serão revogadas. Antes de voltar a enviar ficheiros, terás de autorizar o dispositivo com um novo código de autorização. Os ficheiros já enviados serão mantidos.</pt>
+                <nl>Als je dit apparaat verwijdert, vervalt alle uploadtoegang voor dit apparaat. Voor de volgende upload moet je het apparaat opnieuw toestaan met een verificatiecode. Eerder geüploade bestanden blijven bewaard.</nl>
             </locale>
             <locale name="upload.mobileUpload.deviceRevoked">
                 <de>Gerät entfernt. Der Upload-Zugriff wurde widerrufen.</de>
@@ -181,150 +261,367 @@
                 <it>Dispositivo rimosso. L’accesso al caricamento è stato revocato.</it>
                 <pl>Urządzenie zostało usunięte. Dostęp do przesyłania został cofnięty.</pl>
                 <pt>Dispositivo removido. O acesso de envio foi revogado.</pt>
+                <nl>Apparaat verwijderd. De uploadtoegang is ingetrokken.</nl>
             </locale>
             <locale name="upload.mobileUpload.keepOpen">
                 <de>Dieses Fenster während des Uploads geöffnet lassen. Beim Schließen wird der Link deaktiviert.</de>
                 <en>Keep this window open while uploading. Closing it deactivates the link.</en>
+                <es>Deja esta ventana abierta mientras se cargan los archivos. Si la cierras, el enlace se desactivará.</es>
+                <fr>Laisse cette fenêtre ouverte pendant le téléversement. Si tu la fermes, le lien sera désactivé.</fr>
+                <it>Lascia aperta questa finestra durante il caricamento. Se la chiudi, il link verrà disattivato.</it>
+                <pl>Nie zamykaj tego okna podczas przesyłania. Zamknięcie okna spowoduje dezaktywację linku.</pl>
+                <pt>Mantém esta janela aberta durante o envio. Se a fechares, a ligação será desativada.</pt>
+                <nl>Laat dit venster open tijdens het uploaden. Als je het sluit, wordt de link gedeactiveerd.</nl>
             </locale>
             <locale name="upload.mobileUpload.closeError">
                 <de>Der Link konnte nicht deaktiviert werden. Bitte erneut versuchen.</de>
                 <en>The link could not be deactivated. Please try again.</en>
+                <es>No se ha podido desactivar el enlace. Vuelve a intentarlo.</es>
+                <fr>Le lien n’a pas pu être désactivé. Réessaie.</fr>
+                <it>Non è stato possibile disattivare il link. Riprova.</it>
+                <pl>Nie udało się dezaktywować linku. Spróbuj ponownie.</pl>
+                <pt>Não foi possível desativar a ligação. Tenta novamente.</pt>
+                <nl>De link kon niet worden gedeactiveerd. Probeer het opnieuw.</nl>
             </locale>
             <locale name="upload.mobileUpload.title">
                 <de>Mit Smartphone hochladen</de>
                 <en>Upload with smartphone</en>
+                <es>Cargar desde el móvil</es>
+                <fr>Téléverser depuis un smartphone</fr>
+                <it>Carica da smartphone</it>
+                <pl>Prześlij ze smartfona</pl>
+                <pt>Enviar a partir do telemóvel</pt>
+                <nl>Uploaden met je smartphone</nl>
             </locale>
             <locale name="upload.mobileUpload.intro">
                 <de>QR-Code scannen oder den Link auf dem Smartphone öffnen.</de>
                 <en>Scan the QR code or open the link on your smartphone.</en>
+                <es>Escanea el código QR o abre el enlace en tu móvil.</es>
+                <fr>Scanne le code QR ou ouvre le lien sur ton smartphone.</fr>
+                <it>Scansiona il codice QR o apri il link sul tuo smartphone.</it>
+                <pl>Zeskanuj kod QR lub otwórz link na smartfonie.</pl>
+                <pt>Lê o código QR ou abre a ligação no teu telemóvel.</pt>
+                <nl>Scan de QR-code of open de link op je smartphone.</nl>
             </locale>
             <locale name="upload.mobileUpload.qr">
                 <de>QR-Code für den mobilen Upload</de>
                 <en>QR code for mobile upload</en>
+                <es>Código QR para cargar desde el móvil</es>
+                <fr>Code QR pour le téléversement mobile</fr>
+                <it>Codice QR per il caricamento da smartphone</it>
+                <pl>Kod QR do przesyłania ze smartfona</pl>
+                <pt>Código QR para envio a partir do telemóvel</pt>
+                <nl>QR-code voor uploaden met je smartphone</nl>
             </locale>
             <locale name="upload.mobileUpload.copy">
                 <de>Link kopieren</de>
                 <en>Copy link</en>
+                <es>Copiar enlace</es>
+                <fr>Copier le lien</fr>
+                <it>Copia link</it>
+                <pl>Kopiuj link</pl>
+                <pt>Copiar ligação</pt>
+                <nl>Link kopiëren</nl>
             </locale>
             <locale name="upload.mobileUpload.copied">
                 <de>Link kopiert</de>
                 <en>Link copied</en>
+                <es>Enlace copiado</es>
+                <fr>Lien copié</fr>
+                <it>Link copiato</it>
+                <pl>Skopiowano link</pl>
+                <pt>Ligação copiada</pt>
+                <nl>Link gekopieerd</nl>
             </locale>
             <locale name="upload.mobileUpload.copyError">
                 <de>Bitte den Link manuell kopieren.</de>
                 <en>Please copy the link manually.</en>
+                <es>Copia el enlace manualmente.</es>
+                <fr>Copie le lien manuellement.</fr>
+                <it>Copia il link manualmente.</it>
+                <pl>Skopiuj link ręcznie.</pl>
+                <pt>Copia a ligação manualmente.</pt>
+                <nl>Kopieer de link handmatig.</nl>
             </locale>
             <locale name="upload.mobileUpload.open">
                 <de>Upload-Seite öffnen</de>
                 <en>Open upload page</en>
+                <es>Abrir la página de carga</es>
+                <fr>Ouvrir la page de téléversement</fr>
+                <it>Apri la pagina di caricamento</it>
+                <pl>Otwórz stronę przesyłania</pl>
+                <pt>Abrir a página de envio</pt>
+                <nl>Uploadpagina openen</nl>
             </locale>
             <locale name="upload.mobileUpload.revoke">
                 <de>Link deaktivieren</de>
                 <en>Deactivate link</en>
+                <es>Desactivar enlace</es>
+                <fr>Désactiver le lien</fr>
+                <it>Disattiva link</it>
+                <pl>Dezaktywuj link</pl>
+                <pt>Desativar ligação</pt>
+                <nl>Link deactiveren</nl>
             </locale>
             <locale name="upload.mobileUpload.endUpload">
                 <de>Upload beenden</de>
                 <en>End upload</en>
+                <es>Finalizar la carga</es>
+                <fr>Terminer le téléversement</fr>
+                <it>Termina il caricamento</it>
+                <pl>Zakończ przesyłanie</pl>
+                <pt>Terminar o envio</pt>
+                <nl>Upload beëindigen</nl>
             </locale>
             <locale name="upload.mobileUpload.expires">
                 <de>Zugang gültig für</de>
                 <en>Access expires in</en>
+                <es>El acceso caduca en</es>
+                <fr>L’accès expire dans</fr>
+                <it>L’accesso scade tra</it>
+                <pl>Dostęp wygaśnie za</pl>
+                <pt>O acesso expira em</pt>
+                <nl>Toegang verloopt over</nl>
             </locale>
             <locale name="upload.mobileUpload.inactive">
                 <de>Dieser Upload-Link ist nicht mehr aktiv.</de>
                 <en>This upload link is no longer active.</en>
+                <es>Este enlace de carga ya no está activo.</es>
+                <fr>Ce lien de téléversement n’est plus actif.</fr>
+                <it>Questo link di caricamento non è più attivo.</it>
+                <pl>Ten link do przesyłania nie jest już aktywny.</pl>
+                <pt>Esta ligação de envio já não está ativa.</pt>
+                <nl>Deze uploadlink is niet meer actief.</nl>
             </locale>
             <locale name="upload.mobileUpload.mobileIntro">
                 <de>Fotos aufnehmen oder Dateien auswählen – direkt von deinem Gerät.</de>
                 <en>Take photos or choose files – directly from your device.</en>
+                <es>Haz fotos o selecciona archivos directamente desde tu dispositivo.</es>
+                <fr>Prends des photos ou sélectionne des fichiers directement sur ton appareil.</fr>
+                <it>Scatta foto o seleziona file direttamente dal tuo dispositivo.</it>
+                <pl>Zrób zdjęcia lub wybierz pliki bezpośrednio na swoim urządzeniu.</pl>
+                <pt>Tira fotografias ou seleciona ficheiros diretamente no teu dispositivo.</pt>
+                <nl>Maak foto’s of selecteer bestanden op je apparaat.</nl>
             </locale>
             <locale name="upload.mobileUpload.documents">
                 <de>Dokumente hinzufügen</de>
                 <en>Add documents</en>
+                <es>Añadir documentos</es>
+                <fr>Ajouter des documents</fr>
+                <it>Aggiungi documenti</it>
+                <pl>Dodaj dokumenty</pl>
+                <pt>Adicionar documentos</pt>
+                <nl>Documenten toevoegen</nl>
             </locale>
             <locale name="upload.mobileUpload.camera">
                 <de>Fotos aufnehmen</de>
                 <en>Take photos</en>
+                <es>Hacer fotos</es>
+                <fr>Prendre des photos</fr>
+                <it>Scatta foto</it>
+                <pl>Zrób zdjęcia</pl>
+                <pt>Tirar fotografias</pt>
+                <nl>Foto’s maken</nl>
             </locale>
             <locale name="upload.mobileUpload.cameraHint">
                 <de>Kamera öffnen</de>
                 <en>Open camera</en>
+                <es>Abrir la cámara</es>
+                <fr>Ouvrir l’appareil photo</fr>
+                <it>Apri la fotocamera</it>
+                <pl>Otwórz aparat</pl>
+                <pt>Abrir a câmara</pt>
+                <nl>Camera openen</nl>
             </locale>
             <locale name="upload.mobileUpload.files">
                 <de>Dateien auswählen</de>
                 <en>Choose files</en>
+                <es>Seleccionar archivos</es>
+                <fr>Sélectionner des fichiers</fr>
+                <it>Seleziona file</it>
+                <pl>Wybierz pliki</pl>
+                <pt>Selecionar ficheiros</pt>
+                <nl>Bestanden selecteren</nl>
             </locale>
             <locale name="upload.mobileUpload.filesHint">
                 <de>Auf deinem Gerät suchen</de>
                 <en>Browse your device</en>
+                <es>Buscar en tu dispositivo</es>
+                <fr>Parcourir ton appareil</fr>
+                <it>Cerca sul tuo dispositivo</it>
+                <pl>Przeglądaj urządzenie</pl>
+                <pt>Procurar no teu dispositivo</pt>
+                <nl>Bestanden op je apparaat zoeken</nl>
             </locale>
             <locale name="upload.mobileUpload.images">
                 <de>Bilder</de>
                 <en>Images</en>
+                <es>Imágenes</es>
+                <fr>Images</fr>
+                <it>Immagini</it>
+                <pl>Obrazy</pl>
+                <pt>Imagens</pt>
+                <nl>Afbeeldingen</nl>
             </locale>
             <locale name="upload.mobileUpload.types">
                 <de>Erlaubte Dateiarten</de>
                 <en>Allowed file types</en>
+                <es>Tipos de archivo permitidos</es>
+                <fr>Types de fichiers autorisés</fr>
+                <it>Tipi di file consentiti</it>
+                <pl>Dozwolone typy plików</pl>
+                <pt>Tipos de ficheiro permitidos</pt>
+                <nl>Toegestane bestandstypen</nl>
             </locale>
             <locale name="upload.mobileUpload.maxSize">
                 <de>Maximale Dateigröße</de>
                 <en>Maximum file size</en>
+                <es>Tamaño máximo de archivo</es>
+                <fr>Taille maximale des fichiers</fr>
+                <it>Dimensione massima dei file</it>
+                <pl>Maksymalny rozmiar pliku</pl>
+                <pt>Tamanho máximo do ficheiro</pt>
+                <nl>Maximale bestandsgrootte</nl>
             </locale>
             <locale name="upload.mobileUpload.remove">
                 <de>Entfernen</de>
                 <en>Remove</en>
+                <es>Quitar</es>
+                <fr>Retirer</fr>
+                <it>Rimuovi</it>
+                <pl>Usuń</pl>
+                <pt>Remover</pt>
+                <nl>Verwijderen</nl>
             </locale>
             <locale name="upload.mobileUpload.send">
                 <de>Dateien hochladen</de>
                 <en>Upload files</en>
+                <es>Cargar archivos</es>
+                <fr>Téléverser les fichiers</fr>
+                <it>Carica i file</it>
+                <pl>Prześlij pliki</pl>
+                <pt>Enviar ficheiros</pt>
+                <nl>Bestanden uploaden</nl>
             </locale>
             <locale name="upload.mobileUpload.uploading">
                 <de>Wird hochgeladen…</de>
                 <en>Uploading…</en>
+                <es>Cargando archivos…</es>
+                <fr>Téléversement en cours…</fr>
+                <it>Caricamento in corso…</it>
+                <pl>Przesyłanie…</pl>
+                <pt>A enviar…</pt>
+                <nl>Bezig met uploaden…</nl>
             </locale>
             <locale name="upload.mobileUpload.saved">
                 <de>Datei gespeichert</de>
                 <en>File saved</en>
+                <es>Archivo guardado</es>
+                <fr>Fichier enregistré</fr>
+                <it>File salvato</it>
+                <pl>Zapisano plik</pl>
+                <pt>Ficheiro guardado</pt>
+                <nl>Bestand opgeslagen</nl>
             </locale>
             <locale name="upload.mobileUpload.arrived">
                 <de>Dateien eingegangen</de>
                 <en>Files received</en>
+                <es>Archivos recibidos</es>
+                <fr>Fichiers reçus</fr>
+                <it>File ricevuti</it>
+                <pl>Odebrano pliki</pl>
+                <pt>Ficheiros recebidos</pt>
+                <nl>Bestanden ontvangen</nl>
             </locale>
             <locale name="upload.mobileUpload.done">
                 <de>Fertig – Zugang schließen</de>
                 <en>Done – close access</en>
+                <es>Hecho. Cerrar el acceso</es>
+                <fr>Terminé. Fermer l’accès</fr>
+                <it>Fatto. Chiudi l’accesso</it>
+                <pl>Gotowe. Zamknij dostęp</pl>
+                <pt>Concluído. Fechar o acesso</pt>
+                <nl>Klaar. Toegang sluiten</nl>
             </locale>
             <locale name="upload.mobileUpload.finished">
                 <de>Zugang geschlossen. Die hochgeladenen Dateien sind gespeichert.</de>
                 <en>Access closed. Your uploaded files have been saved.</en>
+                <es>Se ha cerrado el acceso. Los archivos que has cargado se han guardado.</es>
+                <fr>L’accès est fermé. Les fichiers que tu as téléversés ont été enregistrés.</fr>
+                <it>L’accesso è stato chiuso. I file che hai caricato sono stati salvati.</it>
+                <pl>Dostęp został zamknięty. Przesłane pliki zostały zapisane.</pl>
+                <pt>O acesso foi fechado. Os ficheiros que enviaste foram guardados.</pt>
+                <nl>De toegang is gesloten. Je geüploade bestanden zijn opgeslagen.</nl>
             </locale>
             <locale name="upload.mobileUpload.empty">
                 <de>Noch keine Dateien ausgewählt.</de>
                 <en>No files selected yet.</en>
+                <es>Aún no has seleccionado ningún archivo.</es>
+                <fr>Tu n’as encore sélectionné aucun fichier.</fr>
+                <it>Non hai ancora selezionato file.</it>
+                <pl>Nie wybrano jeszcze żadnych plików.</pl>
+                <pt>Ainda não selecionaste ficheiros.</pt>
+                <nl>Er zijn nog geen bestanden geselecteerd.</nl>
             </locale>
             <locale name="upload.mobileUpload.loading">
                 <de>Wird geladen…</de>
                 <en>Loading…</en>
+                <es>Cargando…</es>
+                <fr>Chargement en cours…</fr>
+                <it>Attendi…</it>
+                <pl>Wczytywanie…</pl>
+                <pt>A carregar…</pt>
+                <nl>Bezig met laden…</nl>
             </locale>
             <locale name="upload.mobileUpload.error">
                 <de>Der Upload konnte nicht abgeschlossen werden. Bitte erneut versuchen.</de>
                 <en>The upload could not be completed. Please try again.</en>
+                <es>No se ha podido completar la carga. Vuelve a intentarlo.</es>
+                <fr>Le téléversement n’a pas pu être terminé. Réessaie.</fr>
+                <it>Non è stato possibile completare il caricamento. Riprova.</it>
+                <pl>Nie udało się ukończyć przesyłania. Spróbuj ponownie.</pl>
+                <pt>Não foi possível concluir o envio. Tenta novamente.</pt>
+                <nl>De upload kon niet worden voltooid. Probeer het opnieuw.</nl>
             </locale>
             <locale name="upload.mobileUpload.limit">
                 <de>Das konfigurierte Upload-Limit ist erreicht.</de>
                 <en>The configured upload limit was reached.</en>
+                <es>Se ha alcanzado el límite de carga configurado.</es>
+                <fr>La limite de téléversement configurée a été atteinte.</fr>
+                <it>È stato raggiunto il limite di caricamento impostato.</it>
+                <pl>Osiągnięto ustawiony limit przesyłania.</pl>
+                <pt>Foi atingido o limite de envio configurado.</pt>
+                <nl>De ingestelde uploadlimiet is bereikt.</nl>
             </locale>
             <locale name="upload.mobileUpload.invalid">
                 <de>Die Datei entspricht nicht den angezeigten Upload-Vorgaben.</de>
                 <en>The file does not meet the displayed upload requirements.</en>
+                <es>El archivo no cumple los requisitos de carga indicados.</es>
+                <fr>Le fichier ne respecte pas les conditions de téléversement indiquées.</fr>
+                <it>Il file non soddisfa i requisiti di caricamento indicati.</it>
+                <pl>Plik nie spełnia podanych wymagań dotyczących przesyłania.</pl>
+                <pt>O ficheiro não cumpre os requisitos de envio indicados.</pt>
+                <nl>Het bestand voldoet niet aan de aangegeven uploadvereisten.</nl>
             </locale>
             <locale name="upload.mobileUpload.rate">
                 <de>Zu viele Versuche. Bitte die Wartezeit abwarten und erneut versuchen.</de>
                 <en>Too many attempts. Please wait before trying again.</en>
+                <es>Demasiados intentos. Espera antes de volver a intentarlo.</es>
+                <fr>Trop de tentatives. Attends avant de réessayer.</fr>
+                <it>Troppi tentativi. Attendi prima di riprovare.</it>
+                <pl>Zbyt wiele prób. Odczekaj chwilę przed ponowną próbą.</pl>
+                <pt>Demasiadas tentativas. Aguarda antes de tentares novamente.</pt>
+                <nl>Te veel pogingen. Wacht even voordat je het opnieuw probeert.</nl>
             </locale>
             <locale name="upload.mobileUpload.discard">
                 <de>Die ausgewählten, noch nicht gesendeten Dateien verwerfen und den Zugang schließen?</de>
                 <en>Discard the selected, unsent files and close access?</en>
+                <es>¿Quieres descartar los archivos seleccionados que aún no se han enviado y cerrar el acceso?</es>
+                <fr>Veux-tu abandonner les fichiers sélectionnés qui n’ont pas été envoyés et fermer l’accès ?</fr>
+                <it>Vuoi scartare i file selezionati non ancora inviati e chiudere l’accesso?</it>
+                <pl>Czy odrzucić wybrane, niewysłane pliki i zamknąć dostęp?</pl>
+                <pt>Queres descartar os ficheiros selecionados que ainda não foram enviados e fechar o acesso?</pt>
+                <nl>Wil je de geselecteerde, nog niet verzonden bestanden verwijderen en de toegang sluiten?</nl>
             </locale>
         </groups>
     </locales>

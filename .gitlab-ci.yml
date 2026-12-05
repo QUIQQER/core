@@ -38,7 +38,8 @@ trigger-build-of-docker-images:
   needs:
     - job: release
       artifacts: true
-    - job: trigger-update-server-on-protected-branch-push
+    - job: publish-package-release
+      artifacts: false
   stage: deploy
   image: curlimages/curl
   variables:

@@ -1,0 +1,917 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiqqer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://www.quiqqer.com/docs/schemas/2.x/locale.xsd">
+<locales>
+    <groups name="quiqqer/core" datatype="js,php">
+        <locale name="package.licenseRequired.title">
+            <nl><![CDATA[Ontgrendel meer mogelijkheden]]></nl>
+        </locale>
+        <locale name="package.licenseRequired.store">
+            <nl><![CDATA[Licentieopties weergeven]]></nl>
+        </locale>
+        <locale name="package.licenseRequired.later">
+            <nl><![CDATA[Misschien later.]]></nl>
+        </locale>
+        <locale name="message.packages.server.add.successfully">
+            <nl><![CDATA[De Server [server] werd succesvol toegevoegd.]]></nl>
+        </locale>
+        <locale name="message.packages.server.remove.successfully">
+            <nl><![CDATA[De servers zijn succesvol verwijderd.]]></nl>
+        </locale>
+        <locale name="message.packages.no.updates.available">
+            <nl><![CDATA[Er zijn geen updates gevonden.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.packagestore.title">
+            <nl><![CDATA[Verpakking]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.packagestore.url.title">
+            <nl><![CDATA[URL-pakketwinkel Website]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.packagestore.url.description">
+            <nl><![CDATA[
+            Deze site wordt weergegeven in een iframe, wanneer de gebruiker klikt op "Installeer extensies" in het systeembeheer.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.license.title">
+            <nl><![CDATA[QUIQQER-licentie]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.license.url.title">
+            <nl><![CDATA[URL-licentieserver]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.license.url.description">
+            <nl><![CDATA[Componistlicentieserver voor alle niet-vrije pakketten]]></nl>
+        </locale>
+        <locale name="controls.licensekeypanel.title">
+            <nl><![CDATA[QUIQQER licentiesleutel]]></nl>
+        </locale>
+        <locale name="controls.licensekey.delete.popup.title">
+            <nl><![CDATA[QUIQQER-licentiesleutel verwijderen]]></nl>
+        </locale>
+        <locale name="controls.licensekey.delete.popup.info">
+            <nl><![CDATA[
+                Weet u zeker dat u uw huidige QUIQQER licentiesleutel wilt verwijderen? U heeft mogelijk geen toegang meer tot pakketten die deel uitmaakten van uw licentiesleutel.]]></nl>
+        </locale>
+        <locale name="controls.licensekey.delete.btn">
+            <nl><![CDATA[Licentiesleutel verwijderen]]></nl>
+        </locale>
+        <locale name="packages.btn.add.server">
+            <nl><![CDATA[Server toevoegen]]></nl>
+        </locale>
+        <locale name="packages.btn.del.server">
+            <nl><![CDATA[Gemarkeerde servers verwijderen]]></nl>
+        </locale>
+        <locale name="packages.category.updates">
+            <nl><![CDATA[Bijwerken]]></nl>
+        </locale>
+        <locale name="packages.category.plugins">
+            <nl><![CDATA[Plugins]]></nl>
+        </locale>
+        <locale name="packages.category.packages">
+            <nl><![CDATA[Verpakkingen]]></nl>
+        </locale>
+        <locale name="packages.category.system.health">
+            <nl><![CDATA[Systeemgezondheid]]></nl>
+        </locale>
+        <locale name="packages.category.system.phpInfo">
+            <nl><![CDATA[PHP-Info]]></nl>
+        </locale>
+        <locale name="packages.grid.update.title">
+            <nl><![CDATA[Controleren op nieuwe QUIQQER-updates]]></nl>
+        </locale>
+        <locale name="packages.grid.update.information">
+            <nl><![CDATA[
+                <p>Alle plugins, pakketten en ook QUIQQER zelf zou worden gecontroleerd op nieuwere versies.</p> <p>Klik op "Check for updates" om de controle te starten.</p>]]></nl>
+        </locale>
+        <locale name="packages.grid.update.btn.execute">
+            <nl><![CDATA[Schakel een volledige update uit.]]></nl>
+        </locale>
+        <locale name="packages.grid.update.btn.upload">
+            <nl><![CDATA[Een update uploaden]]></nl>
+        </locale>
+        <locale name="packages.grid.update.title.updatebtn">
+            <nl><![CDATA[&nbsp;]]></nl>
+        </locale>
+        <locale name="packages.grid.update.title.package">
+            <nl><![CDATA[Verpakking]]></nl>
+        </locale>
+        <locale name="packages.grid.update.title.version.from">
+            <nl><![CDATA[Huidige versie]]></nl>
+        </locale>
+        <locale name="packages.grid.update.title.version.to">
+            <nl><![CDATA[Versie bijwerken]]></nl>
+        </locale>
+        <locale name="packages.grid.title.name">
+            <nl><![CDATA[Naam]]></nl>
+        </locale>
+        <locale name="packages.grid.title.version">
+            <nl><![CDATA[Versie]]></nl>
+        </locale>
+        <locale name="packages.grid.title.desc">
+            <nl><![CDATA[Omschrijving]]></nl>
+        </locale>
+        <locale name="packages.grid.title.homepage">
+            <nl><![CDATA[Startpagina]]></nl>
+        </locale>
+        <locale name="packages.grid.title.type">
+            <nl><![CDATA[Type]]></nl>
+        </locale>
+        <locale name="packages.grid.title.lastupdate">
+            <nl><![CDATA[Laatste beschikbare updates]]></nl>
+        </locale>
+        <locale name="packages.grid.dependencies">
+            <nl><![CDATA[Afhankelijkheden]]></nl>
+        </locale>
+        <locale name="packages.grid.other.package.dependencies">
+            <nl><![CDATA[Pakketten die afhankelijk zijn van [pkg]]]></nl>
+        </locale>
+        <locale name="packages.search.grid.title.btn">
+            <nl><![CDATA[&nbsp;]]></nl>
+        </locale>
+        <locale name="packages.server.grid.title.status">
+            <nl><![CDATA[Status]]></nl>
+        </locale>
+        <locale name="packages.server.grid.title.server">
+            <nl><![CDATA[Server]]></nl>
+        </locale>
+        <locale name="packages.server.grid.title.type">
+            <nl><![CDATA[Type]]></nl>
+        </locale>
+        <locale name="packages.search.title">
+            <nl><![CDATA[Pakketten / Plugin zoeken en installeren]]></nl>
+        </locale>
+        <locale name="packages.search.description">
+            <nl><![CDATA[Zoek en installeer nieuwe pakketten en plugins.]]></nl>
+        </locale>
+        <locale name="packages.search.grid.setup.btn.alt">
+            <nl><![CDATA[Meer informatie over [package] en start de installatie.]]></nl>
+        </locale>
+        <locale name="packages.search.grid.setup.btn.title">
+            <nl><![CDATA[Installeer [package]]]></nl>
+        </locale>
+        <locale name="packages.search.grid.title.package">
+            <nl><![CDATA[Verpakking]]></nl>
+        </locale>
+        <locale name="packages.search.grid.title.description">
+            <nl><![CDATA[Omschrijving]]></nl>
+        </locale>
+        <locale name="packages.server.win.install.package.title">
+            <nl><![CDATA[Pakketinstallatie]]></nl>
+        </locale>
+        <locale name="packages.server.win.install.package.text">
+            <nl><![CDATA[Wilt u echt [package] installeren?]]></nl>
+        </locale>
+        <locale name="packages.server.win.install.submit.btn">
+            <nl><![CDATA[installeren]]></nl>
+        </locale>
+        <locale name="packages.server.grid.btn.activate.alt">
+            <nl><![CDATA[Server is geactiveerd. Klik om de server uit te schakelen.]]></nl>
+        </locale>
+        <locale name="packages.server.grid.btn.activate.title">
+            <nl><![CDATA[Server is geactiveerd. Klik om de server uit te schakelen.]]></nl>
+        </locale>
+        <locale name="packages.server.grid.btn.deactivate.alt">
+            <nl><![CDATA[Server is uitgeschakeld. Klik om de server in te schakelen.]]></nl>
+        </locale>
+        <locale name="packages.server.grid.btn.deactivate.title">
+            <nl><![CDATA[Server is uitgeschakeld. Klik om de server in te schakelen.]]></nl>
+        </locale>
+        <locale name="packages.server.win.remove.title">
+            <nl><![CDATA[Updateserver verwijderen]]></nl>
+        </locale>
+        <locale name="packages.server.win.remove.text">
+            <nl><![CDATA[Wilt u de volgende server verwijderen?]]></nl>
+        </locale>
+        <locale name="packages.server.win.remove.information">
+            <nl><![CDATA[De servers worden permanent verwijderd uit de lijst met updateservers.]]></nl>
+        </locale>
+        <locale name="packages.systemhealth.text">
+            <nl><![CDATA[
+                <h1>Heeft u bestanden gewijzigd?</h1> <p>Start een systeem zelfcontrole of controleer uw systeem met onze online servers.</p>]]></nl>
+        </locale>
+        <locale name="packages.grid.healthcheck.systemcheck">
+            <nl><![CDATA[Systeemcontrole starten]]></nl>
+        </locale>
+        <locale name="packages.btn.execute.health.alt">
+            <nl><![CDATA[Start een lokale systeemcontrole voor [pkg]]]></nl>
+        </locale>
+        <locale name="packages.btn.execute.onlinehealth">
+            <nl><![CDATA[Start een online systeemcontrole voor [pkg]]]></nl>
+        </locale>
+        <locale name="packages.update.window.title">
+            <nl><![CDATA[De update starten?]]></nl>
+        </locale>
+        <locale name="packages.update.window.text">
+            <nl><![CDATA[Echt de update van het systeem starten?]]></nl>
+        </locale>
+        <locale name="message.packages.update.system.uptodate">
+            <nl><![CDATA[Er zijn geen updates gevonden. <br /> Het systeem is up-to-date.]]></nl>
+        </locale>
+        <locale name="packages.category.modules">
+            <nl><![CDATA[Modules]]></nl>
+        </locale>
+        <locale name="controls.licensekey.template.header">
+            <nl><![CDATA[QUIQQER licentie essentiële informatie]]></nl>
+        </locale>
+        <locale name="controls.licensekey.template.labelId">
+            <nl><![CDATA[Licentiesleutel-ID]]></nl>
+        </locale>
+        <locale name="controls.licensekey.status.activation.error">
+            <nl><![CDATA[
+                De licentiesleutel kon niet worden geactiveerd op de licentieserver. Probeer het opnieuw of stuur een supportverzoek naar support@pcsg.de.]]></nl>
+        </locale>
+        <locale name="controls.licensekey.template.labelCreated">
+            <nl><![CDATA[Aangemaakt op]]></nl>
+        </locale>
+        <locale name="controls.licensekey.template.labelValidUntil">
+            <nl><![CDATA[Geldig tot]]></nl>
+        </locale>
+        <locale name="controls.licensekey.template.labelName">
+            <nl><![CDATA[Afgegeven voor]]></nl>
+        </locale>
+        <locale name="controls.licensekey.template.labelUpload">
+            <nl><![CDATA[Upload licentiesleutelbestand]]></nl>
+        </locale>
+        <locale name="controls.licensekey.template.info" html="1">
+            <nl><![CDATA[U kunt de functionaliteit van QUIQQER uitbreiden met premium pakketten. Om premium pakketten te installeren heeft u een geldige licentiesleutel nodig. U ontvangt uw licentiesleutel wanneer u een premium pakket koopt in de <a href="https://store.quiqqer.com/" target="_blank">QUIQQQER Store</a>.]]></nl>
+        </locale>
+        <locale name="controls.licensekey.template.labelDelete">
+            <nl><![CDATA[Licentiesleutel verwijderen]]></nl>
+        </locale>
+        <locale name="controls.licensekey.template.labelStatus">
+            <nl><![CDATA[Activeringsstatus]]></nl>
+        </locale>
+        <locale name="controls.licensekey.template.labelSystemId">
+            <nl><![CDATA[Systeem-ID]]></nl>
+        </locale>
+        <locale name="controls.licensekey.template.labelSystemDataHash">
+            <nl><![CDATA[Systeemconfiguratie hash]]></nl>
+        </locale>
+        <locale name="controls.licensekey.template.descSystemId">
+            <nl><![CDATA[
+                Unieke identificatie gegenereerd voor uw QUIQQER-systeem dat is geregistreerd op de licentieserver wanneer u een licentiesleutel activeert. Gebruikt om onderscheid te maken tussen verschillende QUIQER-systemen die dezelfde licentiesleutel gebruiken.]]></nl>
+        </locale>
+        <locale name="controls.licensekey.template.descSystemDataHash">
+            <nl><![CDATA[
+                Unieke hash van uw QUIQQER-systeemconfiguratie. Wijzigingen als essentiële onderdelen van uw configuratie veranderen. Activering voor een licentiesleutel of systeem-ID is altijd van toepassing op een systeemconfiguratie-hash. Zodra deze waarde verandert, moet de licentiesleutel opnieuw worden geactiveerd.]]></nl>
+        </locale>
+        <locale name="controls.licensekey.status.loading">
+            <nl><![CDATA[Status wordt gecontroleerd...]]></nl>
+        </locale>
+        <locale name="controls.licensekey.status.error.general" html="true">
+            <nl><![CDATA[
+                De licentiesleutelstatus kon niet worden opgehaald. Herhaal het proces of stuur een supportverzoek naar <a href="mailto:support@pcsg.de">support@pcsg.de</a>.]]></nl>
+        </locale>
+        <locale name="controls.licensekey.status.error.request_error" html="true">
+            <nl><![CDATA[De licentiesleutelstatus kon niet worden gecontroleerd. Probeer opnieuw of stuur een supportverzoek naar <a href="mailto:support@pcsg.de">support@pcsg.de</a>.]]></nl>
+        </locale>
+        <locale name="controls.licensekey.status.error.system_not_registered" html="true">
+            <nl><![CDATA[De licentiesleutelstatus kon niet worden gecontroleerd. Probeer opnieuw of stuur een supportverzoek naar <a href="mailto:support@pcsg.de">support@pcsg.de</a>.]]></nl>
+        </locale>
+        <locale name="controls.licensekey.status.active">
+            <nl><![CDATA[actief]]></nl>
+        </locale>
+        <locale name="controls.licensekey.status.inactive">
+            <nl><![CDATA[inactief]]></nl>
+        </locale>
+        <locale name="controls.licensekey.status.unknown">
+            <nl><![CDATA[onbekend]]></nl>
+        </locale>
+        <locale name="controls.licensekey.status.reasonCode.system_not_registered">
+            <nl><![CDATA[Dit QUIQQER systeem is nog niet geregistreerd bij de licentieserver.]]></nl>
+        </locale>
+        <locale name="controls.licensekey.status.reasonCode.system_inactive">
+            <nl><![CDATA[
+                Dit QUIQQER systeem is momenteel niet geactiveerd voor deze licentiesleutel. Om deze licentiesleutel te gebruiken, activeer dan uw systeem.]]></nl>
+        </locale>
+        <locale name="controls.licensekey.status.reasonCode.system_changed">
+            <nl><![CDATA[
+                Dit QUIQQER-systeem is sinds de laatste activering aanzienlijk veranderd en moet daarom opnieuw worden geactiveerd.]]></nl>
+        </locale>
+        <locale name="controls.licensekey.status.reasonCode.wrong_license">
+            <nl><![CDATA[Deze QUIQQER licentiesleutel kon niet worden gevalideerd door de licentieserver. Zorg ervoor dat u een officieel, geldig QUIQQER licentiesleutelbestand gebruikt!]]></nl>
+        </locale>
+        <locale name="controls.licensekey.status.activation.btn.ok">
+            <nl><![CDATA[Begrepen.]]></nl>
+        </locale>
+        <locale name="controls.licensekey.status.activation.text">
+            <nl><![CDATA[Activering van de licentiesleutel]]></nl>
+        </locale>
+        <locale name="controls.licensekey.status.remaining_activations">
+            <nl><![CDATA[(overige activeringen: [count])]]></nl>
+        </locale>
+        <locale name="controls.licensekey.status.btn.activate">
+            <nl><![CDATA[Systeem activeren]]></nl>
+        </locale>
+        <locale name="controls.licensekey.status.btn.deactivate">
+            <nl><![CDATA[Systeem deactiveren]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.updates.title">
+            <nl><![CDATA[Bijwerken]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.updates.stability">
+            <nl><![CDATA[Maximale stabiliteit van de pakketten en het systeem]]></nl>
+        </locale>
+        <locale name="quiqqer.config.version.invalid">
+            <nl><![CDATA[Ongeldige versie. Voer een Composer-versie, een releasereeks met * of een ontwikkelbranch in.]]></nl>
+        </locale>
+        <locale name="quiqqer.config.version.invalid.major">
+            <nl><![CDATA[De versie moet binnen de belangrijkste versie van de geïnstalleerde versie [version] blijven.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.version.title">
+            <nl><![CDATA[Versie van het QUIQQER-systeem]]></nl>
+        </locale>
+        <locale name="exception.packages.update.check">
+            <nl><![CDATA[Kon niet controleren op updates.]]></nl>
+        </locale>
+        <locale name="exception.no.quiqqer.update.archive">
+            <nl><![CDATA[De update is niet mogelijk. Het archief is geen QUIQQER archief.]]></nl>
+        </locale>
+        <locale name="exception.packages.update.archive.not.found">
+            <nl><![CDATA[De update-archiv kon niet gevonden worden.]]></nl>
+        </locale>
+        <locale name="exception.packages.exec.not.found.composer">
+            <nl><![CDATA[Composer kon niet worden gevonden.]]></nl>
+        </locale>
+        <locale name="exception.packages.update.version.not.found">
+            <nl><![CDATA[De Update kon niet worden uitgevoerd. Er kon geen nieuwere versie gevonden worden.]]></nl>
+        </locale>
+        <locale name="message.ajax.licenseKey.upload.error">
+            <nl><![CDATA[
+            Er is een fout opgetreden bij het lezen van het licentiesleutelbestand. Het licentiesleutelbestand kan ongeldig zijn. Neem contact op met een beheerder of de uitgever van de licentiesleutel.
+            ]]></nl>
+        </locale>
+        <locale name="message.ajax.licenseKey.upload.success">
+            <nl><![CDATA[
+            Het licentiesleutelbestand is succesvol geïmporteerd.
+            Dit QUIQQER systeem heeft nu toegang tot alle pakketten die deze licentiesleutel bevat.
+            ]]></nl>
+        </locale>
+        <locale name="message.ajax.licenseKey.delete.error">
+            <nl><![CDATA[De licentiesleutel is niet verwijderd omdat er geen licentiesleutel actief was in uw QUIQQER-systeem.]]></nl>
+        </locale>
+        <locale name="message.ajax.licenseKey.delete.success">
+            <nl><![CDATA[De licentiesleutel is succesvol verwijderd en is nu inactief.]]></nl>
+        </locale>
+        <locale name="quiqqer.licenseKey.unlimited">
+            <nl><![CDATA[onbeperkt]]></nl>
+        </locale>
+        <locale name="packages.panel.title">
+            <nl><![CDATA[Systeemadministratie]]></nl>
+        </locale>
+        <locale name="packages.panel.category.system">
+            <nl><![CDATA[Systeemcontrole]]></nl>
+        </locale>
+        <locale name="packages.panel.category.systemcheck.execbutton">
+            <nl><![CDATA[Systeemcontrole uitvoeren]]></nl>
+        </locale>
+        <locale name="packages.panel.category.systemcheck.confirm.info">
+            <nl><![CDATA[
+                Het uitvoeren van de systeemcontrole kan tot 30 seconden duren. Moet de systeemcontrole echt uitgevoerd worden?]]></nl>
+        </locale>
+        <locale name="packages.panel.category.systemcheck.confirm.button.ok.text">
+            <nl><![CDATA[Uitvoeren]]></nl>
+        </locale>
+        <locale name="packages.panel.category.systemcheck.textinfo">
+            <nl><![CDATA[
+                De weergegeven informatie is tot één dag oud. Door de systeemcontrole (via de knop hierboven) uit te voeren, wordt de informatie bijgewerkt.]]></nl>
+        </locale>
+        <locale name="packages.panel.category.systemcheck.loader">
+            <nl><![CDATA[De systeemcontrole loopt, dit kan tot 30 seconden duren.]]></nl>
+        </locale>
+        <locale name="packages.panel.category.systemcheck">
+            <nl><![CDATA[PHP-informatie]]></nl>
+        </locale>
+        <locale name="packages.panel.category.systemcheck.title">
+            <nl><![CDATA[QUIQQER Systeemcontrole]]></nl>
+        </locale>
+        <locale name="packages.panel.category.systemcheck.phpinfo">
+            <nl><![CDATA[PHP-informatie]]></nl>
+        </locale>
+        <locale name="packages.panel.category.systemcheck.phpinfo.error">
+            <nl><![CDATA[Systeemcontrole kon niet worden uitgevoerd.]]></nl>
+        </locale>
+        <locale name="packages.panel.category.systemcheck.checksum">
+            <nl><![CDATA[Som van de integriteitscontrole van het pakket]]></nl>
+        </locale>
+        <locale name="packages.panel.category.systemcheck.checksum.popupText">
+            <nl><![CDATA[
+            <p> Hier vindt u een lijst van alle bestanden die dit pakket bevat.
+             Als bestanden zijn gewijzigd en deze wijzigingen niet van u afkomstig zijn,
+            U moet het pakket controleren. De controlesom test is gebaseerd op het lokale bestandssysteem.</p>
+            <p> Legende:</p>
+            <ul>
+                <li>Oké, de checksums komen overeen.</li>
+                <li> Onbekend - Geen controlesom-bestand.</li>
+                <li> Gewijzigd - Lokale of online versie van het bestand is niet dezelfde als die op het lokale bestandssysteem.</li>
+                <li> Ontbrekend - Het bestand zit niet in het oorspronkelijke pakket en het is gemaakt op uw bestandssysteem.</li>
+                <li>Extra - Het oorspronkelijke pakket bevat dit bestand, maar het is niet gevonden op uw lokale bestandssysteem.</li>
+            </ul>
+            ]]></nl>
+        </locale>
+        <locale name="packages.panel.category.systemcheck.checksum.error">
+            <nl><![CDATA[De integriteitscontrole van het pakket kon niet worden uitgevoerd.]]></nl>
+        </locale>
+        <locale name="packages.panel.category.systemcheck.checksum.fileNotFound">
+            <nl><![CDATA[Cache-bestand met checksum-resultaat bestaat niet.]]></nl>
+        </locale>
+        <locale name="packages.panel.category.systemcheck.checksum.cacheForThisPackageNotFound">
+            <nl><![CDATA[Cache for <strong>[cacheForThisPackage]</strong> kon niet worden gevonden.]]></nl>
+        </locale>
+        <locale name="packages.panel.header.quiqqer">
+            <nl><![CDATA[QUIQQER]]></nl>
+        </locale>
+        <locale name="packages.panel.header.php">
+            <nl><![CDATA[PHP]]></nl>
+        </locale>
+        <locale name="packages.panel.header.database">
+            <nl><![CDATA[Database]]></nl>
+        </locale>
+        <locale name="packages.panel.header.reference">
+            <nl><![CDATA[Rubrieknummer]]></nl>
+        </locale>
+        <locale name="packages.panel.header.lastUpdateCheck">
+            <nl><![CDATA[Laatste updatecontrole]]></nl>
+        </locale>
+        <locale name="packages.panel.header.lastUpdate">
+            <nl><![CDATA[Laatste update]]></nl>
+        </locale>
+
+        <locale name="quiqqer.setup.licence.title">
+            <nl><![CDATA[Algemene licentievoorwaarden]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.licence.description">
+            <nl><![CDATA[
+                Hieronder vindt u de licentieovereenkomst van ecoyn. Lees de tekst zorgvuldig.
+                Als u akkoord gaat, klikt u op ‘Volgende’.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.licence.checkbox">
+            <nl><![CDATA[
+            Ik ga akkoord met de voorwaarden van de licentie.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.licence.chargable">
+            <nl><![CDATA[
+                <p>U wilt ecoyn nauwkeuriger aanpassen? Het systeem biedt hiervoor vele modules:
+                 Beheer abonnementen of facturen, herinner u aan betalingen, bereid uw boekhouding en nog veel meer voor.
+                 Tot een jaaromzet van 100.000 Euro kunt u alle pakketten gratis gebruiken.
+                 Daarna moet je een licentiesleutel kopen voor niet-vrije modules.</p>
+                <p>Wilt u ecoyn installeren inclusief de niet-vrije modules?</p>
+            ]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="php">
+
+        <locale name="PackageNotLicensedException.message" html="true">
+            <nl><![CDATA[
+                Deze functie vereist een pakket licentiesleutel voor <b>[package]</b>. U kunt de juiste licentiesleutel kopen bij de <a href="https://store.quiqqer.com" target="_blank">QUIQQQER Pakketwinkel</a>.]]></nl>
+        </locale>
+        <locale name="exception.License.connection_error">
+            <nl><![CDATA[
+                Momenteel kan geen verbinding met de licentieserver worden gemaakt. Herhaal de procedure of schrijf een supportverzoek naar support@pcsg.de.]]></nl>
+        </locale>
+
+        <locale name="message.online.update.RAM.not.enough" html="1">
+            <nl><![CDATA[
+            Er is niet genoeg geheugen beschikbaar voor de online update.
+            Voer de update in de CLI / Bash met het volgende commando uit: <br />
+            <code>[command]</code>
+            ]]></nl>
+        </locale>
+        <locale name="message.online.update.RAM.insufficient">
+            <nl><![CDATA[Composer heeft onvoldoende geheugen voor deze actie. Verhoog de geheugenlimiet voor PHP of voer Composer uit via de opdrachtregel.]]></nl>
+        </locale>
+        <locale name="message.online.update.RAM.insufficient.vcs">
+            <nl><![CDATA[
+                PHP heeft niet genoeg geheugen om deze actie uit te voeren, terwijl een VCS-updateserver is ingeschakeld]]></nl>
+        </locale>
+        <locale name="update.log.message.execute.console">
+            <nl><![CDATA[Update wordt uitgevoerd via de console.]]></nl>
+        </locale>
+        <locale name="update.log.message.update.via.console">
+            <nl><![CDATA[Controleren op updates...]]></nl>
+        </locale>
+        <locale name="update.log.message.licenseActivation">
+            <nl><![CDATA[
+                Uw licentiesleutel is momenteel niet geactiveerd.
+                Voordat u een update start, is het noodzakelijk om uw licentiesleutel te activeren of te verwijderen.
+            ]]></nl>
+        </locale>
+        <locale name="security.update">
+            <nl><![CDATA[Beveiligingsupdates]]></nl>
+        </locale>
+        <locale name="security.update.start">
+            <nl><![CDATA[> Controleren op beveiligingsupdates]]></nl>
+        </locale>
+        <locale name="security.update.no.updates.found">
+            <nl><![CDATA[Geen beveiligingsupdates gevonden.]]></nl>
+        </locale>
+        <locale name="security.update.updates.found">
+            <nl><![CDATA[> Beveiligingsupdates gevonden! Updates worden uitgevoerd.]]></nl>
+        </locale>
+        <locale name="update.message.start">
+            <nl><![CDATA[- Update starten:]]></nl>
+        </locale>
+        <locale name="update.message.execute">
+            <nl><![CDATA[- Update werd uitgevoerd]]></nl>
+        </locale>
+        <locale name="update.message.webserver">
+            <nl><![CDATA[- Het genereren van Server bestanden .htaccess en NGINX]]></nl>
+        </locale>
+        <locale name="update.message.no.updates.available">
+            <nl><![CDATA[Uw systeem is up-to-date, geen updates gevonden.]]></nl>
+        </locale>
+        <locale name="update.message.error">
+            <nl><![CDATA[Als de setup niet goed werkte, test dan het volgende commando voor de update:]]></nl>
+        </locale>
+        <locale name="update.message.error.1">
+            <nl><![CDATA[Er is iets misgegaan.]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="js">
+        <locale name="controls.packages.search.template.togglePackageStore">
+            <nl><![CDATA[QUIQQER Store]]></nl>
+        </locale>
+        <locale name="controls.packages.search.template.upload">
+            <nl><![CDATA[Upload]]></nl>
+        </locale>
+        <locale name="controls.packages.search.template.toggleOtherSources">
+            <nl><![CDATA[Andere pakketservers]]></nl>
+        </locale>
+        <locale name="controls.packages.search.othersources.template.labelSearch">
+            <nl><![CDATA[Andere pakketservers zoeken]]></nl>
+        </locale>
+        <locale name="controls.packages.search.othersources.template.placeholderSearch">
+            <nl><![CDATA[Zoeken...]]></nl>
+        </locale>
+        <locale name="packages.panel.server.win.add.title">
+            <nl><![CDATA[Een nieuwe updateserver toevoegen]]></nl>
+        </locale>
+        <locale name="packages.panel.server.win.delete.title">
+            <nl><![CDATA[Updateserver verwijderen]]></nl>
+        </locale>
+        <locale name="packages.panel.server.win.edit.title">
+            <nl><![CDATA[De updateserver bewerken]]></nl>
+        </locale>
+        <locale name="packages.panel.server.win.add.text" html="true">
+            <nl><![CDATA[
+            Voeg een nieuwe updateserver toe. Voer de host of het IP-adres van de server van de updateserver in.
+            ]]></nl>
+        </locale>
+        <locale name="message.packages.panel.server.emptyserver">
+            <nl><![CDATA[Geef een server op.]]></nl>
+        </locale>
+        <locale name="packages.panel.server.win.remove.text" html="true">
+            <nl><![CDATA[Wilt u echt de updateserver verwijderen?]]></nl>
+        </locale>
+        <locale name="packages.panel.menu">
+            <nl><![CDATA[Menu / navigatie]]></nl>
+        </locale>
+        <locale name="packages.panel.category.installed">
+            <nl><![CDATA[Geïnstalleerde extensies]]></nl>
+        </locale>
+        <locale name="packages.panel.category.search">
+            <nl><![CDATA[Extensies installeren]]></nl>
+        </locale>
+        <locale name="packages.panel.category.server">
+            <nl><![CDATA[Server bijwerken]]></nl>
+        </locale>
+        <locale name="packages.panel.category.update">
+            <nl><![CDATA[Bijwerken]]></nl>
+        </locale>
+        <locale name="packages.panel.category.systemCheck.cat.title">
+            <nl><![CDATA[Systeemcontrole]]></nl>
+        </locale>
+        <locale name="packages.panel.category.settings">
+            <nl><![CDATA[Instellingen]]></nl>
+        </locale>
+        <locale name="packages.panel.category.license">
+            <nl><![CDATA[Licentiesleutel]]></nl>
+        </locale>
+        <locale name="packages.dialog.info.support">
+            <nl><![CDATA[Steun]]></nl>
+        </locale>
+        <locale name="packages.dialog.info.preview">
+            <nl><![CDATA[Voorbeeld]]></nl>
+        </locale>
+        <locale name="packages.dialog.info.preview.none">
+            <nl><![CDATA[Geen afbeeldingen beschikbaar]]></nl>
+        </locale>
+        <locale name="packages.dialog.info.more">
+            <nl><![CDATA[Aanvullende informatie]]></nl>
+        </locale>
+        <locale name="packages.dialog.info.name">
+            <nl><![CDATA[Verpakkingsnaam]]></nl>
+        </locale>
+        <locale name="packages.dialog.info.license">
+            <nl><![CDATA[Licentie]]></nl>
+        </locale>
+        <locale name="packages.dialog.info.version">
+            <nl><![CDATA[Versie]]></nl>
+        </locale>
+        <locale name="packages.dialog.info.type">
+            <nl><![CDATA[Type]]></nl>
+        </locale>
+        <locale name="packages.dialog.info.hash">
+            <nl><![CDATA[Versie-Hash]]></nl>
+        </locale>
+        <locale name="packages.dialog.info.dependencies">
+            <nl><![CDATA[Afhankelijkheden]]></nl>
+        </locale>
+        <locale name="packages.panel.btn.setup">
+            <nl><![CDATA[De installatie van het systeem uitvoeren]]></nl>
+        </locale>
+        <locale name="packages.panel.btn.startUpdate">
+            <nl><![CDATA[Controleren op updates]]></nl>
+        </locale>
+        <locale name="packages.panel.btn.executeUpdate">
+            <nl><![CDATA[Systeemupdate uitvoeren]]></nl>
+        </locale>
+        <locale name="packages.panel.btn.prepareUpdate">
+            <nl><![CDATA[Bijwerken starten]]></nl>
+        </locale>
+        <locale name="packages.panel.btn.openUpdate">
+            <nl><![CDATA[Update openen]]></nl>
+        </locale>
+        <locale name="packages.panel.btn.cancelUpdate">
+            <nl><![CDATA[Bijwerken annuleren]]></nl>
+        </locale>
+        <locale name="packages.panel.btn.showUpdates">
+            <nl><![CDATA[Updates tonen]]></nl>
+        </locale>
+        <locale name="packages.panel.update.available.title">
+            <nl><![CDATA[Beschikbare bijwerkingen]]></nl>
+        </locale>
+        <locale name="packages.panel.update.available.description">
+            <nl><![CDATA[Gebruikt de laatste geplande controle totdat een handmatige controle is gestart.]]></nl>
+        </locale>
+        <locale name="packages.panel.update.check.notLoaded">
+            <nl><![CDATA[Geen updatecontrole geladen.]]></nl>
+        </locale>
+        <locale name="packages.panel.update.check.running">
+            <nl><![CDATA[Updateservers controleren ...]]></nl>
+        </locale>
+        <locale name="packages.panel.update.check.none">
+            <nl><![CDATA[Geen updates beschikbaar.]]></nl>
+        </locale>
+        <locale name="packages.panel.update.check.noCachedResult">
+            <nl><![CDATA[Geen gecached update resultaat beschikbaar.]]></nl>
+        </locale>
+        <locale name="packages.panel.update.system.title">
+            <nl><![CDATA[Systeemupdate]]></nl>
+        </locale>
+        <locale name="packages.panel.update.system.description">
+            <nl><![CDATA[De update wordt eerst voorbereid en vervolgens uitgevoerd in een aparte browser tab.]]></nl>
+        </locale>
+        <locale name="packages.panel.update.summary.updates">
+            <nl><![CDATA[bijwerken]]></nl>
+        </locale>
+        <locale name="packages.panel.update.summary.majorChanges">
+            <nl><![CDATA[belangrijke veranderingen]]></nl>
+        </locale>
+        <locale name="packages.panel.update.summary.devTargets">
+            <nl><![CDATA[Dev-doelen]]></nl>
+        </locale>
+        <locale name="packages.panel.update.table.package">
+            <nl><![CDATA[Verpakking]]></nl>
+        </locale>
+        <locale name="packages.panel.update.table.installed">
+            <nl><![CDATA[Geïnstalleerd]]></nl>
+        </locale>
+        <locale name="packages.panel.update.table.available">
+            <nl><![CDATA[Beschikbaar]]></nl>
+        </locale>
+        <locale name="packages.panel.update.table.showAll">
+            <nl><![CDATA[Alle [count] updates weergeven]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.empty">
+            <nl><![CDATA[Geen update voorbereid.]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.active">
+            <nl><![CDATA[Een update is al actief.]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.prepared">
+            <nl><![CDATA[Update voorbereid. Open het in een nieuw tabblad om verder te gaan.]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.cancelled">
+            <nl><![CDATA[Update geannuleerd.]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.id">
+            <nl><![CDATA[ID uitvoeren]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.status">
+            <nl><![CDATA[Status]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.phase">
+            <nl><![CDATA[Fase]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.created">
+            <nl><![CDATA[Aangemaakt]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.status.prepared">
+            <nl><![CDATA[Bereid]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.status.created">
+            <nl><![CDATA[Aangemaakt]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.status.running">
+            <nl><![CDATA[Uitvoeren]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.status.restart_required">
+            <nl><![CDATA[Herstarten vereist]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.status.finished">
+            <nl><![CDATA[Voltooid]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.status.failed">
+            <nl><![CDATA[Mislukt]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.status.cancelled">
+            <nl><![CDATA[Geannuleerd]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.phase.created">
+            <nl><![CDATA[Aangemaakt]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.phase.prepared">
+            <nl><![CDATA[Bereid]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.phase.composer_update">
+            <nl><![CDATA[Composer-update]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.phase.restart_required">
+            <nl><![CDATA[Herstarten vereist]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.phase.system_update">
+            <nl><![CDATA[Systeemupdate]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.phase.cleanup">
+            <nl><![CDATA[Opruimen]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.phase.finished">
+            <nl><![CDATA[Voltooid]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.phase.failed">
+            <nl><![CDATA[Mislukt]]></nl>
+        </locale>
+        <locale name="packages.panel.update.run.phase.cancelled">
+            <nl><![CDATA[Geannuleerd]]></nl>
+        </locale>
+        <locale name="packages.panel.update.history.title">
+            <nl><![CDATA[Geschiedenis bijwerken]]></nl>
+        </locale>
+        <locale name="packages.panel.update.history.description">
+            <nl><![CDATA[Toont de laatste voorbereide en uitgevoerde updates.]]></nl>
+        </locale>
+        <locale name="packages.panel.update.history.empty">
+            <nl><![CDATA[Nog geen updates.]]></nl>
+        </locale>
+        <locale name="packages.panel.update.history.date">
+            <nl><![CDATA[Datum]]></nl>
+        </locale>
+        <locale name="packages.panel.update.history.type">
+            <nl><![CDATA[Type]]></nl>
+        </locale>
+        <locale name="packages.panel.update.history.status">
+            <nl><![CDATA[Status]]></nl>
+        </locale>
+        <locale name="packages.panel.update.history.phase">
+            <nl><![CDATA[Fase]]></nl>
+        </locale>
+        <locale name="packages.panel.update.history.id">
+            <nl><![CDATA[ID uitvoeren]]></nl>
+        </locale>
+        <locale name="packages.panel.update.history.type.web">
+            <nl><![CDATA[Web]]></nl>
+        </locale>
+        <locale name="packages.panel.update.history.type.cli">
+            <nl><![CDATA[CLI]]></nl>
+        </locale>
+        <locale name="packages.panel.update.history.type.mcp">
+            <nl><![CDATA[MCP]]></nl>
+        </locale>
+        <locale name="packages.panel.update.history.type.runner">
+            <nl><![CDATA[Runner]]></nl>
+        </locale>
+        <locale name="packages.panel.system.packageUpdate.title">
+            <nl><![CDATA[Update pakket [package] naar versie [version]]]></nl>
+        </locale>
+        <locale name="packages.panel.system.packageInstall.title">
+            <nl><![CDATA[Downloaden en installeren van het pakket]]></nl>
+        </locale>
+        <locale name="packages.setup">
+            <nl><![CDATA[Voer de setup uit voor het pakket '[pkgTitle]']]></nl>
+        </locale>
+        <locale name="message.update.success.title">
+            <nl><![CDATA[Update succesvol]]></nl>
+        </locale>
+        <locale name="message.update.success.message">
+            <nl><![CDATA[De update is succesvol voltooid. Uw systeem is nu up-to-date.]]></nl>
+        </locale>
+        <locale name="message.update.error.title">
+            <nl><![CDATA[Fouten bij het controleren van updates]]></nl>
+        </locale>
+        <locale name="message.update.not.available.title">
+            <nl><![CDATA[Geen updates beschikbaar]]></nl>
+        </locale>
+        <locale name="message.update.not.available.description">
+            <nl><![CDATA[Updates keine zijn beschikbaar]]></nl>
+        </locale>
+        <locale name="message.update.available.title">
+            <nl><![CDATA[Beschikbare updates]]></nl>
+        </locale>
+        <locale name="message.update.available.description">
+            <nl><![CDATA[Nieuwe updates zijn beschikbaar]]></nl>
+        </locale>
+        <locale name="controls.packages.search.termsofuse.header">
+            <nl><![CDATA[Gebruiksvoorwaarden van de Q-Store]]></nl>
+        </locale>
+        <locale name="controls.packages.search.termsofuse.acceptBtnText">
+            <nl><![CDATA[Ik aanvaard deze gebruiksvoorwaarden]]></nl>
+        </locale>
+        <locale name="dialog.packages.install.upload.title">
+            <nl><![CDATA[Pakketinstallatie via bestandsupload]]></nl>
+        </locale>
+        <locale name="dialog.packages.install.upload.description">
+            <nl><![CDATA[Upload de ZIP-archieven van een of meer QUIQQER-pakketten om ze te installeren.]]></nl>
+        </locale>
+        <locale name="dialog.packages.install.upload.listBtn.title">
+            <nl><![CDATA[Bekijk geüploade pakketten]]></nl>
+        </locale>
+        <locale name="dialog.packages.install.upload.notInstalled.text">
+            <nl><![CDATA[Er zijn nieuwe pakketten gevonden die niet geïnstalleerd zijn. Selecteer de pakketten die u wilt installeren.]]></nl>
+        </locale>
+        <locale name="dialog.packages.install.upload.notInstalled.installBtn">
+            <nl><![CDATA[Pakketten installeren]]></nl>
+        </locale>
+        <locale name="confirm.window.system.update.title">
+            <nl><![CDATA[Systeemupdate uitvoeren]]></nl>
+        </locale>
+        <locale name="confirm.window.system.update.text">
+            <nl><![CDATA[Systeemupdate uitvoeren]]></nl>
+        </locale>
+        <locale name="confirm.window.system.update.button.exec">
+            <nl><![CDATA[Systeemupdate uitvoeren]]></nl>
+        </locale>
+        <locale name="confirm.window.system.update.information">
+            <nl><![CDATA[
+            U wilt uw QUIQQER systeem updaten.
+            Please only perform the update if you are sure about this step.
+            Let op dat als er een fout optreedt, dit de site ontoegankelijk kan maken.
+            ]]></nl>
+        </locale>
+
+        <locale name="update.refresh.title">
+            <nl><![CDATA[
+            Herlaad interface: Backend en frontend versies verschillende
+            ]]></nl>
+        </locale>
+        <locale name="update.refresh.text">
+            <nl><![CDATA[
+            Backend en frontend versies verschillende
+            ]]></nl>
+        </locale>
+        <locale name="update.refresh.information">
+            <nl><![CDATA[
+            Het lijkt erop dat de backend en de frontend verschillende versies hebben.
+            Om ervoor te zorgen dat alles soepel werkt, raden wij u aan de interface opnieuw te laden.
+            Als u de interface nu niet wilt herladen, kunt u het later doen om er zeker van te zijn,
+            dat u de nieuwste versie gebruikt.]]></nl>
+        </locale>
+        <locale name="update.refresh.submit">
+            <nl><![CDATA[Herladen]]></nl>
+        </locale>
+        <locale name="quiqqer.config.version.edit" context="administration">
+            <nl><![CDATA[QUIQQER-versie bewerken]]></nl>
+        </locale>
+        <locale name="quiqqer.config.version.edit.description" context="administration">
+            <nl><![CDATA[De geconfigureerde versie bepaalt welke QUIQQER versie tijdens updates geïnstalleerd kan worden.]]></nl>
+        </locale>
+        <locale name="quiqqer.config.version.configured" context="administration">
+            <nl><![CDATA[Geconfigureerde versie:]]></nl>
+        </locale>
+        <locale name="quiqqer.config.version.installed" context="administration">
+            <nl><![CDATA[Geïnstalleerde versie:]]></nl>
+        </locale>
+        <locale name="quiqqer.config.version.input" context="administration">
+            <nl><![CDATA[Versie of tak]]></nl>
+        </locale>
+        <locale name="quiqqer.config.version.releases" context="administration">
+            <nl><![CDATA[Gepubliceerde uitgaven]]></nl>
+        </locale>
+        <locale name="quiqqer.config.version.loading" context="administration">
+            <nl><![CDATA[Laden van versies...]]></nl>
+        </locale>
+        <locale name="quiqqer.config.version.load.error" context="administration">
+            <nl><![CDATA[Kon de versielijst niet vernieuwen.]]></nl>
+        </locale>
+        <locale name="quiqqer.config.version.load.empty" context="administration">
+            <nl><![CDATA[Er zijn geen releases beschikbaar voor deze grote versie.]]></nl>
+        </locale>
+        <locale name="quiqqer.config.version.retry" context="administration">
+            <nl><![CDATA[Opnieuw proberen]]></nl>
+        </locale>
+        <locale name="quiqqer.config.current.version">
+            <nl><![CDATA[Huidige geïnstalleerde QUIQQER versie: [version]]]></nl>
+        </locale>
+    </groups>
+</locales>
+</quiqqer>

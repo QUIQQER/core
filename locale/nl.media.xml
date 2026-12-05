@@ -1,0 +1,869 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiqqer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://www.quiqqer.com/docs/schemas/2.x/locale.xsd">
+<locales>
+    <groups name="quiqqer/core" datatype="js,php">
+        <locale name="projects.project.settings.panel.mediaSettings.imageLibrary">
+            <nl><![CDATA[Gebruikte imagebibliotheek]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.imageLibrary.auto">
+            <nl><![CDATA[QUIQQER bepaalt welke bibliotheek wordt gebruikt.]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.createCacheOnSave">
+            <nl><![CDATA[Maken van afbeelding cache op de vlieg.]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.maxUploadFileSize">
+            <nl><![CDATA[Maximale bestandsgrootte]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.maxUploadFileSize.description" html="true">
+            <nl><![CDATA[Bestanden die groter zijn dan de opgegeven waarde worden tijdens het uploaden geblokkeerd.]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.maxImageCacheSize">
+            <nl><![CDATA[Maximale cache-afbeeldinggrootte]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.maxImageCacheSize.description">
+            <nl><![CDATA[
+             Om de opslagruimte op de server niet te overbelasten,
+             de maximale grootte van een cache-afbeelding kan door deze instelling worden beperkt. (standaard: 4000px)
+            ]]></nl>
+        </locale>
+
+        <locale name="exception.media.upload.fileSize.is.to.big">
+            <nl><![CDATA[Het bestand [file] is helaas te groot. De maximale uploadgrootte voor een bestand is [size]]]></nl>
+        </locale>
+        <locale name="exception.media.upload.fileType.not.allowed">
+            <nl><![CDATA[
+            Helaas is het bestandstype van het [file]  bestand niet toegestaan.
+            Gebruik alleen de volgende bestandstypen: [filetypes]
+            ]]></nl>
+        </locale>
+        <locale name="exception.media.move.is.no.folder">
+            <nl><![CDATA[Selecteer een map om de bestanden te verplaatsen.]]></nl>
+        </locale>
+        <locale name="exception.media.move">
+            <nl><![CDATA[Het bestand [file] kon niet worden verplaatst]]></nl>
+        </locale>
+        <locale name="exception.media.copy.is.no.folder">
+            <nl><![CDATA[Selecteer een map om de bestanden te kopiëren.]]></nl>
+        </locale>
+        <locale name="exception.media.restore.is.no.folder">
+            <nl><![CDATA[Selecteer een map om een map te herstellen.]]></nl>
+        </locale>
+        <locale name="exception.media.upload.is.no.folder">
+            <nl><![CDATA[
+            Selecteer een map.
+            U kunt alleen bestanden uploaden naar een map.
+            ]]></nl>
+        </locale>
+        <locale name="exception.media.upload.no.data">
+            <nl><![CDATA[Er werden geen gegevens verzonden uit bestanden.]]></nl>
+        </locale>
+        <locale name="exception.media.upload.max.filesize">
+            <nl><![CDATA[Het geüploade bestand overtreft de upload_max_filesize.]]></nl>
+        </locale>
+        <locale name="exception.media.upload.max.form.filesize">
+            <nl><![CDATA[Het geüploade bestand overtreft het MAX_FILE_SIZE]]></nl>
+        </locale>
+        <locale name="exception.media.upload.partially.uploaded">
+            <nl><![CDATA[Het geüploade bestand is slechts gedeeltelijk geüpload.]]></nl>
+        </locale>
+        <locale name="exception.media.upload.missing.temp">
+            <nl><![CDATA[Er ontbreekt een tijdelijke map.]]></nl>
+        </locale>
+        <locale name="exception.media.upload.unsupported.archive">
+            <nl><![CDATA[Er is een niet-ondersteund archief geüpload. Het archief kon niet worden uitgepakt.]]></nl>
+        </locale>
+        <locale name="exception.media.file.not.found">
+            <nl><![CDATA[Bestand niet gevonden.]]></nl>
+        </locale>
+        <locale name="exception.media.file.not.found.NAME">
+            <nl><![CDATA[Bestand [file] niet gevonden.]]></nl>
+        </locale>
+        <locale name="exception.media.folder.name.invalid">
+            <nl><![CDATA[Deze naam is ongeldig voor een map.]]></nl>
+        </locale>
+        <locale name="exception.media.root.folder.rename">
+            <nl><![CDATA[De media root directory van een project kan niet hernoemd worden.]]></nl>
+        </locale>
+        <locale name="exception.media.folder.with.same.name.exists">
+            <nl><![CDATA[Een map met dezelfde naam bestaat al.]]></nl>
+        </locale>
+        <locale name="exception.media.folder.could.not.be.created">
+            <nl><![CDATA[De map kon niet worden aangemaakt.]]></nl>
+        </locale>
+
+        <locale name="template.project.media.effect.header">
+            <nl><![CDATA[Afbeeldingseffecten]]></nl>
+        </locale>
+        <locale name="template.project.media.effect.preview.header">
+            <nl><![CDATA[Afbeeldingsvoorbeeld]]></nl>
+        </locale>
+        <locale name="template.project.media.folder.order">
+            <nl><![CDATA[Sorteren]]></nl>
+        </locale>
+        <locale name="media.blur">
+            <nl><![CDATA[Vervagen]]></nl>
+        </locale>
+        <locale name="media.brightness">
+            <nl><![CDATA[Helderheid]]></nl>
+        </locale>
+        <locale name="media.contrast">
+            <nl><![CDATA[Contrast]]></nl>
+        </locale>
+        <locale name="media.greyscale">
+            <nl><![CDATA[Grijswaarden]]></nl>
+        </locale>
+        <locale name="media.watermark">
+            <nl><![CDATA[Watermerk]]></nl>
+        </locale>
+        <locale name="media.watermark.position">
+            <nl><![CDATA[Positie van het watermerk]]></nl>
+        </locale>
+        <locale name="exception.media.check.name.dots">
+            <nl><![CDATA[<p>De naam bevat ongeldige tekens.<br /> Punten zijn niet toegestaan.<br /> &nbsp;</p>]]></nl>
+        </locale>
+        <locale name="exception.media.check.name.underline">
+            <nl><![CDATA[
+                <p>Ongeldige tekens werden gevonden in de naam.<br /> Dubbele onderstrepingen mogen niet worden gebruikt.</p>            ]]></nl>
+        </locale>
+        <locale name="exception.media.check.name.allowed.signs">
+            <nl><![CDATA[
+                            <p>Ongeldige tekens werden gevonden in de naam &quot;[filename]&quot;.<br /> De volgende tekens zijn toegestaan: 0-9 az A-Z _ -</p>            ]]></nl>
+        </locale>
+        <locale name="exception.media.check.foldername.allowed.signs">
+            <nl><![CDATA[<p>Ongeldige tekens werden gevonden in de naam &quot;[foldername]&quot;.<br />De volgende tekens zijn toegestaan: 0-9 az A-Z _ -</p>]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.message.save.success">
+            <nl><![CDATA[Het bestand is succesvol opgeslagen]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.folderPanel.message.save.success">
+            <nl><![CDATA[De map is succesvol opgeslagen]]></nl>
+        </locale>
+        <locale name="upload.manager.title">
+            <nl><![CDATA[Upload]]></nl>
+        </locale>
+        <locale name="upload.manager.clear">
+            <nl><![CDATA[Uploaden wissen]]></nl>
+        </locale>
+        <locale name="projects.project.sitemap.media">
+            <nl><![CDATA[Media]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.input.select.alt">
+            <nl><![CDATA[Afbeelding selecteren]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.input.select.title">
+            <nl><![CDATA[Afbeelding selecteren]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.input.clear.alt">
+            <nl><![CDATA[Wissen]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.input.clear.title">
+            <nl><![CDATA[Wissen]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.input.cssclass.alt">
+            <nl><![CDATA[Selecteer een pictogram]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.input.cssclass.title">
+            <nl><![CDATA[Selecteer een pictogram]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.btn.save.text">
+            <nl><![CDATA[Opslaan]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.btn.delete.text">
+            <nl><![CDATA[Verwijderen]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.btn.replace.text">
+            <nl><![CDATA[Vervangen door ...]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.btn.activate.text">
+            <nl><![CDATA[Activeer]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.btn.deactivate.text">
+            <nl><![CDATA[Deactiveren]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.details.text">
+            <nl><![CDATA[Gegevens]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.preview.text">
+            <nl><![CDATA[Voorbeeld]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.btn.openFile.title">
+            <nl><![CDATA[Bestand openen]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.btn.openFile.alt">
+            <nl><![CDATA[Bestand openen]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.btn.downloadFile.title">
+            <nl><![CDATA[Bestand downloaden]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.btn.downloadFile.alt">
+            <nl><![CDATA[Het bestand wordt verplaatst naar de prullenbak en kan worden hersteld.]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.btn.cache.clear">
+            <nl><![CDATA[Media-cache voor dit bestand wissen.]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.window.delete.title">
+            <nl><![CDATA[Weet u zeker dat u het bestand [file]wilt verwijderen?]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.window.delete.text">
+            <nl><![CDATA[Weet u zeker dat u het bestand [file]wilt verwijderen?]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.window.delete.information">
+            <nl><![CDATA[Weet u zeker dat u het bestand [file]wilt verwijderen?]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.permissions">
+            <nl><![CDATA[Mediarechten instellen]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.manager.title">
+            <nl><![CDATA[Mediabeheer]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.manager.general.text">
+            <nl><![CDATA[Algemeen]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.manager.general.title">
+            <nl><![CDATA[Algemeen]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.manager.calcmd5.select">
+            <nl><![CDATA[Kies project voor MD5 berekening ...]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.manager.calcmd5.start.title">
+            <nl><![CDATA[Beginberekening]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.manager.calcmd5.start.alt">
+            <nl><![CDATA[MD5-berekening starten]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.manager.calcsha1.select">
+            <nl><![CDATA[Kies project voor SHA1 berekening ...]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.manager.calcsha1.start.title">
+            <nl><![CDATA[Beginberekening]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.manager.calcsha1.start.alt">
+            <nl><![CDATA[SHA1-berekening starten]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.btn.sitemap.show">
+            <nl><![CDATA[Sitemap tonen]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.btn.view.title">
+            <nl><![CDATA[Beeld:]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.btn.view.symbols">
+            <nl><![CDATA[Pictogramweergave]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.btn.view.details">
+            <nl><![CDATA[Gedetailleerde weergave]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.btn.view.preview">
+            <nl><![CDATA[Voorbeeld]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.btn.create">
+            <nl><![CDATA[Nieuwe map aanmaken]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.btn.upload">
+            <nl><![CDATA[Bestanden uploaden]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.btn.upload.files">
+            <nl><![CDATA[Bestanden uploaden]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.btn.upload.archive">
+            <nl><![CDATA[Een archief uploaden en uitpakken]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.filter.placeholder">
+            <nl><![CDATA[Filter.]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.title">
+            <nl><![CDATA[ Media ([project])]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.btn.missingMetaBadges.hide">
+            <nl><![CDATA[Hints verbergen]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.btn.missingMetaBadges.hide.title">
+            <nl><![CDATA[Hints verbergen voor ontbrekende titel en alt teksten]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.btn.missingMetaBadges.show">
+            <nl><![CDATA[Tips tonen]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.btn.missingMetaBadges.show.title">
+            <nl><![CDATA[Tips voor ontbrekende titel en alt teksten tonen]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.badge.title.missing">
+            <nl><![CDATA[Titel ontbreekt]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.badge.alt.missing">
+            <nl><![CDATA[Alt tekst ontbreekt]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.file.broken">
+            <nl><![CDATA[Bestand is gebroken #[id] [name]]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.grid.alt">
+            <nl><![CDATA[Alt-attribuut]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.upload.extract.text">
+            <nl><![CDATA[<h2><span class="fa fa-upload"></span>Archiefbestand uploaden</h2><p>Upload archiefbestanden naar de mediamap.</p><p>Deze archiefbestanden worden direct uitgepakt.</p>]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.panel.upload.text">
+            <nl><![CDATA[
+                <h2><span class="fa fa-upload"></span>Laadbestand</h2> <p>Upload bestanden naar de mediamap.</p>]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.priority.btn.save">
+            <nl><![CDATA[Prioriteiten opslaan]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.priority.sheet.title">
+            <nl><![CDATA[Prioriteiten bewerken]]></nl>
+        </locale>
+        <locale name="projects.project.site.folder.create.title">
+            <nl><![CDATA[Een nieuwe map aanmaken]]></nl>
+        </locale>
+        <locale name="projects.project.site.folder.create.information">
+            <nl><![CDATA[Voer de nieuwe mapnaam in.]]></nl>
+        </locale>
+        <locale name="projects.project.site.folder.createNewName.title">
+            <nl><![CDATA[Illegale tekens werden gevonden]]></nl>
+        </locale>
+        <locale name="projects.project.site.folder.createNewName.text">
+            <nl><![CDATA[Illegale tekens werden gevonden]]></nl>
+        </locale>
+        <locale name="projects.project.site.folder.createNewName.information">
+            <nl><![CDATA[Wil je de tekens vervangen?<br /><br />De volgende mapnaam wordt gebruikt:<br /><b>[newName]</b>]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.btn.media">
+            <nl><![CDATA[Media]]></nl>
+        </locale>
+        <locale name="projects.project.panel.media">
+            <nl><![CDATA[Media]]></nl>
+        </locale>
+        <locale name="projects.project.panel.media.contextMenu.trash">
+            <nl><![CDATA[Naar de prullenbak verplaatsen]]></nl>
+        </locale>
+        <locale name="projects.project.panel.media.contextMenu.allElements">
+            <nl><![CDATA[Alle gemarkeerde elementen]]></nl>
+        </locale>
+        <locale name="projects.project.panel.media.contextMenu.move">
+            <nl><![CDATA[Verplaatsen naar een andere map]]></nl>
+        </locale>
+        <locale name="projects.project.panel.media.contextMenu.replace">
+            <nl><![CDATA[Bestand vervangen...]]></nl>
+        </locale>
+        <locale name="projects.project.panel.media.contextMenu.download">
+            <nl><![CDATA[Bestand downloaden]]></nl>
+        </locale>
+        <locale name="projects.project.panel.media.contextMenu.folder.download">
+            <nl><![CDATA[Downloadmap]]></nl>
+        </locale>
+        <locale name="projects.project.panel.media.contextMenu.markAll">
+            <nl><![CDATA[Alles markeren]]></nl>
+        </locale>
+        <locale name="projects.project.panel.media.contextMenu.replaceFile">
+            <nl><![CDATA[Vervangen door [file]]]></nl>
+        </locale>
+        <locale name="projects.project.panel.media.contextMenu.copyLocation">
+            <nl><![CDATA[Kopiëren naar deze locatie]]></nl>
+        </locale>
+        <locale name="projects.project.panel.media.contextMenu.moveLocation">
+            <nl><![CDATA[Verplaatsen naar deze locatie]]></nl>
+        </locale>
+        <locale name="projects.project.panel.media.contextMenu.uploadLocation">
+            <nl><![CDATA[Upload naar deze locatie]]></nl>
+        </locale>
+        <locale name="projects.project.panel.media.contextMenu.publish">
+            <nl><![CDATA[Publiceren]]></nl>
+        </locale>
+        <locale name="projects.project.panel.media.contextMenu.unpublish">
+            <nl><![CDATA[Niet publiceren]]></nl>
+        </locale>
+        <locale name="file.message.corrupt.file">
+            <nl><![CDATA[
+                Het bestand is beschadigd en kan niet worden geüpload. <br /> Gelieve een ander bestand te uploaden.]]></nl>
+        </locale>
+        <locale name="file.upload.cancel.title">
+            <nl><![CDATA[Upload annuleren]]></nl>
+        </locale>
+        <locale name="file.upload.cancel.text">
+            <nl><![CDATA[Weet u zeker dat u de upload wilt annuleren?]]></nl>
+        </locale>
+        <locale name="file.upload.cancel.information">
+            <nl><![CDATA[Wilt u de upload van het bestand <b>[file]</b> annuleren?]]></nl>
+        </locale>
+        <locale name="file.upload.remove">
+            <nl><![CDATA[Verwijderen uit lijst]]></nl>
+        </locale>
+        <locale name="file.upload.unknown.filetype">
+            <nl><![CDATA[
+            Het bestandstype is onbekend. <br />
+            Kies ervoor om alleen bestanden en foto's te uploaden.<br />
+            Mappen kunnen alleen worden geüpload verpakt.
+            ]]></nl>
+        </locale>
+        <locale name="upload.manager.message.not.finish">
+            <nl><![CDATA[
+            U heeft onafgemaakte uploads in de Upload Manager.<br />
+            Vraag of annuleer de uploads.
+            ]]></nl>
+        </locale>
+        <locale name="upload.manager.message.archivfile.title">
+            <nl><![CDATA[Archiefbestanden gevonden]]></nl>
+        </locale>
+        <locale name="upload.manager.message.archivfile.text">
+            <nl><![CDATA[
+            U wilt de volgende archiefbestanden uploaden.<br />
+            Wilt u het direct uitpakken?
+            ]]></nl>
+        </locale>
+        <locale name="upload.manager.message.archivfile.btn.start">
+            <nl><![CDATA[Upload starten]]></nl>
+        </locale>
+        <locale name="upload.manager.message.archivfile.label">
+            <nl><![CDATA[Bezig met uitpakken van [file]]]></nl>
+        </locale>
+        <locale name="upload.form.btn.add.text">
+            <nl><![CDATA[Een bestand selecteren]]></nl>
+        </locale>
+        <locale name="upload.form.btn.send.text">
+            <nl><![CDATA[Uploaden starten]]></nl>
+        </locale>
+        <locale name="upload.form.btn.send.title">
+            <nl><![CDATA[Uploaden starten]]></nl>
+        </locale>
+        <locale name="upload.form.btn.send.alt">
+            <nl><![CDATA[Uploaden starten]]></nl>
+        </locale>
+        <locale name="upload.form.btn.change.alt">
+            <nl><![CDATA[Uploaden starten]]></nl>
+        </locale>
+        <locale name="upload.form.btn.change.title">
+            <nl><![CDATA[Door te klikken, kunt u een ander bestand selecteren ...]]></nl>
+        </locale>
+        <locale name="upload.form.message.limit">
+            <nl><![CDATA[U mag alleen [limit] bestanden te uploaden op hetzelfde moment.]]></nl>
+        </locale>
+        <locale name="upload.form.info.text">
+            <nl><![CDATA[Uploaden ...]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.popup.window.activate.title">
+            <nl><![CDATA[Een inactief bestand / map invoegen]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.popup.window.activate.text">
+            <nl><![CDATA[u een inactief bestand of map wilt invoegen.]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.popup.noProject.text">
+            <nl><![CDATA[
+                Helaas was er geen project geselecteerd en geoogst.<br /> Selecteer een project waaruit u bestanden wilt selecteren.            ]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.popup.window.activate.information">
+            <nl><![CDATA[Inactieve bestanden kunnen niet worden ingevoegd. Zou u dit bestand activeren?]]></nl>
+        </locale>
+        <locale name="projects.project.media.folderviewer.upload.btn.cancel">
+            <nl><![CDATA[Annuleren]]></nl>
+        </locale>
+        <locale name="projects.project.media.folderviewer.upload.btn.start">
+            <nl><![CDATA[Doorgaan]]></nl>
+        </locale>
+        <locale name="projects.project.media.folderviewer.upload.message">
+            <nl><![CDATA[<p>Wilt u de bestanden echt uploaden?</p>]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.manager.calcmd5.start.text">
+            <nl><![CDATA[MD5-berekening starten]]></nl>
+        </locale>
+        <locale name="projects.project.media.folderviewer.no.folder">
+            <nl><![CDATA[Helaas is er geen map geselecteerd.]]></nl>
+        </locale>
+        <locale name="projects.project.media.folderviewer.empty">
+            <nl><![CDATA[Er zijn geen afbeeldingen in deze map.]]></nl>
+        </locale>
+        <locale name="projects.project.media.folderviewer.createNewFolderButton">
+            <nl><![CDATA[Nieuwe mediamap aanmaken]]></nl>
+        </locale>
+        <locale name="projects.project.media.fileviewer.empty">
+            <nl><![CDATA[Er zijn geen bestanden in deze map.]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.folderPanel.btn.effectsRecursive">
+            <nl><![CDATA[Effecten recursief toepassen]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.folderPanel.no.watermark">
+            <nl><![CDATA[Geen watermerk]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.folderPanel.project.watermark">
+            <nl><![CDATA[Project-Watermerk toepassen]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.folderPanel.own.watermark">
+            <nl><![CDATA[Breng eigen watermerk aan]]></nl>
+        </locale>
+        <locale name="media.folderPanel.window.effect.recursive.title">
+            <nl><![CDATA[Effecten recursief toepassen]]></nl>
+        </locale>
+        <locale name="media.folderPanel.window.effect.recursive.text">
+            <nl><![CDATA[Wilt u de mappen-effecten recursief toepassen?]]></nl>
+        </locale>
+        <locale name="media.folderPanel.window.effect.recursive.information">
+            <nl><![CDATA[
+                Alle wijzigingen van de map zullen worden opgeslagen. De map effecten worden toegepast rekusriv op alle <u> afbeeldingen</u> en <u>mappen</u>.            ]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.folderPanel.window.delete.title">
+            <nl><![CDATA[Weet u zeker dat u de map [folder]wilt verwijderen?]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.folderPanel.window.delete.text">
+            <nl><![CDATA[Weet u zeker dat u de map [folder]wilt verwijderen?]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.folderPanel.window.delete.information">
+            <nl><![CDATA[Alle afbeeldingen en submappen worden in de prullenbak gestopt.]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.image.effects.text">
+            <nl><![CDATA[Afbeeldingseffecten]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.image.external">
+            <nl><![CDATA[Externe URL]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.image.external.description">
+            <nl><![CDATA[Voer de URL van een externe afbeelding in. QUIQQER downloadt de externe afbeelding regelmatig en werkt deze afbeelding daarmee bij. Als de externe afbeelding niet meer bereikbaar is, wordt deze afbeelding uitgeschakeld.]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.filePanel.image.external.button">
+            <nl><![CDATA[Afbeelding bijwerken]]></nl>
+        </locale>
+        <locale name="projects.project.media.folderviewer.btn.diashow">
+            <nl><![CDATA[Diashow starten]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.manager.calcsha1.start.text">
+            <nl><![CDATA[SHA1-berekening starten]]></nl>
+        </locale>
+        <locale name="projects.project.site.folder.has.no.images">
+            <nl><![CDATA[Er konden geen afbeeldingen gevonden worden in de map.]]></nl>
+        </locale>
+        <locale name="upload.form.btn.cancel.alt">
+            <nl><![CDATA[Upload annuleren]]></nl>
+        </locale>
+        <locale name="upload.form.btn.cancel.title">
+            <nl><![CDATA[Upload annuleren]]></nl>
+        </locale>
+        <locale name="upload.form.btn.cancel.text">
+            <nl><![CDATA[Upload annuleren]]></nl>
+        </locale>
+        <locale name="upload.form.info.max.text">
+            <nl><![CDATA[[count] van [max] gebruikte uploads.]]></nl>
+        </locale>
+        <locale name="upload.form.background.text">
+            <nl><![CDATA[<p>Klik op <u>Een bestand selecteren</u> om een bestand toe te voegen, of<br /> sleep een bestand naar dit veld.</p>]]></nl>
+        </locale>
+        <locale name="exception.media.not.a.folder">
+            <nl><![CDATA[Dit is geen map.]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.manager.general.tpl.title">
+            <nl><![CDATA[Bereken bestand hashes nieuwe]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.manager.general.recalc.md5">
+            <nl><![CDATA[Bereken MD5 hashes van bestanden:]]></nl>
+        </locale>
+        <locale name="projects.project.site.media.manager.general.recalc.sha1">
+            <nl><![CDATA[Bereken SHA1 hashes van bestanden:]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.settings.media">
+            <nl><![CDATA[Media-instellingen]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.settings.media.info">
+            <nl><![CDATA[Geef aan welke afbeeldingen met uw site worden geassocieerd.]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.settings.media.emotion_image">
+            <nl><![CDATA[Emotieafbeelding]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.settings.media.site_image">
+            <nl><![CDATA[Siteafbeelding]]></nl>
+        </locale>
+        <locale name="template.project.media.file.header">
+            <nl><![CDATA[Bestandsinformatie]]></nl>
+        </locale>
+        <locale name="template.project.media.file.alttext">
+            <nl><![CDATA[Alternatieve tekst]]></nl>
+        </locale>
+        <locale name="template.project.media.folder.path">
+            <nl><![CDATA[Mappad]]></nl>
+        </locale>
+        <locale name="template.project.media.folder.size">
+            <nl><![CDATA[Mapgrootte]]></nl>
+        </locale>
+        <locale name="template.project.media.file.path">
+            <nl><![CDATA[Bestandspad]]></nl>
+        </locale>
+        <locale name="template.project.media.file.lastedit">
+            <nl><![CDATA[Laatst gewijzigd op]]></nl>
+        </locale>
+        <locale name="template.project.media.file.dimension">
+            <nl><![CDATA[Dimensie]]></nl>
+        </locale>
+        <locale name="template.project.media.properties.header">
+            <nl><![CDATA[Bestandseigenschappen]]></nl>
+        </locale>
+        <locale name="exception.file.not.found">
+            <nl><![CDATA[Bestand [file] niet gevonden.]]></nl>
+        </locale>
+        <locale name="template.project.media.watermark.header">
+            <nl><![CDATA[Watermerkinstellingen]]></nl>
+        </locale>
+        <locale name="exception.media.file.already.exists">
+            <nl><![CDATA[Een bestand met de naam [filename] bestaat al.]]></nl>
+        </locale>
+        <locale name="exception.media.folder.already.exists">
+            <nl><![CDATA[Een map met de naam [name] bestaat al.]]></nl>
+        </locale>
+        <locale name="watermark.position.top.right">
+            <nl><![CDATA[rechtsboven]]></nl>
+        </locale>
+        <locale name="watermark.position.top">
+            <nl><![CDATA[gecentreerd]]></nl>
+        </locale>
+        <locale name="watermark.position.top.left">
+            <nl><![CDATA[linksboven]]></nl>
+        </locale>
+        <locale name="projects.project.panel.settings.btn.media">
+            <nl><![CDATA[Media]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.maxUploadSize">
+            <nl><![CDATA[Maximale grootte van een afbeelding]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.maxUploadSize.description">
+            <nl><![CDATA[
+                Afbeeldingen die groter zijn dan de opgegeven waarde (hoger of breder) worden automatisch door upload aangepast.]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.watermark.description">
+            <nl><![CDATA[Opmerking: Wijzigingen aan het watermerk verwijderen de gehele mediacache.]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.title">
+            <nl><![CDATA[Media-instellingen]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.upload.title">
+            <nl><![CDATA[Instellingen voor het uploaden van media]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.watermark">
+            <nl><![CDATA[Wereldwatermerk]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.watermark.position">
+            <nl><![CDATA[Positie watermerk]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.watermark.ratio">
+            <nl><![CDATA[Watermerkgrootte]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.media_useImageScale">
+            <nl><![CDATA[Responsieve afbeeldingen (schaalverhouding)]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.media_useImageScale.description">
+            <nl><![CDATA[
+            Deze waarde bepaalt bij welke DPR de afbeelding geladen moet worden.
+            1x komt overeen met een normaal display met enkele pixeldichtheid,
+            2x staat voor hoge resolutie displays met een pixeldichtheid van 2 (bv. Apple's Retina display),
+            3x en meer staat voor nog hogere resolutie displays. (Standaard: 2x)
+            ]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.imageCacheSizeRounding">
+            <nl><![CDATA[Cache-afbeeldingen groeperen]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.imageCacheSizeRounding.description">
+            <nl><![CDATA[
+            Toont grotere cache-afbeeldingen tot vaste stappen om het aantal gegenereerde varianten te beperken.
+            Als deze optie is uitgeschakeld, wordt elke gewenste grootte precies gegenereerd.
+            ]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.imageCacheExactSizeThreshold">
+            <nl><![CDATA[Exacte cache afbeeldingsgroottes tot]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mediaSettings.imageCacheExactSizeThreshold.description">
+            <nl><![CDATA[
+            Afbeeldingen waarvan de kortere doelrand niet groter is dan deze waarde zijn niet afgerond.
+            Dit houdt kleine logo's en pictogrammen scherp. Zet de waarde op 0 om deze uitzondering uit te schakelen.
+            ]]></nl>
+        </locale>
+
+
+        <locale name="watermark.position.bottom.right">
+            <nl><![CDATA[rechtsonder]]></nl>
+        </locale>
+        <locale name="watermark.position.bottom">
+            <nl><![CDATA[gecentreerd onder]]></nl>
+        </locale>
+        <locale name="watermark.position.left">
+            <nl><![CDATA[links gecentreerd]]></nl>
+        </locale>
+        <locale name="watermark.position.center">
+            <nl><![CDATA[gecentreerd]]></nl>
+        </locale>
+        <locale name="watermark.position.right">
+            <nl><![CDATA[rechts]]></nl>
+        </locale>
+        <locale name="watermark.position.bottom.left">
+            <nl><![CDATA[linksonder]]></nl>
+        </locale>
+        <locale name="media.item.hide">
+            <nl><![CDATA[Verbergen]]></nl>
+        </locale>
+        <locale name="media.item.visible">
+            <nl><![CDATA[Tonen]]></nl>
+        </locale>
+        <locale name="media.items.hide">
+            <nl><![CDATA[Alles verbergen]]></nl>
+        </locale>
+        <locale name="media.items.visible">
+            <nl><![CDATA[Alles tonen]]></nl>
+        </locale>
+        <locale name="media.panel.view.hiddenItems.show">
+            <nl><![CDATA[Verborgen bestanden tonen]]></nl>
+        </locale>
+        <locale name="media.panel.view.hiddenItems.hide">
+            <nl><![CDATA[Verberg verborgen bestanden]]></nl>
+        </locale>
+
+        <locale name="exception.upload.error">
+            <nl><![CDATA[
+            Er is een fout opgetreden bij het uploaden van het bestand.
+             Controleer uw netwerkverbinding.
+            ]]></nl>
+        </locale>
+        <locale name="upload.successful">
+            <nl><![CDATA[[file] is succesvol geüpload]]></nl>
+        </locale>
+        <locale name="upload.bulk.successful">
+            <nl><![CDATA[[count] bestanden werden succesvol geüpload naar [folder].]]></nl>
+        </locale>
+        <locale name="upload.bulk.message">
+            <nl><![CDATA[[done] bestanden geüpload van [total].]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="php">
+
+        <locale name="exception.delete.originalfile.notfound">
+            <nl><![CDATA[
+                Het bestand kon niet gevonden worden. Het bestand is om deze reden volledig verwijderd.
+            ]]></nl>
+        </locale>
+        <locale name="exception.delete.root.file">
+            <nl><![CDATA[U kunt het rootbestand niet verwijderen.]]></nl>
+        </locale>
+        <locale name="exception.zip.extension.not.installed">
+            <nl><![CDATA[
+            De actie kan niet uitgevoerd worden. De ZIP-extensie van PHP is niet geïnstalleerd op het systeem.
+            ]]></nl>
+        </locale>
+        <locale name="exception.zip.folder.is.empty">
+            <nl><![CDATA[Een ZIP-bestand kan niet worden aangemaakt omdat de map leeg is]]></nl>
+        </locale>
+        <locale name="exception.image.upload.image.corrupted">
+            <nl><![CDATA[
+            De afbeelding bevat beschadigde gegevens.Helaas, de upload was niet succesvol.
+            Voor meer foutinformatie, kijk naar de error.log.
+            ]]></nl>
+        </locale>
+        <locale name="exception.media.already.deleted">
+            <nl><![CDATA[Bestand is al verwijderd]]></nl>
+        </locale>
+        <locale name="exception.media.file.with.same.name.exists">
+            <nl><![CDATA[
+                Een bestand met de naam [name] bestaat al. Kies een andere naam.
+            ]]></nl>
+        </locale>
+        <locale name="exception.media.create.folder.only.in.folder">
+            <nl><![CDATA[U kunt alleen een map in een map aanmaken.]]></nl>
+        </locale>
+
+        <locale name="exception.trash.file.not.found">
+            <nl><![CDATA[
+            Geen gegevens gevonden voor het bestand. Kan het bestand niet herstellen.
+            ]]></nl>
+        </locale>
+        <locale name="exception.trash.file.id.not.found">
+            <nl><![CDATA[
+            Bestand met ID #[id] kon niet gevonden worden in de Prullenbak.
+            ]]></nl>
+        </locale>
+        <locale name="exception.folder.has.no.images">
+            <nl><![CDATA[De map bevat geen afbeeldingen.]]></nl>
+        </locale>
+        <locale name="exception.folder.has.no.files">
+            <nl><![CDATA[De map bevat geen bestanden.]]></nl>
+        </locale>
+        <locale name="exception.upload.count.limit">
+            <nl><![CDATA[Helaas mag u geen bestanden meer uploaden.]]></nl>
+        </locale>
+        <locale name="exception.upload.not.allowed.mimetype">
+            <nl><![CDATA[Helaas mag u dit bestand niet uploaden.]]></nl>
+        </locale>
+        <locale name="exception.upload.not.allowed.ending">
+            <nl><![CDATA[Helaas mag u dit bestand niet uploaden.]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="js">
+        <locale name="folderviewer.create.folder" html="true">
+            <nl><![CDATA[
+            <p>Geen map toegewezen.</p>
+            <p>Wilt u een nieuwe map aanmaken?</p>
+            <br />
+            ]]></nl>
+        </locale>
+        <locale name="control.media.select.search.field.placeholder">
+            <nl><![CDATA[Zoek naar een mediabestand...]]></nl>
+        </locale>
+        <locale name="projects.project.media.upload.conflict.title">
+            <nl><![CDATA[Bestand bestaat al]]></nl>
+        </locale>
+        <locale name="projects.project.media.upload.conflict.text">
+            <nl><![CDATA[Wilt u het nieuw geüploade bestand hernoemen?]]></nl>
+        </locale>
+        <locale name="projects.project.media.upload.conflict.information" html="true">
+            <nl><![CDATA[De volgende namen bestaan al. Renaming zal de beschikbare namen gebruiken: [files]]]></nl>
+        </locale>
+        <locale name="projects.project.media.upload.conflict.rename">
+            <nl><![CDATA[Hernoemen]]></nl>
+        </locale>
+        <locale name="projects.project.media.upload.conflict.overwrite">
+            <nl><![CDATA[Overschrijven]]></nl>
+        </locale>
+        <locale name="projects.project.media.clipboard.upload.title">
+            <nl><![CDATA[Bestanden uploaden]]></nl>
+        </locale>
+        <locale name="projects.project.media.clipboard.upload.text">
+            <nl><![CDATA[Bestanden nu uploaden?]]></nl>
+        </locale>
+        <locale name="projects.project.media.clipboard.upload.information" html="true">
+            <nl><![CDATA[De bestanden van het klembord worden geüpload naar: <b>[folder]</b>]]></nl>
+        </locale>
+        <locale name="projects.project.media.clipboard.upload.submit">
+            <nl><![CDATA[Upload nu]]></nl>
+        </locale>
+        <locale name="projects.project.media.clipboard.replace.title">
+            <nl><![CDATA[Afbeelding vervangen]]></nl>
+        </locale>
+        <locale name="projects.project.media.clipboard.replace.text">
+            <nl><![CDATA[Afbeelding nu vervangen?]]></nl>
+        </locale>
+        <locale name="projects.project.media.clipboard.replace.information" html="true">
+            <nl><![CDATA[De afbeelding van het klembord zal vervangen: <b>[file]</b>]]></nl>
+        </locale>
+        <locale name="projects.project.media.clipboard.replace.submit">
+            <nl><![CDATA[Nu vervangen]]></nl>
+        </locale>
+        <locale name="projects.media.context.move.element.select.message">
+            <nl><![CDATA[Selecteer een map]]></nl>
+        </locale>
+        <locale name="control.media.create.folder.window.title">
+            <nl><![CDATA[Nieuwe mediamap aanmaken]]></nl>
+        </locale>
+        <locale name="control.media.create.folder.window.back.button.title">
+            <nl><![CDATA[Terug]]></nl>
+        </locale>
+        <locale name="control.media.create.folder.window.continue.button.title">
+            <nl><![CDATA[Doorgaan]]></nl>
+        </locale>
+
+        <locale name="control.upload.icon.submit">
+            <nl><![CDATA[Upload]]></nl>
+        </locale>
+        <locale name="control.upload.placeholder">
+            <nl><![CDATA[Een bestand selecteren...]]></nl>
+        </locale>
+
+        <locale name="message.quiqqer.project.media.fileCacheClear.success">
+            <nl><![CDATA[De mediacache is met succes gewist.]]></nl>
+        </locale>
+
+        <locale name="control.project.input.ratio.warning">
+            <nl><![CDATA[
+            Misschien vervagen de afbeeldingen als je uitzoomt omdat breedte of hoogte vreemd is.
+            ]]></nl>
+        </locale>
+    </groups>
+</locales>
+</quiqqer>

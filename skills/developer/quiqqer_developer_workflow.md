@@ -22,6 +22,8 @@ implementing specialized work:
   environment components before adding CSS or applying the three-layer variable pattern.
 - `quiqqer_frontend_javascript` for JavaScript in packages: vanilla JavaScript instead of MooTools and element
   selection through `data-name` attributes.
+- `quiqqer_qui_action_menu` for pop-up action lists, selection menus, dropdown links and context menus.
+  Use the shared `qui/controls/menu/Menu`; its integration skill ships in `packages/bin/qui/skills/developer/`.
 - `quiqqer_frontend_accessibility` for every change to HTML templates, markup, or DOM-creating JavaScript:
   semantic HTML, targeted ARIA usage, keyboard and focus handling.
 - `quiqqer_secure_coding` whenever dynamic values are written into Smarty templates or database queries

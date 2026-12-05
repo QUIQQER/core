@@ -125,12 +125,6 @@
             that users receive a message and can set up a second authentication.
             ]]></en>
         </locale>
-        <locale name="exception.user.save.mail.exists">
-            <en><![CDATA[
-                The user could not be saved. The user's e-mail address is already being used by another user.
-                As long as e-mail login is activated, users cannot have the same e-mail address.
-            ]]></en>
-        </locale>
         <locale name="default.address">
             <en><![CDATA[Default Address]]></en>
         </locale>
@@ -629,6 +623,12 @@
         </locale>
     </groups>
     <groups name="quiqqer/core" datatype="php">
+        <locale name="exception.user.save.mail.exists">
+            <en><![CDATA[
+                The user could not be saved. The user's e-mail address is already being used by another user.
+                As long as e-mail login is activated, users cannot have the same e-mail address.
+            ]]></en>
+        </locale>
 
         <locale name="exception.lib.user.nobody.get.address">
             <en><![CDATA[The user Nobody can not have an address.]]></en>

@@ -1,0 +1,985 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiqqer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://www.quiqqer.com/docs/schemas/2.x/locale.xsd">
+<locales>
+    <groups name="quiqqer/core" datatype="js,php">
+        <locale name="processLocks.title">
+            <nl><![CDATA[Procesvergrendelingen]]></nl>
+        </locale>
+        <locale name="processLocks.backend">
+            <nl><![CDATA[Backend]]></nl>
+        </locale>
+        <locale name="processLocks.flock">
+            <nl><![CDATA[Bestandssysteem]]></nl>
+        </locale>
+        <locale name="processLocks.dbal">
+            <nl><![CDATA[QUIQQER-databank]]></nl>
+        </locale>
+        <locale name="processLocks.namespace">
+            <nl><![CDATA[Naamruimte]]></nl>
+        </locale>
+        <locale name="processLocks.namespaceHelp">
+            <nl><![CDATA[Gebruik dezelfde identificatiecode op elke server van deze installatie. Leeg: gebruik het installatiepad.]]></nl>
+        </locale>
+        <locale name="processLocks.path">
+            <nl><![CDATA[Map]]></nl>
+        </locale>
+        <locale name="processLocks.pathHelp">
+            <nl><![CDATA[Laat leeg voor de standaard var/locks/directory. Bestand vergrendelt de coördinaatprocessen op dezelfde server.]]></nl>
+        </locale>
+        <locale name="processLocks.dbalHelp">
+            <nl><![CDATA[Gebruikt de geconfigureerde QUIQQER-database en een speciale process lock-tabel.]]></nl>
+        </locale>
+        <locale name="processLocks.host">
+            <nl><![CDATA[Redis-host]]></nl>
+        </locale>
+        <locale name="processLocks.port">
+            <nl><![CDATA[Poort]]></nl>
+        </locale>
+        <locale name="processLocks.database">
+            <nl><![CDATA[Database hersluiten]]></nl>
+        </locale>
+        <locale name="processLocks.username">
+            <nl><![CDATA[Gebruikersnaam]]></nl>
+        </locale>
+        <locale name="processLocks.password">
+            <nl><![CDATA[Wachtwoord]]></nl>
+        </locale>
+        <locale name="processLocks.clearPassword">
+            <nl><![CDATA[Opgeslagen wachtwoord verwijderen]]></nl>
+        </locale>
+        <locale name="processLocks.passwordKept">
+            <nl><![CDATA[Bewaar wachtwoord]]></nl>
+        </locale>
+        <locale name="processLocks.tls">
+            <nl><![CDATA[TLS gebruiken]]></nl>
+        </locale>
+        <locale name="processLocks.redisHelp">
+            <nl><![CDATA[Gebruik een aparte Redis-database die applicatiecache overleeft. Een leeg wachtwoordveld houdt het opgeslagen wachtwoord bij. Een Redis-client moet op de server geïnstalleerd worden.]]></nl>
+        </locale>
+        <locale name="processLocks.custom">
+            <nl><![CDATA[Aangepast (reeds geconfigureerd)]]></nl>
+        </locale>
+        <locale name="processLocks.customHelp">
+            <nl><![CDATA[Deze opslag is buiten deze interface geconfigureerd. De verbinding blijft behouden bij het opslaan, tenzij er een andere backend is geselecteerd.]]></nl>
+        </locale>
+        <locale name="processLocks.changeHelp">
+            <nl><![CDATA[Bij het veranderen van backends, beschermde operaties kunnen kort parallel lopen. Herstart langdurige werknemers om de nieuwe winkel te gebruiken.]]></nl>
+        </locale>
+        <locale name="processLocks.test">
+            <nl><![CDATA[Testverbinding]]></nl>
+        </locale>
+        <locale name="processLocks.testing">
+            <nl><![CDATA[Testslot ...]]></nl>
+        </locale>
+        <locale name="processLocks.testSuccess">
+            <nl><![CDATA[De verbinding werkt. U kunt deze instellingen nu opslaan.]]></nl>
+        </locale>
+        <locale name="processLocks.testFailed">
+            <nl><![CDATA[Verbindingstest is mislukt. Controleer de verbindingsgegevens, beschikbaarheid van de server, machtigingen en de geïnstalleerde Redis client.]]></nl>
+        </locale>
+        <locale name="processLocks.loadFailed">
+            <nl><![CDATA[Kon de instellingen niet laden. Open de categorie.]]></nl>
+        </locale>
+        <locale name="processLocks.notReady">
+            <nl><![CDATA[Wacht tot het laden of het testen van de verbinding is voltooid.]]></nl>
+        </locale>
+        <locale name="processLocks.saved">
+            <nl><![CDATA[De process lock instellingen zijn opgeslagen.]]></nl>
+        </locale>
+        <locale name="processLocks.saveFailed">
+            <nl><![CDATA[Kon procesvergrendelingen niet opslaan. Controleer de ingevoerde waarden en toegangsrechten.]]></nl>
+        </locale>
+        <locale name="processLocks.invalid">
+            <nl><![CDATA[Ongeldige procesvergrendelingsinstellingen.]]></nl>
+        </locale>
+        <locale name="message.setup.is.currently.running">
+            <nl><![CDATA[De setup draait. Wacht tot dit klaar is.]]></nl>
+        </locale>
+        <locale name="message.setup.runs">
+            <nl><![CDATA[De setup loopt.]]></nl>
+        </locale>
+        <locale name="system.forwarding.from">
+            <nl><![CDATA[Van]]></nl>
+        </locale>
+        <locale name="system.forwarding.target">
+            <nl><![CDATA[Doel]]></nl>
+        </locale>
+        <locale name="system.forwarding.code">
+            <nl><![CDATA[HTTP-code]]></nl>
+        </locale>
+        <locale name="exception.forwarding.already.exists">
+            <nl><![CDATA[Deze forwarding bestaat al.]]></nl>
+        </locale>
+        <locale name="exception.forwarding.not.found">
+            <nl><![CDATA[Deze doorzending kon niet gevonden worden.]]></nl>
+        </locale>
+        <locale name="exception.config.save.not.allowed">
+            <nl><![CDATA[U heeft niet de nodige rechten om de configuratie op te slaan]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.webserver.title">
+            <nl><![CDATA[Webserver]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.webserver.forcehttps.title">
+            <nl><![CDATA[HTTPS forceren]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.webserver.forcehttps.description">
+            <nl><![CDATA[Alle HTTP-verzoeken worden met statuscode 301 doorgestuurd naar HTTPS.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.webserver.wwwredirect.title">
+            <nl><![CDATA[WWW-omleiding]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.webserver.wwwredirect.description">
+            <nl><![CDATA[Bepaalt of verzoeken wereldwijd worden doorgestuurd naar het domein met of zonder www.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.webserver.wwwredirect.none">
+            <nl><![CDATA[Geen omleiding]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.webserver.wwwredirect.www">
+            <nl><![CDATA[Doorsturen naar www]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.webserver.wwwredirect.nonwww">
+            <nl><![CDATA[Doorsturen naar niet-www]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.favicon">
+            <nl><![CDATA[Favicon van het QUIQQER-beheerpaneel]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.webserver.type.title">
+            <nl><![CDATA[Type]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.webserver.type.desc">
+            <nl><![CDATA[De Webserver die op uw systeem wordt gebruikt]]></nl>
+        </locale>
+        <locale name="message.clear.cache.successful">
+            <nl><![CDATA[Cache is succesvol gewist.]]></nl>
+        </locale>
+        <locale name="message.clear.cache.purged">
+            <nl><![CDATA[Cache is met succes gezuiverd.]]></nl>
+        </locale>
+        <locale name="development.info">
+            <nl><![CDATA[Systeem is in ontwikkelingsmodus]]></nl>
+        </locale>
+        <locale name="system.vhost.table.hostdata">
+            <nl><![CDATA[Hostgegevens]]></nl>
+        </locale>
+        <locale name="system.vhost.table.redirects">
+            <nl><![CDATA[Doorsturen]]></nl>
+        </locale>
+        <locale name="system.vhost.domain.variants">
+            <nl><![CDATA[Het domein met en zonder www gebruikt deze instellingen tenzij de andere variant een eigen VHost heeft. Beide domeinen moeten worden geconfigureerd in DNS en op de webserver.]]></nl>
+        </locale>
+        <locale name="system.vhost.wwwRedirect.global">
+            <nl><![CDATA[Algemene instelling gebruiken]]></nl>
+        </locale>
+        <locale name="system.vhost.wwwRedirect.description">
+            <nl><![CDATA[Deze keuze overschrijft de wereldwijde WWW-instelling. Zonder een WWW-redirect blijft de gewenste hostvariant behouden; de wereldwijde HTTPS-redirect blijft van toepassing.]]></nl>
+        </locale>
+        <locale name="system.vhost.httpshost.description">
+            <nl><![CDATA[Optionele alternatieve host voor HTTPS. Een geconfigureerde HTTPS-host heeft voorrang boven de WWW-keuze voor HTTPS-verzoeken.]]></nl>
+        </locale>
+        <locale name="exception.vhost.invalid.wwwRedirect">
+            <nl><![CDATA[Ongeldige WWW-redirect. Toegestane waarden zijn de globale instelling, www, nonwww of geen.]]></nl>
+        </locale>
+        <locale name="exception.vhost.conflicting.wwwRedirect">
+            <nl><![CDATA[Deze WWW redirect conflicteert met de instelling van [host] en zou een redirect loop maken. Gelieve de instellingen van beide VHosts uit te lijnen.]]></nl>
+        </locale>
+        <locale name="system.vhost.table.languages">
+            <nl><![CDATA[Taalopdrachten]]></nl>
+        </locale>
+        <locale name="system.vhost.table.language.noproject.info">
+            <nl><![CDATA[U moet een project selecteren zodat u taalopdrachten kunt maken.]]></nl>
+        </locale>
+        <locale name="system.vhost.table.language.description">
+            <nl><![CDATA[
+                Als je meerdere talen in het project hebt, kun je hier de hosts van een andere taal bepalen.]]></nl>
+        </locale>
+        <locale name="system.vhost.label.rootLanguage">
+            <nl><![CDATA[Begintaal]]></nl>
+        </locale>
+        <locale name="system.vhost.table.pathLanguages">
+            <nl><![CDATA[Padtalen]]></nl>
+        </locale>
+        <locale name="system.vhost.table.pathLanguages.description">
+            <nl><![CDATA[
+                Extra talen worden automatisch op deze host geserveerd /TAAL/.
+            ]]></nl>
+        </locale>
+        <locale name="system.vhost.language.assigned">
+            <nl><![CDATA[Al toegewezen aan [host][path]]]></nl>
+        </locale>
+        <locale name="system.vhost.language.assigned.option">
+            <nl><![CDATA[[language].. reeds toegewezen [host]]]></nl>
+        </locale>
+        <locale name="system.vhost.label.domain">
+            <nl><![CDATA[domein]]></nl>
+        </locale>
+        <locale name="system.vhost.label.errorsite">
+            <nl><![CDATA[Foutsite]]></nl>
+        </locale>
+        <locale name="system.vhost.label.httpshost">
+            <nl><![CDATA[HTTPS-host]]></nl>
+        </locale>
+
+        <locale name="system.vhosts.title">
+            <nl><![CDATA[Virtuele hostinstellingen]]></nl>
+        </locale>
+        <locale name="system.vhosts.btn.add">
+            <nl><![CDATA[Virtual host toevoegen]]></nl>
+        </locale>
+        <locale name="system.vhosts.btn.edit.marked">
+            <nl><![CDATA[Gemarkeerde host bewerken]]></nl>
+        </locale>
+        <locale name="system.vhosts.btn.del.marked">
+            <nl><![CDATA[Gemarkeerde host verwijderen]]></nl>
+        </locale>
+        <locale name="system.vhosts.table.domain">
+            <nl><![CDATA[domein]]></nl>
+        </locale>
+        <locale name="system.vhosts.add.window.title">
+            <nl><![CDATA[Nieuwe virtuele host toevoegen]]></nl>
+        </locale>
+        <locale name="system.vhosts.add.window.information">
+            <nl><![CDATA[Voer de nieuwe host in. <br /> Bijvoorbeeld: www.meine-domein.de]]></nl>
+        </locale>
+        <locale name="system.vhosts.del.window.title">
+            <nl><![CDATA[Virtuele host verwijderen]]></nl>
+        </locale>
+        <locale name="system.vhosts.del.window.text">
+            <nl><![CDATA[Weet u zeker dat u de host [vhost]wilt verwijderen?]]></nl>
+        </locale>
+        <locale name="system.vhosts.del.window.information">
+            <nl><![CDATA[Opmerking: het gastitem kan niet worden hersteld en wordt onherroepelijk verwijderd]]></nl>
+        </locale>
+        <locale name="system.vhosts.edit.sheet.title">
+            <nl><![CDATA[Bewerken [vhost]]]></nl>
+        </locale>
+        <locale name="system.vhosts.edit.sheet.btn.save">
+            <nl><![CDATA[Wijzigingen opslaan]]></nl>
+        </locale>
+        <locale name="system.vhosts.edit.window.title">
+            <nl><![CDATA[Bewerken [vhost]]]></nl>
+        </locale>
+        <locale name="system.vhosts.edit.window.btn.save">
+            <nl><![CDATA[VHost opslaan]]></nl>
+        </locale>
+        <locale name="system.vhosts.edit.window.btn.cancel">
+            <nl><![CDATA[Annuleren]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.complete">
+            <nl><![CDATA[Volledige cache wissen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.complete.title">
+            <nl><![CDATA[
+            Verwijdert alle gecachede gegevens van het systeem en extensies.
+            De enige uitzonderingen zijn de lange termijn cache, media cache en extensies die hun eigen cache management hebben,
+             zoals de website cache of product management.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.complete.confirm.information">
+            <nl><![CDATA[
+                Door de gehele QUIQQER-cache op te ruimen, kunnen grotere hoeveelheden gegevens worden verwijderd, waarvan de re-creatie een langere tijd kan vergen. Dit kan ervoor zorgen dat uw website in deze periode aanzienlijk langzamer verloopt.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.complete.confirm.text">
+            <nl><![CDATA[Weet u zeker dat u de gehele QUIQQER-cache wilt leegmaken?]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.complete.confirm.submit">
+            <nl><![CDATA[Volledige QUIQQER-cache nu wissen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.description" html="true">
+            <nl><![CDATA[
+            <h1>Cachebeheer</h1>
+            <p>In QUIQQER en de QUIQQER extensies wordt veel data gecached om de snelheid van het systeem te verhogen.
+             Bij normaal gebruik van QUIQQER hoeft de cache niet handmatig te worden gewist.
+             Als er echter wijzigingen worden aangebracht in het systeem (instellingen, updates, sjabloonwijzigingen, databasewijzigingen, enz.),
+             het kan nodig zijn om gecachede gegevens te wissen.</p>
+            ]]></nl>
+        </locale>
+
+        <locale name="quiqqer.settings.cache.longtime.title">
+            <nl><![CDATA[Lange termijn cache]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.longtime.text">
+            <nl><![CDATA[Lange termijn cache]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.longtime.title">
+            <nl><![CDATA[Lange termijn cache]]></nl>
+        </locale>
+
+        <locale name="quiqqer.settings.longtime.file">
+            <nl><![CDATA[Bestandssysteem]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.longtime.mongo">
+            <nl><![CDATA[MongoDB]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.longtime.redis">
+            <nl><![CDATA[Redis]]></nl>
+        </locale>
+
+        <locale name="quiqqer.settings.longtime.cache">
+            <nl><![CDATA[Soort langetermijncache]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.longtime.cache.description">
+            <nl><![CDATA[
+            Definieer hoe uw langetermijncache moet worden opgeslagen.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.longTimeCache.redis.title">
+            <nl><![CDATA[Lange termijn Cache mit Redis Server]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.longTimeCache.redis.server">
+            <nl><![CDATA[Redis-server]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.longTimeCache.redis.server.description" html="true">
+            <nl><![CDATA[
+            Let op onze Wiki-vermelding:
+            <a href="https://dev.quiqqer.com/quiqqer/core/wikis/caching/redis" target="_blank">
+                QUIQQER Redis Caching
+            </a>
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.longTimeCache.file.title">
+            <nl><![CDATA[Lange termijn cache met het bestandssysteem]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.longTimeCache.file.path">
+            <nl><![CDATA[Pad naar bestandssysteem]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.longTimeCache.file.path.description">
+            <nl><![CDATA[
+            Als er geen pad is opgegeven, wordt er een cache/longtime/directory aangemaakt in de standaard VAR-map.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.longTimeCache.mongo.title">
+            <nl><![CDATA[Lange termijn cache met een Mongo DB]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.longTimeCache.mongo.server">
+            <nl><![CDATA[Server]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.longTimeCache.mongo.database">
+            <nl><![CDATA[Database]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.longTimeCache.mongo.username">
+            <nl><![CDATA[Gebruikersnaam]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.longTimeCache.mongo.password">
+            <nl><![CDATA[Wachtwoord]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.longTimeCache.mongo_collection.server">
+            <nl><![CDATA[Wijze van heffing]]></nl>
+        </locale>
+
+        <locale name="quiqqer.settings.cache.clear.quiqqer">
+            <nl><![CDATA[Volledige QUIQQER-cache wissen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.quiqqer.title">
+            <nl><![CDATA[
+                Alle gecachede gegevens worden verwijderd uit QUIQQER. Instellingen, gebruikers, groepen, machtigingen, projecten, enz. Niet verwijderd zijn gecachede gegevens van extensies en modules.]]></nl>
+        </locale>
+
+        <locale name="quiqqer.settings.cache.quiqqer.title">
+            <nl><![CDATA[QUIQQER Systeemcache]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.quiqqer-quiqqer-projects">
+            <nl><![CDATA[QUIQQER projectcache wissen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.quiqqer-quiqqer-projects.title">
+            <nl><![CDATA[Alle opgeslagen gegevens van projecten en pagina zullen worden verwijderd.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.quiqqer-settings">
+            <nl><![CDATA[QUIQQER-instellingencache wissen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.quiqqer-settings.title">
+            <nl><![CDATA[Verwijdert gecachede gegevens van verschillende QUIQQER-instellingen (bijv. menustructuur)]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.quiqqer-quiqqer-groups">
+            <nl><![CDATA[QUIQQER-groepscache wissen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.quiqqer-quiqqer-users">
+            <nl><![CDATA[QUIQQER-gebruikerscache wissen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.quiqqer-quiqqer-users-groups">
+            <nl><![CDATA[QUIQQER Gebruiker & groepscache wissen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.quiqqer-quiqqer-users-groups.title">
+            <nl><![CDATA[
+            Alle gecachede gegevens en machtigingen van gebruikers en groepen worden verwijderd.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.quiqqer-quiqqer-permissions">
+            <nl><![CDATA[QUIQQER-permissiecache wissen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.quiqqer-quiqqer-packages">
+            <nl><![CDATA[QUIQQER pakketten-cache wissen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.quiqqer-quiqqer-packages.title">
+            <nl><![CDATA[
+            Alle cachegegevens van de geïnstalleerde pakketten worden gewist.
+            Opgelet: Dit maakt de cache van de pakketten niet duidelijk als ze hun eigen cachingmethoden hebben.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.quiqqer-quiqqer-template">
+            <nl><![CDATA[Sjablooncache wissen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.quiqqer-quiqqer-template.title">
+            <nl><![CDATA[
+            Wist alleen de HTML-cache van de sjabloon-engine. Dit is noodzakelijk als handmatige wijzigingen in HTML-bestanden worden aangebracht.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.quiqqer-media">
+            <nl><![CDATA[QuiQQER mediacache wissen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.quiqqer-media.title">
+            <nl><![CDATA[Alle media cache bestanden worden verwijderd, dus alle cache bestanden moeten worden nagemaakt.]]></nl>
+        </locale>
+
+        <locale name="quiqqer.settings.cache.clear.compile">
+            <nl><![CDATA[Systeemcache wissen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.plugins">
+            <nl><![CDATA[Plugincache wissen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.templates">
+            <nl><![CDATA[Sjablooncache wissen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.purge.button">
+            <nl><![CDATA[Verwijder cache]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.purge.button.title">
+            <nl><![CDATA[
+            Voert een opruiming van het cachesysteem uit.
+            Alle gegevens die zijn opgeslagen tussen wiens vervaldatum in het verleden is verwijderd.
+            Geen actuele cachegegevens worden verwijderd.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.title">
+            <nl><![CDATA[Systeem]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.title">
+            <nl><![CDATA[Algemeen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.globals.title">
+            <nl><![CDATA[Algemene instellingen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.globals.mailprotection">
+            <nl><![CDATA[E-mailbescherming]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.globals.mailprotection.description">
+            <nl><![CDATA[Alle e-mailadressen zijn beschadigd voor spybots]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.globals.sitePermissionDeniedErrorCode.title">
+            <nl><![CDATA[HTTP-statuscode bij ontbrekende sitemachtiging]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.globals.sitePermissionDeniedErrorCode.desc">
+            <nl><![CDATA[
+            Bepaalt welke HTTP-statuscode wordt verzonden wanneer een gebruiker een pagina bezoekt waarvoor hij geen rechten heeft om te bekijken.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.globals.htmlSuffix">
+            <nl><![CDATA[HTML eindigend op paginaadressen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.globals.htmlSuffix.description">
+            <nl><![CDATA[De .html extensie is toegevoegd aan pagina adressen. Uw projecten hebben .html pagina's]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.management.title">
+            <nl><![CDATA[Cachebeheer]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.management.text">
+            <nl><![CDATA[Cachebeheer]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.clear.title">
+            <nl><![CDATA[Schone caches]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.purge.title">
+            <nl><![CDATA[Verwijder cache]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.template.title">
+            <nl><![CDATA[Sjabloon-engineinstellingen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.template.use">
+            <nl><![CDATA[Gebruikte sjabloon-engine]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.template.compilecheck">
+            <nl><![CDATA[Slimme compilatiecontrole]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.dev.title">
+            <nl><![CDATA[Instellingen voor ontwikkelaars en systeembeheerders]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.dev.maintenance">
+            <nl><![CDATA[Onderhoud activeren]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.dev.debug">
+            <nl><![CDATA[Debugmodus (voor ontwikkelaars)]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.dev.development">
+            <nl><![CDATA[Ontwikkelingsmodus (voor ontwikkelaars)]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.dev.no_ajax_bundler">
+            <nl><![CDATA[Gebruik Ajax bundelaars niet]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.dev.no_ajax_bundler.description">
+            <nl><![CDATA[Door de Ajax-verzoeken te bundelen, worden er minder Ajax-verzoeken naar de server gestuurd.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.dev.phpCommand">
+            <nl><![CDATA[CLI PHP commando]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.dev.phpCommand.description">
+            <nl><![CDATA[
+                Bepaalt het PHP commando voor de PHP binaire.
+                Dit commando is nodig voor de CLI als QUIQQER een PHP commando moet uitvoeren.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.database">
+            <nl><![CDATA[Database]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.database.title">
+            <nl><![CDATA[Database-instellingen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.database.type">
+            <nl><![CDATA[Databasetype]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.database.host">
+            <nl><![CDATA[Databasehost]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.database.name">
+            <nl><![CDATA[Databasenaam]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.database.user">
+            <nl><![CDATA[Databasegebruiker]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.database.password">
+            <nl><![CDATA[Database-wachtwoord]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache">
+            <nl><![CDATA[Cache]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.title">
+            <nl><![CDATA[Welke cache types moeten worden gebruikt?]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.text">
+            <nl><![CDATA[Cache-typen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.general.nocache">
+            <nl><![CDATA[Zet de complete hele cache uit]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.general.nocache.description">
+            <nl><![CDATA[Schakel de complete cache uit. Aanbevolen alleen in de ontwikkelingsmodus.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.handler.title">
+            <nl><![CDATA[Cachetype]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.handler.filesystem">
+            <nl><![CDATA[Bestandssysteem]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.handler.mongo">
+            <nl><![CDATA[MongoDB]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.handler.apc">
+            <nl><![CDATA[APC]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.handler.memcache">
+            <nl><![CDATA[MemCache]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.handler.sqlite">
+            <nl><![CDATA[SQLite]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.handler.redis">
+            <nl><![CDATA[Redis]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.apc.title">
+            <nl><![CDATA[APC-instellingen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.apc.text">
+            <nl><![CDATA[APC]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.apc.namespace">
+            <nl><![CDATA[Naamruimte]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.apc.ttl">
+            <nl><![CDATA[Geldigheidsduur (ttl)]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.memcache.title">
+            <nl><![CDATA[MemCache-instellingen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.memcache.text">
+            <nl><![CDATA[MemCache]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.memcache.servers">
+            <nl><![CDATA[Aantal servers]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.memcache.prefix_key">
+            <nl><![CDATA[Cache-voorvoegsel]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.memcache.serializer">
+            <nl><![CDATA[Seriëler (json, php, igbinary)]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.memcache.libketama_compatible">
+            <nl><![CDATA[libketama compatibel?]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.memcache.cache_lookups">
+            <nl><![CDATA[DNS-cache opzoeken]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.filesystem.title">
+            <nl><![CDATA[Instellingen voor bestandssysteem]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.filesystem.text">
+            <nl><![CDATA[Bestandssysteem]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.filesystem.path">
+            <nl><![CDATA[Pad naar de cache]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.filesystem.path.description">
+            <nl><![CDATA[
+                Als er geen pad is opgegeven, zal er een cache/stack/map worden aangemaakt in de standaard VAR-map]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.mongo.title">
+            <nl><![CDATA[MongoDB-cache-instellingen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.mongo.server">
+            <nl><![CDATA[Server]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.mongo.database">
+            <nl><![CDATA[Database]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.mongo.collection">
+            <nl><![CDATA[Inzamelnaam]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.mongo.username">
+            <nl><![CDATA[Gebruikersnaam]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.mongo.password">
+            <nl><![CDATA[Wachtwoord]]></nl>
+        </locale>
+        <locale name="message.quiqqer.mongo.missing">
+            <nl><![CDATA[
+            MongoDB is niet beschikbaar voor uw systeem. Installeer het mongodb/mongodb pakket
+            en bovendien de PHP MongoDB uitbreiding (https://www.php.net/manual/de/mongodb.setup.php).
+            ]]></nl>
+        </locale>
+        <locale name="message.quiqqer.mongo.button">
+            <nl><![CDATA[MongoDB-gegevens testen]]></nl>
+        </locale>
+        <locale name="message.quiqqer.mongo.success">
+            <nl><![CDATA[MongoDB kan succesvol worden gebruikt]]></nl>
+        </locale>
+        <locale name="message.quiqqer.mongo.error">
+            <nl><![CDATA[Er is een fout opgetreden. Gegevens konden niet opgeslagen worden in de MongoDB.]]></nl>
+        </locale>
+
+        <locale name="exception.system.health.not.writable">
+            <nl><![CDATA[Controleer a.u.b. uw bestandsrechten. Sommige mappen of bestanden zijn niet beschrijfbaar.]]></nl>
+        </locale>
+        <locale name="exception.system.health.checklist.md5.not.found">
+            <nl><![CDATA[
+Het samenvattingsbestand MD5 is niet gevonden. Daarom kan de staat van het systeem niet worden aangevinkt.
+Opmerking: Als QUIQQER is geïnstalleerd als GIT repository, bestaat er geen samenvattingsbestand MD5.
+            ]]></nl>
+        </locale>
+        <locale name="exception.lib.cache.manager.not.exist">
+            <nl><![CDATA[Cache bestaat niet]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.timezone.title">
+            <nl><![CDATA[Tijdzone-instellingen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cookies.title">
+            <nl><![CDATA[Cookies]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cookies.description">
+            <nl><![CDATA[Algemene cookie-instellingen.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cookies.sameSite">
+            <nl><![CDATA[ZelfdeSite]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cookies.sameSite.description" html="true">
+            <nl><![CDATA[
+            SameSite voorkomt dat de browser deze cookie samen met cross-site verzoeken verzendt.
+             Het belangrijkste doel is het risico van informatielekkage tussen verschillende bronnen te beperken.
+             Het biedt ook enige bescherming tegen cross-site verzoek vervalsing aanvallen.<br />
+            <a href="https://owasp.org/www-community/SameSite" target="_blank"> Meer informatie</a>
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.security_headers">
+            <nl><![CDATA[Inhoudsveiligheidsbeleid ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.security_headers.hsts.title">
+            <nl><![CDATA[HTTP Strict Transport Security]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.security_headers.hsts.description">
+            <nl><![CDATA[
+            HTTP Strict Transport Security (HSTS) is een beveiligingsmechanisme voor HTTPS verbindingen ontworpen om te beschermen tegen zowel downgrade aanval en sessie kaping.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.security_headers.hsts.max_age">
+            <nl><![CDATA[Max. leeftijd]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.security_headers.hsts.max_age.description">
+            <nl><![CDATA[
+                <b>max-leeftijd</b> is de hoeveelheid tijd in seconden dat een browser de HST-regel moet cachen.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.security_headers.hsts.subdomains">
+            <nl><![CDATA[Subdomeinen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.security_headers.hsts.subdomains.description">
+            <nl><![CDATA[Optioneel kunnen de HST-parameters worden uitgebreid tot alle subdomeinen.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.security_headers.hsts.preload">
+            <nl><![CDATA[Voorladen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.security_headers.hsts.preload.description">
+            <nl><![CDATA[
+                Deze lijst wordt gedistribueerd met de browser, zodat het gebruik HTTPS voor het eerste verzoek om de genoemde sites ook.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.security_headers.csp.title">
+            <nl><![CDATA[Inhoudsveiligheidsbeleid (CSP)]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.globals.timezone">
+            <nl><![CDATA[Tijdzone]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.globals.timezone.description">
+            <nl><![CDATA[
+            <p> Deze instelling beïnvloedt alle tijd en data</p>
+            <p>U kunt een volledige lijst van alle tijdzones vinden op:
+            <a href="https://php.net/manual/en/timezones.php" target="_blank">https://php.net/manual/en/timezones.php</a>
+            </p>]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.date_formats">
+            <nl><![CDATA[Datumopmaak]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.languages.title">
+            <nl><![CDATA[Algemene taalinstellingen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.language_settings">
+            <nl><![CDATA[Taalinstellingen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.country_settings">
+            <nl><![CDATA[Landinstellingen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.country.title">
+            <nl><![CDATA[Landinstellingen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.country.default.title">
+            <nl><![CDATA[Standaardland]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.available.countries.title">
+            <nl><![CDATA[Beschikbare landen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.date_formats.title">
+            <nl><![CDATA[Wereldwijde datumopmaak]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.date_formats.description">
+            <nl><![CDATA[
+                <p> Instellingen en beschikbare datumindelingen zijn te vinden op:</p>
+                <p><a href="https://php.net/manual/en/function.strftime.php#refsect1-function.strftime-parameters" target="_blank">
+                    https://php.net/manual/en/function.strftime.php#refsect1-function.strftime-parameters
+                    </a>
+                </p>
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.delimiter_formats.title">
+            <nl><![CDATA[Afbakening]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.globals.standardLanguage">
+            <nl><![CDATA[Standaardtaal]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.country.title">
+            <nl><![CDATA[Landinstellingen]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.country.description">
+            <nl><![CDATA[
+            Selecteer welk land QUIQQER standaard gebruikt moet worden.
+            Deze instelling kan effect hebben op verschillende modules en plugins.
+            ]]></nl>
+        </locale>
+
+        <locale name="quiqqer.setup.cron.title">
+            <nl><![CDATA[Cron-dienst]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.cron.description">
+            <nl><![CDATA[<p>QUIQQER heeft een extern systeem nodig om terugkerende taken automatisch uit te voeren. We raden Cron aan. Unix-systemen leveren dit standaard mee.</p><p>Kun je zelf geen Cron instellen? De ontwikkelaars van QUIQQER bieden een dienst die dit voor je kan doen.</p>]]></nl>
+        </locale>
+
+        <locale name="quiqqer.setup.finish.title">
+            <nl><![CDATA[Nog een kleine stap.]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.finish.description">
+            <nl><![CDATA[<p>Bedankt dat je voor QUIQQER hebt gekozen. Je bent er bijna. Je QUIQQER-systeem wordt nu ingesteld.</p><p>Meer weten over QUIQQER? Kijk dan op:</p><ul><li><a href="https://www.quiqqer.com" target="_blank">https://www.quiqqer.com</a></li><li><a href="https://www.ecoyn.com" target="_blank">https://www.ecoyn.com</a></li></ul>]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.cron.button.cronservice">
+            <nl><![CDATA[Gebruik Cron Service]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.cron.button.no.cronservice">
+            <nl><![CDATA[Skip en geen cron service gebruiken]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.cron.button.register">
+            <nl><![CDATA[Registreren]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.cron.button.next">
+            <nl><![CDATA[Doorgaan zonder registratie]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.window.title">
+            <nl><![CDATA[Welkom bij de QUIQQER installatie]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.success">
+            <nl><![CDATA[
+            De setup is succesvol voltooid. Bedankt voor het kiezen van QUIQQER.
+            ]]></nl>
+        </locale>
+
+        <locale name="set.up.execute.button.text">
+            <nl><![CDATA[Volledige setup]]></nl>
+        </locale>
+        <locale name="settings.security.title">
+            <nl><![CDATA[Beveiliging]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="php">
+
+        <locale name="message.config.saved">
+            <nl><![CDATA[De configuratie is succesvol opgeslagen.]]></nl>
+        </locale>
+        <locale name="exception.config.save.file.not.found">
+            <nl><![CDATA[Kon de gegevens niet opslaan. het configuratiebestand [file] is niet gevonden.]]></nl>
+        </locale>
+        <locale name="message.config.webserver.changed">
+            <nl><![CDATA[Als uw systeem werkt op NGINX, moet u de gegenereerde configuratie opnieuw toepassen.]]></nl>
+        </locale>
+        <locale name="exception.vhost.not.found">
+            <nl><![CDATA[De Vhost is niet gevonden]]></nl>
+        </locale>
+        <locale name="exception.vhost.missing.data.project">
+            <nl><![CDATA[Ontbrekende gegevens: Project]]></nl>
+        </locale>
+        <locale name="exception.vhost.missing.data.lang">
+            <nl><![CDATA[Ontbrekende gegevens: taal]]></nl>
+        </locale>
+        <locale name="exception.vhost.same.host.already.exists">
+            <nl><![CDATA[Ontbrekende gegevens: taal]]></nl>
+        </locale>
+        <locale name="exception.vhost.invalid.project.language">
+            <nl><![CDATA[De taal [language] behoort niet tot het geselecteerde project.]]></nl>
+        </locale>
+        <locale name="exception.vhost.language.already.assigned">
+            <nl><![CDATA[De taal [language] is al toegewezen aan VHost [host].]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.redis.title">
+            <nl><![CDATA[Instellingen wijzigen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.redis.server">
+            <nl><![CDATA[Redis-server]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.redis.server.description" html="true">
+            <nl><![CDATA[
+            Let op onze Wiki-vermelding:
+            <a href="https://dev.quiqqer.com/quiqqer/core/wikis/caching/redis" target="_blank">
+                QUIQQER Redis Caching
+            </a>
+            ]]></nl>
+        </locale>
+        <locale name="message.redis.ok">
+            <nl><![CDATA[Redis is klaar voor actie.]]></nl>
+        </locale>
+        <locale name="message.redis.connection.ok">
+            <nl><![CDATA[Verbinding met de Redis Server kan succesvol worden gemaakt.]]></nl>
+        </locale>
+        <locale name="message.redis.classes.missing">
+            <nl><![CDATA[
+            Helaas kan Redis niet worden gebruikt. Installeer de php redis extensie (php-redis)
+            ]]></nl>
+        </locale>
+        <locale name="set.up.title">
+            <nl><![CDATA[QUIQQER opgezet]]></nl>
+        </locale>
+        <locale name="set.up.description">
+            <nl><![CDATA[Het basissysteem QUIQQER instellen]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.welcome.title">
+            <nl><![CDATA[Welkom bij QUIQQER]]></nl>
+        </locale>
+        <locale name="quiqqer.setup.welcome.description">
+            <nl><![CDATA[
+            <p> Dank u voor het kiezen van QUIQQER. QUIQQER is een veelzijdig systeem.
+             Stel het op zoals je het nodig hebt.</p>
+            <p> Onze setup zal u stap voor stap begeleiden door verschillende instellingen opties
+            - zodat QUIQQER perfect bij u en uw project past.</p>
+            ]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="js">
+        <locale name="message.setup.successfull.title">
+            <nl><![CDATA[De installatie was succesvol.]]></nl>
+        </locale>
+        <locale name="message.setup.successfull">
+            <nl><![CDATA[De setup is succesvol voltooid.]]></nl>
+        </locale>
+        <locale name="system.forwarding.panel.title">
+            <nl><![CDATA[Globale forwarding]]></nl>
+        </locale>
+        <locale name="system.forwarding.window.create.title">
+            <nl><![CDATA[Een globale forwarding toevoegen]]></nl>
+        </locale>
+        <locale name="system.forwarding.window.edit.title">
+            <nl><![CDATA[De globale doorsturen bewerken]]></nl>
+        </locale>
+        <locale name="system.forwarding.window.remove.title">
+            <nl><![CDATA[Global forwarding verwijderen]]></nl>
+        </locale>
+        <locale name="system.forwarding.window.remove.text" html="true">
+            <nl><![CDATA[Weet u zeker dat u de volgende forwarding wilt verwijderen? <br /><br />[list]]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.security_headers.csp.value">
+            <nl><![CDATA[Waarde]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.security_headers.csp.directive">
+            <nl><![CDATA[Richtlijn]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.security_headers.csp.delete.title">
+            <nl><![CDATA[De richtlijn schrappen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.security_headers.csp.delete.text" html="true">
+            <nl><![CDATA[Weet u zeker dat u de volgende CSP-items wilt verwijderen?<br /><br />[list]]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.security_headers.csp.add.title">
+            <nl><![CDATA[Een nieuwe richtlijn toevoegen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.security_headers.csp.edit.title">
+            <nl><![CDATA[De richtlijn bewerken]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.security_headers.csp.valuePlaceholder">
+            <nl><![CDATA[Voorgedefinieerde waarden:]]></nl>
+        </locale>
+        <locale name="message.maintenance" html="true">
+            <nl><![CDATA[
+                De onderhoudswerkzaamheden zijn aan de gang.<br />
+                 Onder bepaalde omstandigheden kan het systeem slechts in beperkte mate worden gebruikt.<br />
+                 Neem contact op met uw beheerder.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.cache.redis.check.button">
+            <nl><![CDATA[Controleer Redis Server]]></nl>
+        </locale>
+        <locale name="window.long.term.cache.clear.title">
+            <nl><![CDATA[Verwijder lange termijn cache!]]></nl>
+        </locale>
+        <locale name="window.long.term.cache.clear.text">
+            <nl><![CDATA[Lange termijn cache verwijderen?]]></nl>
+        </locale>
+        <locale name="window.long.term.cache.clear.information">
+            <nl><![CDATA[
+            De complete lange termijn cache wordt onherroepelijk verwijderd en moet achteraf worden herbouwd.
+            Het kan enkele dagen duren om de cache opnieuw op te bouwen.
+            ]]></nl>
+        </locale>
+        <locale name="message.long.term.cache.clear.success">
+            <nl><![CDATA[De langetermijncache is met succes verwijderd.]]></nl>
+        </locale>
+        <locale name="delete.long.term.cache.button">
+            <nl><![CDATA[Lege complete langetermijncache]]></nl>
+        </locale>
+        <locale name="panel.settings.title">
+            <nl><![CDATA[Instellingen: [title] - [category]]]></nl>
+        </locale>
+        <locale name="set.up.next.button.text">
+            <nl><![CDATA[Volgende]]></nl>
+        </locale>
+    </groups>
+</locales>
+</quiqqer>

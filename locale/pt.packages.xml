@@ -300,6 +300,12 @@
         <locale name="quiqqer.settings.general.updates.stability">
             <pt><![CDATA[Estabilidade máxima dos pacotes e do sistema]]></pt>
         </locale>
+        <locale name="quiqqer.config.version.invalid">
+            <pt><![CDATA[Versão inválida. Introduza uma versão do Composer, uma série com * ou um ramo de desenvolvimento.]]></pt>
+        </locale>
+        <locale name="quiqqer.config.version.invalid.major">
+            <pt><![CDATA[A versão tem de pertencer à mesma versão principal que a instalada [version].]]></pt>
+        </locale>
         <locale name="quiqqer.settings.general.version.title">
             <pt><![CDATA[Versão do sistema QUIQQER]]></pt>
         </locale>
@@ -808,6 +814,36 @@
         </locale>
         <locale name="update.refresh.submit">
             <pt><![CDATA[Recarregar agora]]></pt>
+        </locale>
+        <locale name="quiqqer.config.version.edit" context="administration">
+            <pt><![CDATA[Editar a versão do QUIQQER]]></pt>
+        </locale>
+        <locale name="quiqqer.config.version.edit.description" context="administration">
+            <pt><![CDATA[A versão configurada determina qual versão do QUIQQER pode ser instalada durante as atualizações.]]></pt>
+        </locale>
+        <locale name="quiqqer.config.version.configured" context="administration">
+            <pt><![CDATA[Versão configurada:]]></pt>
+        </locale>
+        <locale name="quiqqer.config.version.installed" context="administration">
+            <pt><![CDATA[Versão instalada:]]></pt>
+        </locale>
+        <locale name="quiqqer.config.version.input" context="administration">
+            <pt><![CDATA[Versão ou ramo]]></pt>
+        </locale>
+        <locale name="quiqqer.config.version.releases" context="administration">
+            <pt><![CDATA[Versões publicadas]]></pt>
+        </locale>
+        <locale name="quiqqer.config.version.loading" context="administration">
+            <pt><![CDATA[A carregar versões…]]></pt>
+        </locale>
+        <locale name="quiqqer.config.version.load.error" context="administration">
+            <pt><![CDATA[Não foi possível atualizar a lista de versões.]]></pt>
+        </locale>
+        <locale name="quiqqer.config.version.load.empty" context="administration">
+            <pt><![CDATA[Não há versões publicadas para esta versão principal.]]></pt>
+        </locale>
+        <locale name="quiqqer.config.version.retry" context="administration">
+            <pt><![CDATA[Tentar novamente]]></pt>
         </locale>
         <locale name="quiqqer.config.current.version">
             <pt><![CDATA[Versão do QUIQQER atualmente instalada: [version]]]></pt>
