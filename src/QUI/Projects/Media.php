@@ -22,6 +22,7 @@ use function file_get_contents;
 use function file_put_contents;
 use function in_array;
 use function is_array;
+use function is_dir;
 use function is_string;
 use function json_decode;
 use function json_encode;
@@ -185,13 +186,19 @@ class Media extends QUI\QDOM
     }
 
     /**
-     * Setup for a media table
+     * Set up the project media directory and tables.
      *
      * @throws QUI\Exception
      * @throws QUI\Database\Exception
      */
     public function setup(): void
     {
+        $directory = $this->getFullPath();
+
+        if (!FileUtils::mkdir($directory) && !is_dir($directory)) {
+            throw new QUI\Exception('Could not create the project media directory: ' . $directory);
+        }
+
         $table = $this->getTable();
         $Connection = QUI::getDataBaseConnection();
         $mediaTableCreated = self::ensureMediaTable($table);
