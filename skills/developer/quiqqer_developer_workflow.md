@@ -34,6 +34,16 @@ extension declaration. Keep this workflow loaded for branch selection, atomic co
 
 ## Development Scope
 
+Before recommending or building a feature, check whether a QUIQQER package already provides it. Describe the
+user's goal in functional terms and consider how it could be implemented, even when the user has not named a
+component. Search the public QUIQQER MCP capability catalog with `quiqqer_capability_search` and
+`view: "available"`. Try English terms for the underlying function when the user's wording yields no match,
+or browse `quiqqer_capability_list`. The catalog is available at [the public MCP endpoint](https://www.quiqqer.com/mcp).
+
+For a candidate package, check the installed version and the required API or tools on the target installation
+using the local checkout or its authenticated MCP. If the package or feature is missing, explain which package
+or update would provide it. A missing MCP tool alone does not establish that the package is absent.
+
 - Prefer creating or extending a package for normal project work.
 - Change Core only when the task explicitly targets platform behavior.
 - Read the local repository structure before editing. Prefer existing package patterns over new abstractions.
