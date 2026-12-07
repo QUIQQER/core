@@ -523,6 +523,10 @@
     </groups>
     <groups name="quiqqer/core" datatype="php">
 
+        <locale name="quiqqer.auth.login.show_password">
+            <de><![CDATA[Passwort anzeigen]]></de>
+        </locale>
+
         <locale name="message.ajax.user.setAndSendPassword.no_mail_sent">
             <de>
                 <![CDATA[Das Passwort für Benutzer [user] wurde neu gesetzt, konnte aber nicht per E-Mail versendet werden, da in den Benutzerdaten keine E-Mail-Adresse hinterlegt ist.]]></de>

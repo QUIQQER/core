@@ -495,6 +495,10 @@
     </groups>
     <groups name="quiqqer/core" datatype="php">
 
+        <locale name="quiqqer.auth.login.show_password">
+            <en><![CDATA[Show password]]></en>
+        </locale>
+
         <locale name="message.ajax.user.setAndSendPassword.no_mail_sent">
             <en>
                 <![CDATA[The password for user [user] was reset, but could not be sent by e-mail because there is no e-mail address stored in the user data.]]></en>

@@ -50,7 +50,20 @@ define('controls/users/auth/QUIQQERLogin', [
          * event : on import
          */
         $onImport: function () {
-            this.Loader = new QUILoader().inject(this.getElm());
+            const container = this.getElm();
+            const password = container.querySelector('[data-name="password"]');
+            const toggle = container.querySelector('[data-name="password-toggle"]');
+
+            if (password && toggle) {
+                toggle.addEventListener('click', () => {
+                    const show = password.type === 'password';
+                    password.type = show ? 'text' : 'password';
+                    toggle.setAttribute('aria-pressed', String(show));
+                });
+                toggle.hidden = false;
+            }
+
+            this.Loader = new QUILoader().inject(container);
             this.$initPasswordReset();
         },
 

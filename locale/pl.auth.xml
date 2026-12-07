@@ -436,6 +436,10 @@
     </groups>
     <groups name="quiqqer/core" datatype="php">
 
+        <locale name="quiqqer.auth.login.show_password">
+            <pl><![CDATA[Pokaż hasło]]></pl>
+        </locale>
+
         <locale name="message.ajax.user.setAndSendPassword.no_mail_sent">
             <pl><![CDATA[Hasło użytkownika [user] zostało zresetowane, ale nie można go wysłać e-mailem, ponieważ w danych użytkownika nie podano adresu e-mail.]]></pl>
         </locale>

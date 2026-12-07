@@ -436,6 +436,10 @@
     </groups>
     <groups name="quiqqer/core" datatype="php">
 
+        <locale name="quiqqer.auth.login.show_password">
+            <it><![CDATA[Mostra password]]></it>
+        </locale>
+
         <locale name="message.ajax.user.setAndSendPassword.no_mail_sent">
             <it><![CDATA[La password dell'utente [user] è stata reimpostata, ma non è stato possibile inviarla via e-mail perché nei dati dell'utente non è presente un indirizzo e-mail.]]></it>
         </locale>

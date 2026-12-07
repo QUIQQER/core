@@ -436,6 +436,10 @@
     </groups>
     <groups name="quiqqer/core" datatype="php">
 
+        <locale name="quiqqer.auth.login.show_password">
+            <es><![CDATA[Mostrar contraseña]]></es>
+        </locale>
+
         <locale name="message.ajax.user.setAndSendPassword.no_mail_sent">
             <es><![CDATA[La contraseña del usuario [user] se ha restablecido, pero no se ha podido enviar por correo electrónico porque no hay ninguna dirección de correo registrada en sus datos.]]></es>
         </locale>

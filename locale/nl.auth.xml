@@ -466,6 +466,10 @@
     </groups>
     <groups name="quiqqer/core" datatype="php">
 
+        <locale name="quiqqer.auth.login.show_password">
+            <nl><![CDATA[Wachtwoord tonen]]></nl>
+        </locale>
+
         <locale name="message.ajax.user.setAndSendPassword.no_mail_sent">
             <nl><![CDATA[
                 Het wachtwoord voor gebruiker [user] werd gereset, maar kon niet per e-mail worden verzonden omdat er geen e-mailadres is opgeslagen in de gebruikersgegevens.]]></nl>

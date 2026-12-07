@@ -1,5 +1,7 @@
 .quiqqer-login-auth {
     --_field-gap: var(--quiqqer-core-login-field-gap, 1rem);
+    --_password-toggle-width: 2.75rem;
+    --_password-toggle-muted: var(--qui-colors-text-muted, color-mix(in srgb, currentColor 75%, transparent));
 
     position: relative;
 }
@@ -20,7 +22,8 @@
     margin-bottom: 0.5rem;
 }
 
-.quiqqer-login-auth label input {
+.quiqqer-login-auth label input,
+.quiqqer-auth-login__password-field input {
     box-sizing: border-box;
     display: block;
     width: 100%;
@@ -28,6 +31,52 @@
 
 .quiqqer-login-auth button {
     margin-top: var(--_field-gap);
+}
+
+.quiqqer-login-auth .quiqqer-auth-login__password-label {
+    margin-bottom: 0;
+}
+
+.quiqqer-auth-login__password-field {
+    position: relative;
+    margin-bottom: var(--_field-gap);
+}
+
+.quiqqer-login-auth .quiqqer-auth-login__password-field input {
+    padding-inline-end: var(--_password-toggle-width);
+}
+
+.quiqqer-auth-login__password-field:has(button:not([hidden])) input::-ms-reveal {
+    display: none;
+}
+
+.quiqqer-login-auth .quiqqer-auth-login__password-toggle:not([hidden]) {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: var(--_password-toggle-width);
+    block-size: 100%;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.quiqqer-auth-login__password-toggle:not(:hover, :focus-visible) svg {
+    stroke: var(--_password-toggle-muted);
+}
+
+.quiqqer-auth-login__password-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+}
+
+.quiqqer-auth-login__password-toggle[aria-pressed="false"] .quiqqer-auth-login__eye-slash {
+    display: none;
 }
 
 .quiqqer-login-auth [type="submit"],

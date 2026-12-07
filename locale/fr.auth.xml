@@ -436,6 +436,10 @@
     </groups>
     <groups name="quiqqer/core" datatype="php">
 
+        <locale name="quiqqer.auth.login.show_password">
+            <fr><![CDATA[Afficher le mot de passe]]></fr>
+        </locale>
+
         <locale name="message.ajax.user.setAndSendPassword.no_mail_sent">
             <fr><![CDATA[Le mot de passe de l’utilisateur [user] a été réinitialisé, mais n’a pas pu être envoyé par e-mail, car aucune adresse e-mail n’est enregistrée dans ses données.]]></fr>
         </locale>
