@@ -44,6 +44,8 @@ class TypedEventsTest extends TestCase
         $Event = new stdClass();
 
         self::assertInstanceOf(EventDispatcherInterface::class, $Events);
+        self::assertSame([], iterator_to_array($Events->getListenersForEvent($Event), false));
+        self::assertFalse($Events->hasListenersForEvent($Event));
         self::assertSame($Event, $Events->dispatch($Event));
     }
 
@@ -99,24 +101,43 @@ class TypedEventsTest extends TestCase
         $Event = new class extends ArrayObject {
         };
 
-        $Events->addListener(IteratorAggregate::class, static function (IteratorAggregate $event): void {
+        $interfaceListener = static function (IteratorAggregate $event): void {
             self::assertInstanceOf(ArrayObject::class, $event);
             $event->append('interface');
-        });
-        $Events->addListener($Event::class, static function (ArrayObject $event): object {
+        };
+        $classListener = static function (ArrayObject $event): object {
             $event->append('class');
 
             return new stdClass();
-        });
-        $Events->addListener(ArrayObject::class, static function (ArrayObject $event): void {
+        };
+        $parentListener = static function (ArrayObject $event): void {
             $event->append('parent');
-        }, -10);
-        $Events->addListener(stdClass::class, static function (stdClass $event): void {
+        };
+        $unrelatedListener = static function (stdClass $event): void {
             self::fail('An unrelated listener was invoked');
-        });
+        };
+
+        $Events->addListener(IteratorAggregate::class, $interfaceListener);
+        $Events->addListener($Event::class, $classListener);
+        $Events->addListener(ArrayObject::class, $parentListener, -10);
+        $Events->addListener(stdClass::class, $unrelatedListener);
+
+        self::assertSame(
+            [$parentListener, $interfaceListener, $classListener],
+            iterator_to_array($Events->getListenersForEvent($Event), false)
+        );
+        self::assertTrue($Events->hasListenersForEvent($Event));
+        self::assertFalse($Events->hasListenersForEvent(new \DateTimeImmutable()));
+        self::assertSame([], $Event->getArrayCopy());
 
         self::assertSame($Event, $Events->dispatch($Event));
         self::assertSame(['parent', 'interface', 'class'], $Event->getArrayCopy());
+
+        $Events->removeListener($Event::class, $classListener);
+        self::assertSame(
+            [$parentListener, $interfaceListener],
+            iterator_to_array($Events->getListenersForEvent($Event), false)
+        );
     }
 
     public function testDispatchSkipsListenersWhenPropagationStops(): void

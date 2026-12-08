@@ -121,6 +121,27 @@ class Manager implements QUI\Interfaces\Events, EventDispatcherInterface
         return $this->ListenerProvider?->getListenerPriority($eventType, $listener);
     }
 
+    /**
+     * List matching listeners in dispatch order without invoking them.
+     * The dispatcher evaluates propagation while invoking listeners.
+     *
+     * @return iterable<callable>
+     */
+    public function getListenersForEvent(object $event): iterable
+    {
+        return $this->ListenerProvider?->getListenersForEvent($event) ?? [];
+    }
+
+    /** Check whether the provider can supply a listener for the given event. */
+    public function hasListenersForEvent(object $event): bool
+    {
+        foreach ($this->getListenersForEvent($event) as $listener) {
+            return true;
+        }
+
+        return false;
+    }
+
     private function getListenerProvider(): ListenerProvider
     {
         if ($this->ListenerProvider === null) {

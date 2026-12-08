@@ -323,6 +323,10 @@ class ManagerTest extends TestCase
         Update::importEvents($xml, 'pkg/example');
 
         $Events = QUI::getEvents();
+        self::assertSame(
+            [$handler . '::secondTypedHandler', $handler . '::firstTypedHandler'],
+            iterator_to_array($Events->getListenersForEvent(new stdClass()), false)
+        );
         self::assertSame(['second', 'first'], $Events->dispatch(new stdClass())->calls);
         self::assertSame([$handler . '::persistedNoArgsHandler' => 'persisted'], $Events->fireEvent('onLegacy'));
 
