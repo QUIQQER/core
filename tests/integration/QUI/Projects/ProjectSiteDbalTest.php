@@ -3,6 +3,9 @@
 namespace QUI\Projects;
 
 use QUI;
+use QUI\Events\Event;
+use QUI\Events\Manager as EventsManager;
+use QUI\Events\Projects\SiteDeleteEvent;
 use QUI\Interfaces\Projects\Site as SiteInterface;
 use QUI\Permissions\Permission;
 use ReflectionProperty;
@@ -896,6 +899,45 @@ class ProjectSiteDbalTest extends ProjectIntegrationTestCase
             ->fetchOne();
 
         $this->assertSame(0, (int)$exists);
+    }
+
+    public function testSiteDeleteDispatchesEachTypedEventAfterTheCorrespondingLegacyHook(): void
+    {
+        $Project = self::getTestProject();
+        $Root = $Project->firstChild()->getEdit();
+        $parentId = $Root->createChild(['name' => 'phpunit-delete-events-' . uniqid()]);
+        $Parent = new Site\Edit($Project, $parentId);
+        $childId = $Parent->createChild(['name' => 'child']);
+        $calls = [];
+
+        $Events = new class extends EventsManager {
+            public function __construct()
+            {
+                $this->Events = new Event();
+            }
+        };
+        $Events->addEvent('onSiteDelete', static function (int $siteId, Project $Project) use (&$calls): void {
+            $calls[] = ['legacy', $siteId, $Project];
+        });
+        $Events->addListener(SiteDeleteEvent::class, static function (SiteDeleteEvent $Event) use (&$calls): void {
+            $calls[] = ['typed', $Event->siteId, $Event->Project];
+        });
+
+        $OriginalEvents = QUI::$Events;
+        QUI::$Events = $Events;
+
+        try {
+            self::assertTrue($Parent->delete());
+        } finally {
+            QUI::$Events = $OriginalEvents;
+        }
+
+        self::assertSame([
+            ['legacy', $childId, $Project],
+            ['typed', $childId, $Project],
+            ['legacy', $parentId, $Project],
+            ['typed', $parentId, $Project]
+        ], $calls);
     }
 
     public function testDeletedSiteCannotBeEditedUntilRestored(): void

@@ -7,6 +7,7 @@ define('QUIQQER_BACKEND', true);
 require __DIR__ . '/header.php';
 
 QUI::getEvents()->fireEvent('adminRequest');
+QUI::getEvents()->dispatch(new \QUI\Events\Administration\AdminRequestEvent());
 
 // qui path
 $qui_path = URL_OPT_DIR . 'bin/qui/';
@@ -50,6 +51,7 @@ echo $User->getLang(); ?>"> <!--<![endif]-->
     <!-- favicon -->
     <?php
     QUI::getEvents()->fireEvent('adminLoadBegin');
+    QUI::getEvents()->dispatch(new \QUI\Events\Administration\AdminLoadBeginEvent());
 
     $favicon = QUI::conf('globals', 'favicon');
 
@@ -293,6 +295,7 @@ echo $User->getLang(); ?>"> <!--<![endif]-->
     echo '</script>';
 
     QUI::getEvents()->fireEvent('adminLoad');
+    QUI::getEvents()->dispatch(new \QUI\Events\Administration\AdminLoadEvent());
     ?>
 
 </head>
@@ -337,6 +340,7 @@ echo URL_BIN_DIR; ?>QUI/init.js"></script>
 
 <?php
 QUI::getEvents()->fireEvent('adminLoadFooter');
+QUI::getEvents()->dispatch(new \QUI\Events\Administration\AdminLoadFooterEvent());
 ?>
 
 </body>

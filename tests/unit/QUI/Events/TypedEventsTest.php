@@ -9,6 +9,8 @@ use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\EventDispatcher\StoppableEventInterface;
 use QUI;
 use QUI\Config;
+use QUI\Events\Packages\PackageUpdateEvent;
+use QUI\Package\Package;
 use RuntimeException;
 use stdClass;
 
@@ -136,5 +138,35 @@ class TypedEventsTest extends TestCase
 
         self::assertSame('updated', $value);
         self::assertSame(['onLegacy', 'typed'], $calls);
+    }
+
+    public function testPackageUpdateDispatchesTheTypedEventAfterBothLegacyHooks(): void
+    {
+        $Package = $this->getMockBuilder(Package::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['getName'])
+            ->getMock();
+        $Package->method('getName')->willReturn('vendor/example');
+
+        $Events = QUI::getEvents();
+        $calls = [];
+
+        $Events->addEvent('onPackageUpdate', static function (Package $UpdatedPackage) use (&$calls): void {
+            $calls[] = ['global', $UpdatedPackage];
+        });
+        $Events->addEvent('onPackageUpdate-vendor/example', static function (Package $UpdatedPackage) use (&$calls): void {
+            $calls[] = ['package', $UpdatedPackage];
+        });
+        $Events->addListener(PackageUpdateEvent::class, static function (PackageUpdateEvent $Event) use (&$calls): void {
+            $calls[] = ['typed', $Event->Package];
+        });
+
+        $Package->onUpdate();
+
+        self::assertSame([
+            ['global', $Package],
+            ['package', $Package],
+            ['typed', $Package]
+        ], $calls);
     }
 }

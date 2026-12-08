@@ -377,6 +377,7 @@ class Utils
                 $src,
                 $attributes
             ]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaCreateImageHtmlBeginEvent($src, $attributes));
         } catch (QUI\Exception $Exception) {
             Log::addDebug($Exception->getMessage());
         }

@@ -124,6 +124,7 @@ class Mailer extends QUI\QDOM
 
         try {
             QUI::getEvents()->fireEvent('mailer', [$this]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Mail\MailerEvent($this));
         } catch (QUI\Exception $Exception) {
             QUI\System\Log::writeException($Exception);
         }

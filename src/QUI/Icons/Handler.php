@@ -47,6 +47,7 @@ class Handler
     public function __construct()
     {
         QUI::getEvents()->fireEvent('onIconsInit', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Icons\IconsInitEvent($this));
     }
 
     /**

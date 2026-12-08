@@ -509,6 +509,7 @@ class Ajax extends QUI\QDOM
                 'function' => $_rf,
                 'params' => $params
             ]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Ajax\AjaxCallBeforeEvent($_rf, $params));
         } catch (\Exception $Exception) {
             return $this->writeException($Exception);
         }
@@ -542,6 +543,7 @@ class Ajax extends QUI\QDOM
                 'result' => $return,
                 'params' => $params
             ]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Ajax\AjaxCallEvent($_rf, $return, $params));
         } catch (\Exception $Exception) {
             return $this->writeException($Exception);
         }

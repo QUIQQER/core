@@ -45,10 +45,14 @@ try {
     require_once 'bootstrap.php';
 
     if (isset($_SERVER['REQUEST_URI']) && str_contains($_SERVER['REQUEST_URI'], 'index.php')) {
+        $requestUri = $_SERVER['REQUEST_URI'];
         QUI::getEvents()->fireEvent('errorHeaderShowBefore', [
             Response::HTTP_SEE_OTHER,
-            $_SERVER['REQUEST_URI']
+            $requestUri
         ]);
+        QUI::getEvents()->dispatch(
+            new \QUI\Events\Http\ErrorHeaderShowBeforeEvent(Response::HTTP_SEE_OTHER, $requestUri)
+        );
 
         $Redirect = new RedirectResponse(URL_DIR);
         $Redirect->setStatusCode(Response::HTTP_SEE_OTHER);
@@ -80,6 +84,7 @@ try {
 
         $Response->send();
         QUI::getEvents()->fireEvent('responseSent', [$Response]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Http\ResponseSentEvent($Response));
         exit;
     }
 
@@ -171,11 +176,13 @@ try {
         $Response->send();
 
         QUI::getEvents()->fireEvent('responseSent', [$Response]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Http\ResponseSentEvent($Response));
         exit;
     }
 
     // Event onstart
     QUI::getEvents()->fireEvent('start');
+    QUI::getEvents()->dispatch(new \QUI\Events\Http\StartEvent());
     Debug::marker('objekte initialisiert');
 
     if (!method_exists($Site, 'getCachePath')) {
@@ -230,6 +237,7 @@ try {
             $Response->send();
 
             QUI::getEvents()->fireEvent('responseSent', [$Response]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Http\ResponseSentEvent($Response));
             exit;
         } catch (Exception $Exception) {
             Log::writeDebugException($Exception);
@@ -312,6 +320,7 @@ try {
     $Response->send();
 
     QUI::getEvents()->fireEvent('responseSent', [$Response]);
+    QUI::getEvents()->dispatch(new \QUI\Events\Http\ResponseSentEvent($Response));
 } catch (SuspiciousOperationException $Exception) {
     Log::addInfo('Invalid HTTP request rejected.', [
         'reason' => $Exception->getMessage()

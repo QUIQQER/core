@@ -982,6 +982,7 @@ class Media extends QUI\QDOM
         }
 
         QUI::getEvents()->fireEvent('mediaReplaceBegin', [$this, $id, $data]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaReplaceBeginEvent($this, $id, $data));
 
         // delete the file
         if (!empty($data['file'])) {
@@ -1033,6 +1034,7 @@ class Media extends QUI\QDOM
         $File->deleteCache();
 
         QUI::getEvents()->fireEvent('mediaReplace', [$this, $File]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaReplaceEvent($this, $File));
 
         return $File;
     }

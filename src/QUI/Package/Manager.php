@@ -2067,6 +2067,7 @@ class Manager extends QUI\QDOM
 
 
         QUI::getEvents()->fireEvent('updateBegin');
+        QUI::getEvents()->dispatch(new \QUI\Events\Packages\UpdateBeginEvent());
 
         $Composer = $this->getComposer();
 
@@ -2127,6 +2128,7 @@ class Manager extends QUI\QDOM
             QUI\Utils\Doctrine::quoteIdentifier(QUI::getDBTableName('updateChecks'))
         );
         QUI::getEvents()->fireEvent('updateEnd');
+        QUI::getEvents()->dispatch(new \QUI\Events\Packages\UpdateEndEvent());
     }
 
     /**

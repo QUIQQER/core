@@ -432,7 +432,9 @@ class Rewrite
 
 
             if ($Item === false || $imageNotError) {
-                QUI::getEvents()->fireEvent('onRequestImageNotFound', [$_REQUEST['_url']]);
+                $requestUrl = $_REQUEST['_url'];
+                QUI::getEvents()->fireEvent('onRequestImageNotFound', [$requestUrl]);
+                QUI::getEvents()->dispatch(new \QUI\Events\Http\RequestImageNotFoundEvent($requestUrl));
 
                 $Redirect = new RedirectResponse(
                     $this->getErrorSite()->getUrlRewritten()
@@ -1190,6 +1192,7 @@ class Rewrite
 
         try {
             QUI::getEvents()->fireEvent('errorHeaderShowBefore', [$code, $url]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Http\ErrorHeaderShowBeforeEvent($code, $url));
         } catch (\Exception $e) {
             QUI\System\Log::writeException($e);
         }
@@ -1266,6 +1269,7 @@ class Rewrite
 
         try {
             QUI::getEvents()->fireEvent('errorHeaderShowAfter', [$code, $url]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Http\ErrorHeaderShowAfterEvent($code, $url));
         } catch (\Exception $e) {
             QUI\System\Log::writeException($e);
         }
@@ -1802,6 +1806,7 @@ class Rewrite
             'Rewrite' => $this,
             'output' => $output
         ]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Http\RewriteOutputBeginEvent($this, $output));
 
         $output = $this->Output->parse($output);
 
@@ -1816,6 +1821,7 @@ class Rewrite
             'Rewrite' => $this,
             'output' => $output
         ]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Http\RewriteOutputEvent($this, $output));
 
         return $this->getOutputContent();
     }
@@ -1935,6 +1941,9 @@ class Rewrite
         $triggerEvent = static function ($eventName, QUI\Interfaces\Projects\Site $Site): void {
             try {
                 QUI::getEvents()->fireEvent($eventName, [$Site]);
+                if ($eventName === 'siteSaveBefore') {
+                    QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteSaveBeforeEvent($Site));
+                }
             } catch (QUI\ExceptionStack $Exception) {
                 $list = $Exception->getExceptionList();
 

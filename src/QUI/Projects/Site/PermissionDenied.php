@@ -48,6 +48,7 @@ class PermissionDenied extends QUI\Projects\Site
         // onInit event
         $this->Events->fireEvent('init', [$this]);
         QUI::getEvents()->fireEvent('siteInit', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteInitEvent($this));
     }
 
     /**

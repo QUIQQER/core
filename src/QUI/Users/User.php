@@ -419,6 +419,7 @@ class User implements QUIUserInterface
 
         // Event
         QUI::getEvents()->fireEvent('userLoad', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserLoadEvent($this));
     }
 
     /**
@@ -908,6 +909,7 @@ class User implements QUIUserInterface
         $birthday = '0000-00-00';
 
         QUI::getEvents()->fireEvent('userSaveBegin', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserSaveBeginEvent($this));
 
         if ($this->getAttribute('expire')) {
             // Datumsprüfung auf Syntax
@@ -958,6 +960,7 @@ class User implements QUIUserInterface
         }
 
         QUI::getEvents()->fireEvent('userSave', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserSaveEvent($this));
 
         // check assigned toolbars
         $assignedToolbars = '';
@@ -1119,6 +1122,7 @@ class User implements QUIUserInterface
         $StandardAddress->save($PermissionUser);
 
         QUI::getEvents()->fireEvent('userSaveEnd', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserSaveEndEvent($this));
 
         // only for admin users needed
         if ($this->canUseBackend()) {
@@ -2171,6 +2175,7 @@ class User implements QUIUserInterface
         }
 
         QUI::getEvents()->fireEvent('userSetPassword', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserSetPasswordEvent($this));
 
         $this->updatePassword($new);
 
@@ -2264,6 +2269,7 @@ class User implements QUIUserInterface
 
         try {
             QUI::getEvents()->fireEvent('userActivate', [$this, $PermissionUser]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Users\UserActivateEvent($this, $PermissionUser));
         } catch (QUI\Exception $Exception) {
             QUI\System\Log::addError($Exception->getMessage(), [
                 'UserId' => $this->getUUID(),
@@ -2298,6 +2304,7 @@ class User implements QUIUserInterface
         $this->canBeDeleted();
 
         QUI::getEvents()->fireEvent('userDeactivate', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserDeactivateEvent($this));
 
         try {
             QUI::getDataBaseConnection()->update(
@@ -2407,6 +2414,7 @@ class User implements QUIUserInterface
         }
 
         QUI::getEvents()->fireEvent('userLogoutBegin', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserLogoutBeginEvent($this));
 
         // Wenn der Benutzer dieser hier ist
         $Users = QUI::getUsers();
@@ -2419,6 +2427,7 @@ class User implements QUIUserInterface
         }
 
         QUI::getEvents()->fireEvent('userLogout', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserLogoutEvent($this));
     }
 
     /**
@@ -2454,6 +2463,7 @@ class User implements QUIUserInterface
         $this->canBeDeleted();
 
         QUI::getEvents()->fireEvent('userDisable', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserDisableEvent($this));
 
         $SessionUser = QUI::getUserBySession();
         $this->deleteAddresses();
@@ -2527,6 +2537,7 @@ class User implements QUIUserInterface
 
         // API
         QUI::getEvents()->fireEvent('userDelete', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserDeleteEvent($this));
 
         $this->deleteAddresses();
 

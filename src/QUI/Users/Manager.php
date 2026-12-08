@@ -722,6 +722,7 @@ class Manager
         $User->save($ParentUser);
 
         QUI::getEvents()->fireEvent('userCreate', [$User]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserCreateEvent($User));
 
         // workspace
         $this->setDefaultWorkspacesForUsers($User);
@@ -980,6 +981,7 @@ class Manager
         $User->save($PermissionUser);
 
         QUI::getEvents()->fireEvent('userCreate', [$User]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserCreateEvent($User));
 
         // workspace
         $this->setDefaultWorkspacesForUsers($User);
@@ -1121,6 +1123,7 @@ class Manager
         }
 
         $Events->fireEvent('userLoginStart', [$userId]);
+        $Events->dispatch(new \QUI\Events\Users\UserLoginStartEvent($userId));
 
         // global authenticators
         if (QUI::getSession()->get('auth-primary') !== 1) {
@@ -1321,6 +1324,7 @@ class Manager
         $this->Session = $User;
 
         QUI::getEvents()->fireEvent('userLogin', [$User]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserLoginEvent($User));
 
         return $User;
     }
@@ -1427,6 +1431,7 @@ class Manager
         }
 
         QUI::getEvents()->fireEvent('userAuthenticatorLoginStart', [$userId, $authenticator]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserAuthenticatorLoginStartEvent($userId, $authenticator));
 
         if (
             $Session->get('auth-' . $Authenticator::class)

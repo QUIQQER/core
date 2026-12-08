@@ -42,6 +42,7 @@ QUI::getAjax()->registerFunction(
             }
 
             QUI::getEvents()->fireEvent('userLoginAjaxStart');
+            QUI::getEvents()->dispatch(new \QUI\Events\Administration\UserLoginAjaxStartEvent());
             QUI::getSession()->set('inAuthentication', 1);
 
             $currentAuthStep = $authStep === SessionFailureCounter::STEP_SECONDARY

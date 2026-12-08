@@ -548,7 +548,9 @@ class Address extends QUI\QDOM
         }
 
         try {
-            QUI::getEvents()->fireEvent('userAddressSaveBegin', [$this, $this->getUser()]);
+            $AddressUser = $this->getUser();
+            QUI::getEvents()->fireEvent('userAddressSaveBegin', [$this, $AddressUser]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Users\UserAddressSaveBeginEvent($this, $AddressUser));
         } catch (\Exception $Exception) {
             QUI\System\Log::writeException($Exception);
         }
@@ -611,7 +613,9 @@ class Address extends QUI\QDOM
         }
 
         try {
-            QUI::getEvents()->fireEvent('userAddressSave', [$this, $this->getUser()]);
+            $AddressUser = $this->getUser();
+            QUI::getEvents()->fireEvent('userAddressSave', [$this, $AddressUser]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Users\UserAddressSaveEvent($this, $AddressUser));
         } catch (\Exception $Exception) {
             QUI\System\Log::writeException($Exception);
         }

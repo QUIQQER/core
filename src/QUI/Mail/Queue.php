@@ -704,6 +704,7 @@ class Queue
         }
 
         QUI::getEvents()->fireEvent('onMailQueueError', [$entry]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Mail\MailQueueErrorEvent($entry));
 
         return false;
     }

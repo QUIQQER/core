@@ -708,6 +708,7 @@ class Template extends QUI\QDOM
         }
 
         QUI::getEvents()->fireEvent('templateSiteFetch', [$this, $Site]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Template\TemplateSiteFetchEvent($this, $Site));
 
         $result = $Engine->fetch($tpl);
 
@@ -733,6 +734,7 @@ class Template extends QUI\QDOM
 
         if ($siteMetaTitle) {
             QUI::getEvents()->fireEvent('templateGetSiteTitle', [$this, $Site]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Template\TemplateGetSiteTitleEvent($this, $Site));
 
             return $Site->getAttribute('meta.seotitle');
         }
@@ -762,6 +764,7 @@ class Template extends QUI\QDOM
         }
 
         QUI::getEvents()->fireEvent('templateGetSiteTitle', [$this, $Site]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Template\TemplateGetSiteTitleEvent($this, $Site));
 
         $title = $this->getAttribute('site_title_prefix');
         $title .= $Site->getAttribute('meta.seotitle');
@@ -822,6 +825,7 @@ class Template extends QUI\QDOM
         }
 
         QUI::getEvents()->fireEvent('templateGetHeader', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Template\TemplateGetHeaderEvent($this));
 
         // Select initial modules and cache arguments from the same manifest.
         $localeContextManifest = QUI\Translator::getJSContextManifest();

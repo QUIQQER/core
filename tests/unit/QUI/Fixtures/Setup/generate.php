@@ -3,6 +3,7 @@
 require __DIR__ . '/QUI.php';
 require __DIR__ . '/License.php';
 require __DIR__ . '/Events.php';
+require dirname(__DIR__, 7) . '/autoload.php';
 
 class_alias(\QUITests\Fixtures\Setup\QUI::class, 'QUI');
 

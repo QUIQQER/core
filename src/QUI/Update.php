@@ -89,6 +89,7 @@ class Update
     {
         // clear package cache
         QUI::getEvents()->fireEvent('updateBegin');
+        QUI::getEvents()->dispatch(new \QUI\Events\Packages\UpdateBeginEvent());
 
         $IO = $Event->getIO();
         $Composer = $Event->getComposer();
@@ -265,6 +266,7 @@ class Update
         }
 
         QUI::getEvents()->fireEvent('updateEnd');
+        QUI::getEvents()->dispatch(new \QUI\Events\Packages\UpdateEndEvent());
     }
 
     /**

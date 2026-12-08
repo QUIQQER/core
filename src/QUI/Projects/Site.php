@@ -217,6 +217,7 @@ class Site extends QUI\QDOM implements QUI\Interfaces\Projects\Site
 
         $this->Events->fireEvent('init', [$this]);
         QUI::getEvents()->fireEvent('siteInit', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteInitEvent($this));
     }
 
     /**
@@ -997,6 +998,7 @@ class Site extends QUI\QDOM implements QUI\Interfaces\Projects\Site
         // onLoad event
         $this->Events->fireEvent('load', [$this]);
         QUI::getEvents()->fireEvent('siteLoad', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteLoadEvent($this));
 
         $attributes = QUI\Projects\Site\Utils::getExtraAttributeListForSite($this);
 
@@ -1345,10 +1347,12 @@ class Site extends QUI\QDOM implements QUI\Interfaces\Projects\Site
 
         $Project = $this->getProject();
 
+        $siteId = $this->getId();
         QUI::getEvents()->fireEvent(
             'siteDeleteBefore',
-            [$this->getId(), $Project]
+            [$siteId, $Project]
         );
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteDeleteBeforeEvent($siteId, $Project));
 
         QUI::getRewrite()->unregisterPath($this);
 
@@ -1421,13 +1425,16 @@ class Site extends QUI\QDOM implements QUI\Interfaces\Projects\Site
 
             $this->Events->fireEvent('delete', [$child]);
             QUI::getEvents()->fireEvent('siteDelete', [$child, $Project]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteDeleteEvent($child, $Project));
         }
 
         // on destroy event
         $this->Events->fireEvent('delete', [$this->getId()]);
 
+        $siteId = $this->getId();
         QUI::getEvents()
-            ->fireEvent('siteDelete', [$this->getId(), $Project]);
+            ->fireEvent('siteDelete', [$siteId, $Project]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteDeleteEvent($siteId, $Project));
 
         return true;
     }

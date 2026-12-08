@@ -636,6 +636,7 @@ class Manager
 
         try {
             QUI::getEvents()->fireEvent('clearSettingsCache');
+            QUI::getEvents()->dispatch(new \QUI\Events\Cache\ClearSettingsCacheEvent());
         } catch (\Exception $Exception) {
             QUI\System\Log::addError($Exception->getMessage());
         }
@@ -656,6 +657,7 @@ class Manager
             self::getStash($key ?: '')->clear();
 
             QUI::getEvents()->fireEvent('cacheClear', [$key]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Cache\CacheClearEvent($key));
         } catch (\Exception $Exception) {
             QUI\System\Log::writeException($Exception);
         }
@@ -671,6 +673,7 @@ class Manager
 
         try {
             QUI::getEvents()->fireEvent('clearCompleteQuiqqerCache');
+            QUI::getEvents()->dispatch(new \QUI\Events\Cache\ClearCompleteQuiqqerCacheEvent());
         } catch (\Exception $Exception) {
             QUI\System\Log::addError($Exception->getMessage());
         }
@@ -695,6 +698,7 @@ class Manager
 
         try {
             QUI::getEvents()->fireEvent('clearTemplateCache');
+            QUI::getEvents()->dispatch(new \QUI\Events\Cache\ClearTemplateCacheEvent());
         } catch (\Exception $Exception) {
             QUI\System\Log::addError($Exception->getMessage());
         }
@@ -710,6 +714,7 @@ class Manager
 
         try {
             QUI::getEvents()->fireEvent('clearProjectsCache');
+            QUI::getEvents()->dispatch(new \QUI\Events\Cache\ClearProjectsCacheEvent());
         } catch (\Exception $Exception) {
             QUI\System\Log::addError($Exception->getMessage());
         }
@@ -727,6 +732,7 @@ class Manager
 
         try {
             QUI::getEvents()->fireEvent('clearProjectCache', [$projectName]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Cache\ClearProjectCacheEvent($projectName));
         } catch (\Exception $Exception) {
             QUI\System\Log::addError($Exception->getMessage());
         }
@@ -773,6 +779,7 @@ class Manager
 
         try {
             QUI::getEvents()->fireEvent('clearGroupsCache');
+            QUI::getEvents()->dispatch(new \QUI\Events\Cache\ClearGroupsCacheEvent());
         } catch (\Exception $Exception) {
             QUI\System\Log::addError($Exception->getMessage());
         }
@@ -788,6 +795,7 @@ class Manager
 
         try {
             QUI::getEvents()->fireEvent('clearUsersCache');
+            QUI::getEvents()->dispatch(new \QUI\Events\Cache\ClearUsersCacheEvent());
         } catch (\Exception $Exception) {
             QUI\System\Log::addError($Exception->getMessage());
         }
@@ -803,6 +811,7 @@ class Manager
 
         try {
             QUI::getEvents()->fireEvent('clearPermissionsCache');
+            QUI::getEvents()->dispatch(new \QUI\Events\Cache\ClearPermissionsCacheEvent());
         } catch (\Exception $Exception) {
             QUI\System\Log::addError($Exception->getMessage());
         }
@@ -818,6 +827,7 @@ class Manager
 
         try {
             QUI::getEvents()->fireEvent('clearPackagesCache');
+            QUI::getEvents()->dispatch(new \QUI\Events\Cache\ClearPackagesCacheEvent());
         } catch (\Exception $Exception) {
             QUI\System\Log::addError($Exception->getMessage());
         }
@@ -835,6 +845,7 @@ class Manager
 
         try {
             QUI::getEvents()->fireEvent('clearPackageCache', [$packageName]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Cache\ClearPackageCacheEvent($packageName));
         } catch (\Exception $Exception) {
             QUI\System\Log::addError($Exception->getMessage());
         }
@@ -861,6 +872,7 @@ class Manager
 
         try {
             QUI::getEvents()->fireEvent('cachePurge');
+            QUI::getEvents()->dispatch(new \QUI\Events\Cache\CachePurgeEvent());
         } catch (\Exception $Exception) {
             QUI\System\Log::writeException($Exception);
         }
@@ -881,6 +893,7 @@ class Manager
             self::getStash()->clear();
 
             QUI::getEvents()->fireEvent('cacheClearAll');
+            QUI::getEvents()->dispatch(new \QUI\Events\Cache\CacheClearAllEvent());
         } catch (\Exception $Exception) {
             QUI\System\Log::writeException($Exception);
         }
@@ -933,6 +946,7 @@ class Manager
 
         try {
             QUI::getEvents()->fireEvent('longTimeCacheClearCompleteQuiqqerCache');
+            QUI::getEvents()->dispatch(new \QUI\Events\Cache\LongTimeCacheClearCompleteQuiqqerCacheEvent());
         } catch (\Exception $Exception) {
             QUI\System\Log::addError($Exception->getMessage());
         }
@@ -960,6 +974,7 @@ class Manager
             LongTermCache::clear($key ?: '');
 
             QUI::getEvents()->fireEvent('longTimeCacheClear', [$key]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Cache\LongTimeCacheClearEvent($key));
         } catch (\Exception $Exception) {
             QUI\System\Log::writeException($Exception);
         }

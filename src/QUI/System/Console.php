@@ -349,7 +349,9 @@ class Console
 
         QUI\Permissions\Permission::setUser($this->User);
 
-        QUI::getEvents()->fireEvent('userCliLogin', [$this->User]);
+        $ConsoleUser = $this->User;
+        QUI::getEvents()->fireEvent('userCliLogin', [$ConsoleUser]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserCliLoginEvent($ConsoleUser));
 
         if (!QUI\Permissions\Permission::hasPermission('quiqqer.system.console')) {
             $this->writeLn("Missing rights to use the console\n\n", 'red');

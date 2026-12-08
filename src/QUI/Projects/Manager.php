@@ -185,6 +185,7 @@ class Manager
         );
 
         QUI::getEvents()->fireEvent('projectConfigSaveBefore', [$Project, $params]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\ProjectConfigSaveBeforeEvent($Project, $params));
 
         $Config = self::getConfig();
         $projects = $Config->toArray();
@@ -268,6 +269,9 @@ class Manager
             $availableConfig,
             $params
         ]);
+        QUI::getEvents()->dispatch(
+            new \QUI\Events\Projects\ProjectConfigSaveEvent($projectName, $availableConfig, $params)
+        );
 
         // remove the project from the temp
         if (self::$projects[$projectName]) {
@@ -1045,6 +1049,7 @@ class Manager
 
         // project create event
         QUI::getEvents()->fireEvent('createProject', [$Project]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\CreateProjectEvent($Project));
 
         return $Project;
     }
@@ -1278,6 +1283,7 @@ class Manager
         QUI\Cache\Manager::clear('QUI::config');
 
         QUI::getEvents()->fireEvent('deleteProject', [$project]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\DeleteProjectEvent($project));
     }
 
     /**
@@ -1435,6 +1441,7 @@ class Manager
             $oldName,
             $newName
         ]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\ProjectRenamedEvent($Project, $oldName, $newName));
 
         unset(self::$projects[$oldName]);
     }
