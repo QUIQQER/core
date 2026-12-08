@@ -2,8 +2,13 @@
 
 namespace QUI\Events;
 
+use Closure;
 use Psr\EventDispatcher\ListenerProviderInterface;
 use QUI\System\Log;
+
+use function is_callable;
+use function ltrim;
+use function strcasecmp;
 
 /** @phpstan-import-type EventDefinition from EventsXml */
 final class ListenerProvider implements ListenerProviderInterface
@@ -27,6 +32,32 @@ final class ListenerProvider implements ListenerProviderInterface
         ];
 
         ksort($this->listenersByPriority, SORT_NUMERIC);
+    }
+
+    /**
+     * @template T of object
+     * @param class-string<T> $eventType
+     * @param callable(T): mixed $listener
+     */
+    public function removeListener(string $eventType, callable $listener): void
+    {
+        foreach ($this->findRegistrations($eventType, $listener) as [$priority, $key]) {
+            $this->removeRegistration($priority, $key);
+        }
+    }
+
+    /**
+     * @template T of object
+     * @param class-string<T> $eventType
+     * @param callable(T): mixed $listener
+     */
+    public function getListenerPriority(string $eventType, callable $listener): ?int
+    {
+        foreach ($this->findRegistrations($eventType, $listener) as [$priority]) {
+            return $priority;
+        }
+
+        return null;
     }
 
     /** @param EventDefinition $definition */
@@ -93,13 +124,45 @@ final class ListenerProvider implements ListenerProviderInterface
         }
     }
 
+    /**
+     * @template T of object
+     * @param class-string<T> $eventType
+     * @param callable(T): mixed $listener
+     * @return iterable<array{int, int|string}>
+     */
+    private function findRegistrations(string $eventType, callable $listener): iterable
+    {
+        $eventType = ltrim($eventType, '\\');
+        $Callback = Closure::fromCallable($listener);
+
+        foreach ($this->listenersByPriority as $priority => $registrations) {
+            foreach ($registrations as $key => $registration) {
+                if (strcasecmp(ltrim($registration['eventType'], '\\'), $eventType) !== 0) {
+                    continue;
+                }
+
+                $registeredListener = $registration['listener'];
+
+                // Callable closures also compare equal across method strings, arrays and first-class callables.
+                if (is_callable($registeredListener) && Closure::fromCallable($registeredListener) == $Callback) {
+                    yield [$priority, $key];
+                }
+            }
+        }
+    }
+
     private function removeXmlListener(string $key): void
     {
         $priority = $this->xmlListeners[$key]['priority'];
+        unset($this->xmlListeners[$key]);
+        $this->removeRegistration($priority, $key);
+    }
 
-        unset($this->xmlListeners[$key], $this->listenersByPriority[$priority][$key]);
+    private function removeRegistration(int $priority, int | string $key): void
+    {
+        unset($this->listenersByPriority[$priority][$key]);
 
-        if ($this->listenersByPriority[$priority] === []) {
+        if (empty($this->listenersByPriority[$priority])) {
             unset($this->listenersByPriority[$priority]);
         }
     }

@@ -353,6 +353,33 @@ class ManagerTest extends TestCase
         self::assertSame(['second', 'first'], (new Manager())->dispatch(new stdClass())->calls);
     }
 
+    public function testRemovingAnXmlListenerAffectsOnlyTheCurrentManager(): void
+    {
+        $handler = self::class;
+        $xml = $this->writeEventsXml(<<<XML
+            <events>
+                <event listen="stdClass" fire="$handler::firstTypedHandler" priority="-5"/>
+                <event listen="stdClass" fire="$handler::secondTypedHandler"/>
+            </events>
+            XML);
+        Update::importEvents($xml, 'pkg/example');
+
+        $Events = QUI::getEvents();
+        $listener = self::firstTypedHandler(...);
+        self::assertSame(-5, $Events->getListenerPriority(stdClass::class, $listener));
+        $Events->removeListener(stdClass::class, [$handler, 'firstTypedHandler']);
+        self::assertNull($Events->getListenerPriority(stdClass::class, $listener));
+        self::assertSame(['second'], $Events->dispatch(new stdClass())->calls);
+
+        $Events->addEvent('onCacheWriteAfterRemoval', $handler . '::persistedNoArgsHandler');
+        $ReloadedEvents = new Manager();
+        self::assertSame(-5, $ReloadedEvents->getListenerPriority(stdClass::class, $listener));
+        self::assertSame(['first', 'second'], $ReloadedEvents->dispatch(new stdClass())->calls);
+
+        Manager::clear('pkg/example');
+        self::assertNull((new Manager())->getListenerPriority(stdClass::class, $listener));
+    }
+
     public function testCacheRebuildReaderHandlesTypedListenersAndRejectsAmbiguousSelectors(): void
     {
         $handler = self::class;

@@ -95,6 +95,32 @@ class Manager implements QUI\Interfaces\Events, EventDispatcherInterface
         $this->getListenerProvider()->addListener($eventType, $listener, $priority);
     }
 
+    /**
+     * Remove matching listeners for the given registration type from this manager.
+     * XML declarations remain available when a manager loads the event cache.
+     *
+     * @template T of object
+     * @param class-string<T> $eventType
+     * @param callable(T): mixed $listener
+     */
+    public function removeListener(string $eventType, callable $listener): void
+    {
+        $this->ListenerProvider?->removeListener($eventType, $listener);
+    }
+
+    /**
+     * Return the first matching priority in dispatch order, or null if unregistered.
+     * Use the event class or interface passed to registration.
+     *
+     * @template T of object
+     * @param class-string<T> $eventType
+     * @param callable(T): mixed $listener
+     */
+    public function getListenerPriority(string $eventType, callable $listener): ?int
+    {
+        return $this->ListenerProvider?->getListenerPriority($eventType, $listener);
+    }
+
     private function getListenerProvider(): ListenerProvider
     {
         if ($this->ListenerProvider === null) {

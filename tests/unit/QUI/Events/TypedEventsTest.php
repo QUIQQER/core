@@ -47,6 +47,52 @@ class TypedEventsTest extends TestCase
         self::assertSame($Event, $Events->dispatch($Event));
     }
 
+    public function testListenerPriorityAndRemovalUseTheExactRegistrationType(): void
+    {
+        $Events = QUI::getEvents();
+        $listener = static function (IteratorAggregate $Event): void {
+            self::assertInstanceOf(ArrayObject::class, $Event);
+            $Event->append('listener');
+        };
+
+        self::assertNull($Events->getListenerPriority(ArrayObject::class, $listener));
+        $Events->removeListener(ArrayObject::class, $listener);
+
+        $Events->addListener(IteratorAggregate::class, $listener);
+        self::assertNull($Events->getListenerPriority(ArrayObject::class, $listener));
+
+        $Events->addListener(ArrayObject::class, $listener, 20);
+        $Events->addListener(ArrayObject::class, $listener, -5);
+        self::assertSame(-5, $Events->getListenerPriority(ArrayObject::class, $listener));
+        self::assertSame(0, $Events->getListenerPriority(IteratorAggregate::class, $listener));
+        self::assertSame(['listener', 'listener', 'listener'], $Events->dispatch(new ArrayObject())->getArrayCopy());
+
+        $Events->removeListener(ArrayObject::class, $listener);
+        $Events->removeListener(ArrayObject::class, $listener);
+        self::assertNull($Events->getListenerPriority(ArrayObject::class, $listener));
+        self::assertSame(['listener'], $Events->dispatch(new ArrayObject())->getArrayCopy());
+    }
+
+    public function testRemovalDistinguishesInstancesOfTheSameListenerClass(): void
+    {
+        $Events = QUI::getEvents();
+        $First = new class {
+            public function append(ArrayObject $Event): void
+            {
+                $Event->append($this);
+            }
+        };
+        $Second = clone $First;
+
+        $Events->addListener(ArrayObject::class, [$First, 'append'], 10);
+        $Events->addListener(ArrayObject::class, $Second->append(...), 10);
+        self::assertSame(10, $Events->getListenerPriority(ArrayObject::class, $First->append(...)));
+
+        $Events->removeListener(ArrayObject::class, $First->append(...));
+        self::assertNull($Events->getListenerPriority(ArrayObject::class, [$First, 'append']));
+        self::assertSame([$Second], $Events->dispatch(new ArrayObject())->getArrayCopy());
+    }
+
     public function testDispatchMatchesClassParentAndInterfaceInPriorityAndRegistrationOrder(): void
     {
         $Events = QUI::getEvents();
