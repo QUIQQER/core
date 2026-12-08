@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace QUITests;
 
 use PHPUnit\Framework\TestCase;
+use QUI;
+use QUI\Events\Http\RequestEvent;
+use QUI\Events\Manager as EventsManager;
 use QUI\Projects\Project;
 use QUI\Projects\Site;
 use QUI\Rewrite;
@@ -12,6 +15,39 @@ use RuntimeException;
 
 final class RewriteSiteResolutionTest extends TestCase
 {
+    public function testTypedRequestKeepsThePathPassedToTheLegacyHook(): void
+    {
+        $Rewrite = new Rewrite();
+        $Rewrite->setSite($this->createStub(Site::class));
+
+        $Events = $this->createPartialMock(EventsManager::class, ['fireEvent']);
+        $Events->expects(self::once())->method('fireEvent')->with('request', [$Rewrite, 'kontakt.html'])
+            ->willReturnCallback(static function (): array {
+                $_REQUEST['_url'] = 'updated.html';
+
+                return [];
+            });
+
+        $typedCalls = [];
+        $Events->addListener(RequestEvent::class, static function (RequestEvent $Event) use (&$typedCalls): void {
+            $typedCalls[] = [$Event->Rewrite, $Event->url, $_REQUEST['_url']];
+        });
+
+        $OriginalEvents = QUI::$Events;
+        $originalRequest = $_REQUEST;
+        QUI::$Events = $Events;
+        $_REQUEST['_url'] = '/kontakt.html';
+
+        try {
+            $Rewrite->exec();
+
+            self::assertSame([[$Rewrite, 'kontakt.html', 'updated.html']], $typedCalls);
+        } finally {
+            QUI::$Events = $OriginalEvents;
+            $_REQUEST = $originalRequest;
+        }
+    }
+
     public function testStartPageCanRenderALoginWithoutResolvingItselfAgain(): void
     {
         $Site = $this->createMock(Site::class);

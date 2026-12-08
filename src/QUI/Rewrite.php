@@ -248,7 +248,9 @@ class Rewrite
 
         // if ->site exists, we are done
         if ($this->site) {
-            QUI::getEvents()->fireEvent('request', [$this, $_REQUEST['_url']]);
+            $requestUrl = $_REQUEST['_url'];
+            QUI::getEvents()->fireEvent('request', [$this, $requestUrl]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Http\RequestEvent($this, $requestUrl));
 
             return;
         }
@@ -279,7 +281,9 @@ class Rewrite
         ) {
             $_REQUEST['_url'] = substr($_REQUEST['_url'], 0, -1) . $defaultSuffix;
 
-            QUI::getEvents()->fireEvent('request', [$this, $_REQUEST['_url']]);
+            $requestUrl = $_REQUEST['_url'];
+            QUI::getEvents()->fireEvent('request', [$this, $requestUrl]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Http\RequestEvent($this, $requestUrl));
 
             // 301 weiterleiten
             $this->showErrorHeader(301, URL_DIR . $_REQUEST['_url']);
@@ -394,7 +398,9 @@ class Rewrite
             isset($_REQUEST['_url'])
             && str_contains($_REQUEST['_url'], 'media/cache')
         ) {
-            QUI::getEvents()->fireEvent('request', [$this, $_REQUEST['_url']]);
+            $requestUrl = $_REQUEST['_url'];
+            QUI::getEvents()->fireEvent('request', [$this, $requestUrl]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Http\RequestEvent($this, $requestUrl));
 
             $imageNotError = false;
             $Item = false;
@@ -498,7 +504,9 @@ class Rewrite
             $_REQUEST['_url'] = '';
         }
 
-        QUI::getEvents()->fireEvent('request', [$this, $_REQUEST['_url']]);
+        $requestUrl = $_REQUEST['_url'];
+        QUI::getEvents()->fireEvent('request', [$this, $requestUrl]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Http\RequestEvent($this, $requestUrl));
 
         // Falls kein suffix dawn 301 weiterleiten auf .html
         if (!empty($_REQUEST['_url']) && str_ends_with($_REQUEST['_url'], '/')) {
@@ -1043,7 +1051,9 @@ class Rewrite
             return;
         }
 
-        QUI::getEvents()->fireEvent('request', [$this, $_REQUEST['_url'] ?? '']);
+        $requestUrl = $_REQUEST['_url'] ?? '';
+        QUI::getEvents()->fireEvent('request', [$this, $requestUrl]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Http\RequestEvent($this, $requestUrl));
 
         $Redirect = new RedirectResponse($target);
         $Redirect->setStatusCode(Response::HTTP_MOVED_PERMANENTLY);
