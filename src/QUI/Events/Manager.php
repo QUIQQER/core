@@ -8,6 +8,7 @@ namespace QUI\Events;
 
 use FilesystemIterator;
 use DOMDocument;
+use Psr\EventDispatcher\EventDispatcherInterface;
 use QUI;
 use QUI\ExceptionStack;
 use RecursiveDirectoryIterator;
@@ -34,10 +35,9 @@ use function var_export;
  * The Event Manager
  * Registered and set global events
  *
- * If you register an event and the callback function is a string,
- * the callback function is persisted to a generated PHP cache file.
+ * String callbacks registered via addEvent() are persisted to a generated PHP cache file.
  */
-class Manager implements QUI\Interfaces\Events
+class Manager implements QUI\Interfaces\Events, EventDispatcherInterface
 {
     protected const CACHE_FILE = 'cache/events.php';
 
@@ -52,6 +52,10 @@ class Manager implements QUI\Interfaces\Events
     protected array $siteEvents = [];
 
     protected Event $Events;
+
+    private ?ListenerProvider $ListenerProvider = null;
+
+    private ?Dispatcher $Dispatcher = null;
 
     /**
      * Load persisted string events and site events from the generated cache file.
@@ -69,6 +73,43 @@ class Manager implements QUI\Interfaces\Events
         }
 
         $this->loadFromCache();
+    }
+
+    /**
+     * Register a class-based listener for the lifetime of this manager.
+     * Lower priorities run first. Equal priorities follow registration order.
+     *
+     * @template T of object
+     * @param class-string<T> $eventType Event class or interface
+     * @param callable(T): mixed $listener
+     */
+    public function addListener(string $eventType, callable $listener, int $priority = 0): void
+    {
+        if ($this->ListenerProvider === null) {
+            $this->ListenerProvider = new ListenerProvider();
+        }
+
+        $this->ListenerProvider->addListener($eventType, $listener, $priority);
+    }
+
+    /**
+     * Dispatch the given event and return the same instance.
+     *
+     * @template T of object
+     * @param T $event
+     * @return T
+     */
+    public function dispatch(object $event): object
+    {
+        if ($this->ListenerProvider === null) {
+            return $event;
+        }
+
+        if ($this->Dispatcher === null) {
+            $this->Dispatcher = new Dispatcher($this->ListenerProvider);
+        }
+
+        return $this->Dispatcher->dispatch($event);
     }
 
     /**

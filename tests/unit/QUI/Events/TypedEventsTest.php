@@ -1,0 +1,140 @@
+<?php
+
+namespace QUI\Events;
+
+use ArrayObject;
+use IteratorAggregate;
+use PHPUnit\Framework\TestCase;
+use Psr\EventDispatcher\EventDispatcherInterface;
+use Psr\EventDispatcher\StoppableEventInterface;
+use QUI;
+use QUI\Config;
+use RuntimeException;
+use stdClass;
+
+class TypedEventsTest extends TestCase
+{
+    private ?Config $OriginalConfig;
+
+    private ?Manager $OriginalEvents;
+
+    protected function setUp(): void
+    {
+        $this->OriginalConfig = QUI::$Conf;
+        $this->OriginalEvents = QUI::$Events;
+        QUI::$Conf = null;
+        QUI::$Events = null;
+    }
+
+    protected function tearDown(): void
+    {
+        QUI::$Conf = $this->OriginalConfig;
+        QUI::$Events = $this->OriginalEvents;
+    }
+
+    public function testGlobalDispatcherReturnsEventWithoutListeners(): void
+    {
+        $Events = QUI::getEvents();
+        $Event = new stdClass();
+
+        self::assertInstanceOf(EventDispatcherInterface::class, $Events);
+        self::assertSame($Event, $Events->dispatch($Event));
+    }
+
+    public function testDispatchMatchesClassParentAndInterfaceInPriorityAndRegistrationOrder(): void
+    {
+        $Events = QUI::getEvents();
+        $Event = new class extends ArrayObject {
+        };
+
+        $Events->addListener(IteratorAggregate::class, static function (IteratorAggregate $event): void {
+            self::assertInstanceOf(ArrayObject::class, $event);
+            $event->append('interface');
+        });
+        $Events->addListener($Event::class, static function (ArrayObject $event): object {
+            $event->append('class');
+
+            return new stdClass();
+        });
+        $Events->addListener(ArrayObject::class, static function (ArrayObject $event): void {
+            $event->append('parent');
+        }, -10);
+        $Events->addListener(stdClass::class, static function (stdClass $event): void {
+            self::fail('An unrelated listener was invoked');
+        });
+
+        self::assertSame($Event, $Events->dispatch($Event));
+        self::assertSame(['parent', 'interface', 'class'], $Event->getArrayCopy());
+    }
+
+    public function testDispatchSkipsListenersWhenPropagationStops(): void
+    {
+        $Events = QUI::getEvents();
+        $stopped = true;
+        $listenerCalls = 0;
+        $Event = $this->createMock(StoppableEventInterface::class);
+        $Event->method('isPropagationStopped')->willReturnCallback(static function () use (&$stopped): bool {
+            return $stopped;
+        });
+
+        $stopPropagation = static function (StoppableEventInterface $event) use (&$listenerCalls, &$stopped): void {
+            $listenerCalls++;
+            $stopped = true;
+        };
+        $Events->addListener(StoppableEventInterface::class, $stopPropagation);
+        $Events->addListener(StoppableEventInterface::class, static function (StoppableEventInterface $event): void {
+            self::fail('Propagation continued after stopping');
+        });
+
+        self::assertSame($Event, $Events->dispatch($Event));
+        self::assertSame(0, $listenerCalls);
+
+        $stopped = false;
+
+        self::assertSame($Event, $Events->dispatch($Event));
+        self::assertSame(1, $listenerCalls);
+    }
+
+    public function testDispatchPropagatesOriginalExceptionAndStopsInvokingListeners(): void
+    {
+        $Events = QUI::getEvents();
+        $Failure = new RuntimeException('Listener failed');
+
+        $Events->addListener(stdClass::class, static function (stdClass $event) use ($Failure): void {
+            throw $Failure;
+        });
+        $Events->addListener(stdClass::class, static function (stdClass $event): void {
+            self::fail('Dispatch continued after a listener failed');
+        });
+
+        try {
+            $Events->dispatch(new stdClass());
+            self::fail('Dispatch returned instead of propagating the listener exception');
+        } catch (RuntimeException $exception) {
+            self::assertSame($Failure, $exception);
+        }
+    }
+
+    public function testTypedDispatchAndLegacyDispatchUseTheirOwnListeners(): void
+    {
+        $Events = QUI::getEvents();
+        $calls = [];
+
+        $Events->addEvent('onFireEvent', static function (string $event) use (&$calls): void {
+            $calls[] = $event;
+        });
+        $Events->addEvent('onLegacy', static function (string &$value): void {
+            $value = 'updated';
+        });
+        $Events->addListener(stdClass::class, static function (stdClass $event) use (&$calls): void {
+            $calls[] = 'typed';
+        });
+
+        $value = 'initial';
+        $Events->fireEvent('onLegacy', [&$value]);
+        $Events->dispatch(new stdClass());
+
+        self::assertSame('updated', $value);
+        self::assertSame(['onLegacy', 'typed'], $calls);
+    }
+}
