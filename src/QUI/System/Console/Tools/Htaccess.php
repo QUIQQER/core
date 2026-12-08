@@ -126,6 +126,9 @@ HTACCESS;
 
         try {
             QUI::getEvents()->fireEvent('onHtaccessGenerate', [&$htaccessContent]);
+            $Event = new \QUI\Events\System\HtaccessGenerateEvent((string)$htaccessContent);
+            QUI::getEvents()->dispatch($Event);
+            $htaccessContent = $Event->getContent();
         } catch (\Exception $exception) {
             QUI\System\Log::addError($exception->getMessage());
         }

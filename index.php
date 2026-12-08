@@ -233,7 +233,9 @@ try {
             }
 
             QUI::getEvents()->fireEvent('requestOutput', [&$content]);
-            $Response->setContent($content);
+            $Event = new \QUI\Events\Http\RequestOutputEvent($content);
+            QUI::getEvents()->dispatch($Event);
+            $Response->setContent($Event->getContent());
             $Response->send();
 
             QUI::getEvents()->fireEvent('responseSent', [$Response]);
@@ -256,6 +258,9 @@ try {
         Debug::marker('output done');
 
         QUI::getEvents()->fireEvent('requestOutput', [&$content]);
+        $Event = new \QUI\Events\Http\RequestOutputEvent($content);
+        QUI::getEvents()->dispatch($Event);
+        $content = $Event->getContent();
 
         if (empty($content)) {
             throw new QUI\Exception('Empty content at ' . $Site->getId(), 5001);

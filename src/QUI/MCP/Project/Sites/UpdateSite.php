@@ -126,9 +126,11 @@ class UpdateSite extends AbstractTool
         }
 
         QUI::getEvents()->fireEvent('mcpSiteUpdateAttributes', [&$attributes, $Site]);
+        $Event = new \QUI\Events\MCP\McpSiteUpdateAttributesEvent($Site, $attributes);
+        QUI::getEvents()->dispatch($Event);
 
         return array_values(array_unique(array_filter(
-            $attributes,
+            $Event->getAttributes(),
             static function (mixed $attribute): bool {
                 return is_string($attribute) && $attribute !== '';
             }

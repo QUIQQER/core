@@ -129,6 +129,9 @@ class Address extends QUI\QDOM
         unset($data['uid']);
 
         QUI::getEvents()->fireEvent('userAddressInitData', [$this, &$data]);
+        $Event = new \QUI\Events\Users\UserAddressInitDataEvent($this, $data);
+        QUI::getEvents()->dispatch($Event);
+        $data = $Event->getData();
 
         if (!empty($data['custom_data'])) {
             $this->setCustomData(json_decode($data['custom_data'], true));
@@ -582,7 +585,11 @@ class Address extends QUI\QDOM
             'e_date' => date('Y-m-d H:i:s')
         ];
 
-        QUI::getEvents()->fireEvent('userAddressSaveBefore', [$this, $this->getUser(), &$dbData]);
+        $AddressUser = $this->getUser();
+        QUI::getEvents()->fireEvent('userAddressSaveBefore', [$this, $AddressUser, &$dbData]);
+        $Event = new \QUI\Events\Users\UserAddressSaveBeforeEvent($this, $AddressUser, $dbData);
+        QUI::getEvents()->dispatch($Event);
+        $dbData = $Event->getDbData();
 
         try {
             QUI::getDataBaseConnection()->update(

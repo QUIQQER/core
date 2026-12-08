@@ -153,6 +153,9 @@ class Licence extends QUI\System\Console\Tool
 
         try {
             QUI::getEvents()->fireEvent('quiqqerConsoleLicenceList', [&$data]);
+            $Event = new \QUI\Events\System\QuiqqerConsoleLicenceListEvent($data);
+            QUI::getEvents()->dispatch($Event);
+            $data = $Event->getRows();
         } catch (QUI\Exception) {
         }
 

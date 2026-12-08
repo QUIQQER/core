@@ -1226,6 +1226,9 @@ class User implements QUIUserInterface
 
         try {
             QUI::getEvents()->fireEvent('userExtraAttributes', [$this, &$attributes]);
+            $Event = new \QUI\Events\Users\UserExtraAttributesEvent($this, $attributes);
+            QUI::getEvents()->dispatch($Event);
+            $attributes = $Event->getAttributes();
         } catch (\Exception $Exception) {
             QUI\System\Log::addError($Exception->getMessage());
         }

@@ -9,8 +9,12 @@ use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\EventDispatcher\StoppableEventInterface;
 use QUI;
 use QUI\Config;
+use QUI\Events\Http\OutputParseBeginEvent;
+use QUI\Events\Http\OutputParseEndEvent;
 use QUI\Events\Packages\PackageUpdateEvent;
+use QUI\Output;
 use QUI\Package\Package;
+use QUI\Upload\MobileUpload\Form;
 use RuntimeException;
 use stdClass;
 
@@ -168,5 +172,41 @@ class TypedEventsTest extends TestCase
             ['package', $Package],
             ['typed', $Package]
         ], $calls);
+    }
+
+    public function testOutputParseReadsBackChangesFromLegacyAndTypedListeners(): void
+    {
+        $Events = QUI::getEvents();
+        $Events->addEvent('onOutputParseBegin', static function (string &$content): void {
+            $content .= ' legacy-begin';
+        });
+        $Events->addListener(OutputParseBeginEvent::class, static function (OutputParseBeginEvent $Event): void {
+            $Event->setContent($Event->getContent() . ' typed-begin');
+        });
+        $Events->addEvent('onOutputParseEnd', static function (string &$content): void {
+            $content .= ' legacy-end';
+        });
+        $Events->addListener(OutputParseEndEvent::class, static function (OutputParseEndEvent $Event): void {
+            $Event->setContent($Event->getContent() . ' typed-end');
+        });
+
+        self::assertSame(
+            'content legacy-begin typed-begin legacy-end typed-end',
+            (new Output())->parse('content')
+        );
+    }
+
+    public function testMobileUploadFormAlsoReadsBackTheTypedOutputParseEndResult(): void
+    {
+        $Events = QUI::getEvents();
+        $Events->addEvent('onOutputParseEnd', static function (string &$content): void {
+            $content .= ' legacy-form';
+        });
+        $Events->addListener(OutputParseEndEvent::class, static function (OutputParseEndEvent $Event): void {
+            self::assertStringContainsString('legacy-form', $Event->getContent());
+            $Event->setContent($Event->getContent() . ' typed-form');
+        });
+
+        self::assertStringEndsWith('</form> legacy-form typed-form', Form::render());
     }
 }

@@ -6,6 +6,7 @@ use QUI;
 use QUI\Events\Event;
 use QUI\Events\Manager as EventsManager;
 use QUI\Events\Projects\SiteDeleteEvent;
+use QUI\Events\Projects\SiteGetUrlRewrittenEvent;
 use QUI\Interfaces\Projects\Site as SiteInterface;
 use QUI\Permissions\Permission;
 use ReflectionProperty;
@@ -96,6 +97,40 @@ class ProjectSiteDbalTest extends ProjectIntegrationTestCase
             self::assertSame('/replaced-by-handler', $Site->getUrlRewritten());
         } finally {
             QUI::getEvents()->removeEvent('onSiteGetUrlRewritten', $listener);
+        }
+    }
+
+    public function testTypedUrlEventCanUpdateTheLegacyOverrideWithTheRequestedParameters(): void
+    {
+        $Site = self::getTestProject()->firstChild();
+        $Events = new class extends EventsManager {
+            public function __construct()
+            {
+                $this->Events = new Event();
+            }
+        };
+
+        $Events->addEvent('onSiteGetUrlRewritten', static function (SiteInterface $Site, &$result): void {
+            $result = '/legacy-url';
+        });
+        $Events->addListener(
+            SiteGetUrlRewrittenEvent::class,
+            static function (SiteGetUrlRewrittenEvent $Event) use ($Site): void {
+                self::assertSame($Site, $Event->Site);
+                self::assertSame(['page' => 2], $Event->params);
+                self::assertSame(['sort' => 'date'], $Event->getParams);
+                self::assertSame('/legacy-url', $Event->getUrl());
+                $Event->setUrl('/typed-url');
+            }
+        );
+
+        $OriginalEvents = QUI::$Events;
+        QUI::$Events = $Events;
+
+        try {
+            self::assertSame('/typed-url', $Site->getUrlRewritten(['page' => 2], ['sort' => 'date']));
+        } finally {
+            QUI::$Events = $OriginalEvents;
         }
     }
 

@@ -1725,7 +1725,10 @@ class Site extends QUI\QDOM implements QUI\Interfaces\Projects\Site
         $this->Events->fireEvent('getUrlRewritten', [$this, &$eventResult, $params, $getParams]);
         QUI::getEvents()->fireEvent('siteGetUrlRewritten', [$this, &$eventResult, $params, $getParams]);
 
-        // @phpstan-ignore-next-line ($eventResult is passed by reference to events and thus may not always be false)
+        $Event = new \QUI\Events\Projects\SiteGetUrlRewrittenEvent($this, $eventResult, $params, $getParams);
+        QUI::getEvents()->dispatch($Event);
+        $eventResult = $Event->getUrl();
+
         if (!empty($eventResult)) {
             return $eventResult;
         }

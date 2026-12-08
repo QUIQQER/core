@@ -232,6 +232,9 @@ class Ajax extends QUI\QDOM
         $result['vMd5'] = md5(QUI::version());
 
         QUI::getEvents()->fireEvent('ajaxResult', [&$result]);
+        $Event = new \QUI\Events\Ajax\AjaxResultEvent($result);
+        QUI::getEvents()->dispatch($Event);
+        $result = $Event->getResult();
 
         $encoded = json_encode($result);
 
