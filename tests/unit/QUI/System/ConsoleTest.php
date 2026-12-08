@@ -5,6 +5,9 @@ namespace QUI\System;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
+use QUI;
+use QUI\Events\Manager as EventsManager;
+use QUI\Events\Users\UserCliLoginErrorEvent;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionProperty;
@@ -13,6 +16,76 @@ use Symfony\Component\Process\Process;
 
 class ConsoleTest extends TestCase
 {
+    #[DataProvider('cliLoginErrors')]
+    public function testCliLoginErrorDispatchesAfterTheLegacyHook(?string $username, bool $throwsException): void
+    {
+        $Console = $this->createPartialMock(Console::class, ['title', 'readArgv', 'authenticate', 'writeLn']);
+        $Console->method('readArgv')->willReturn([]);
+        $Console->setArgument('login', '1');
+        $Console->setArgument('ignore-file-permissions', '1');
+        (new ReflectionProperty(Console::class, 'tools'))->setValue($Console, [
+            'fixture' => $this->createStub(Console\Tool::class),
+        ]);
+        if ($username !== null) {
+            $Console->setArgument('username', $username);
+        }
+
+        $LoginError = null;
+        $authenticate = $Console->expects(self::once())->method('authenticate');
+        if ($throwsException) {
+            $LoginError = new QUI\Exception('Simulated CLI authentication failure');
+            $authenticate->willThrowException($LoginError);
+        }
+
+        $Stop = new RuntimeException('Stop before the console exits');
+        $Console->expects(self::once())->method('writeLn')->willThrowException($Stop);
+        $calls = [];
+        $Events = $this->createPartialMock(EventsManager::class, ['fireEvent']);
+        $Events->expects(self::once())->method('fireEvent')->willReturnCallback(
+            static function (string $event, array $arguments) use (&$calls): array {
+                $calls[] = [$event, ...$arguments];
+
+                return [];
+            }
+        );
+        $Events->addListener(
+            UserCliLoginErrorEvent::class,
+            static function (UserCliLoginErrorEvent $Event) use (&$calls): void {
+                $calls[] = ['typed', $Event->username, $Event->Exception];
+            }
+        );
+
+        $OriginalEvents = QUI::$Events;
+        $originalServer = $_SERVER;
+        $Locale = QUI::getLocale();
+        $originalLanguage = $Locale->getCurrent();
+        QUI::$Events = $Events;
+
+        try {
+            (new ReflectionMethod(Console::class, '__construct'))->invoke($Console);
+            self::fail('The CLI must reach the error output.');
+        } catch (RuntimeException $Exception) {
+            self::assertSame($Stop, $Exception);
+        } finally {
+            QUI::$Events = $OriginalEvents;
+            $_SERVER = $originalServer;
+            $Locale->setCurrent($originalLanguage);
+        }
+
+        $legacy = $throwsException
+            ? ['userCliLoginError', $username, $LoginError]
+            : ['userCliLoginError', $username];
+
+        self::assertSame([$legacy, ['typed', $username, $LoginError]], $calls);
+    }
+
+    /** @return iterable<string, array{?string, bool}> */
+    public static function cliLoginErrors(): iterable
+    {
+        yield 'authentication throws' => ['test-user', true];
+        yield 'console has no user' => [null, false];
+    }
+
     #[RunInSeparateProcess]
     public function testSystemSetupWarningFollowsTheFinalSuccessMessage(): void
     {

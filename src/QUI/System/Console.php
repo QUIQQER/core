@@ -334,14 +334,18 @@ class Console
         try {
             $this->authenticate();
         } catch (QUI\Exception $Exception) {
-            QUI::getEvents()->fireEvent('userCliLoginError', [$this->getArgument('username'), $Exception]);
+            $username = $this->getArgument('username');
+            QUI::getEvents()->fireEvent('userCliLoginError', [$username, $Exception]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Users\UserCliLoginErrorEvent($username, $Exception));
 
             $this->writeLn($Exception->getMessage() . "\n\n", 'red');
             exit;
         }
 
         if (is_null($this->User) || !$this->User->getUUID()) {
-            QUI::getEvents()->fireEvent('userCliLoginError', [$this->getArgument('username')]);
+            $username = $this->getArgument('username');
+            QUI::getEvents()->fireEvent('userCliLoginError', [$username]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Users\UserCliLoginErrorEvent($username, null));
 
             $this->writeLn("Login incorrect\n\n", 'red');
             exit;

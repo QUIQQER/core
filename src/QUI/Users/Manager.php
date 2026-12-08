@@ -1158,6 +1158,7 @@ class Manager
             $Exception->setAttribute('reason', self::AUTH_ERROR_USER_NOT_FOUND);
 
             $Events->fireEvent('userLoginError', [$userId, $Exception]);
+            $Events->dispatch(new \QUI\Events\Users\UserLoginErrorEvent($userId, $Exception, null));
 
             throw $Exception;
         }
@@ -1191,6 +1192,7 @@ class Manager
             $Exception->setAttribute('reason', self::AUTH_ERROR_USER_NOT_FOUND);
 
             $Events->fireEvent('userLoginError', [$userId, $Exception]);
+            $Events->dispatch(new \QUI\Events\Users\UserLoginErrorEvent($userId, $Exception, null));
 
             throw $Exception;
         }
@@ -1205,6 +1207,7 @@ class Manager
             $Exception->setAttribute('reason', self::AUTH_ERROR_USER_NOT_ACTIVE);
 
             $Events->fireEvent('userLoginError', [$userId, $Exception]);
+            $Events->dispatch(new \QUI\Events\Users\UserLoginErrorEvent($userId, $Exception, null));
 
             throw $Exception;
         }
@@ -1219,6 +1222,7 @@ class Manager
             $Exception->setAttribute('reason', self::AUTH_ERROR_USER_DELETED);
 
             $Events->fireEvent('userLoginError', [$userId, $Exception]);
+            $Events->dispatch(new \QUI\Events\Users\UserLoginErrorEvent($userId, $Exception, null));
 
             throw $Exception;
         }
@@ -1238,6 +1242,7 @@ class Manager
             $Exception->setAttribute('reason', self::AUTH_ERROR_LOGIN_EXPIRED);
 
             $Events->fireEvent('userLoginError', [$userId, $Exception]);
+            $Events->dispatch(new \QUI\Events\Users\UserLoginErrorEvent($userId, $Exception, null));
 
             throw $Exception;
         }
@@ -1430,6 +1435,7 @@ class Manager
             );
 
             QUI::getEvents()->fireEvent('userLoginError', [$userId, $Exception, $authenticator]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Users\UserLoginErrorEvent($userId, $Exception, $authenticator));
 
             $UserAuthException = new QUI\Users\UserAuthException(
                 ['quiqqer/core', 'exception.login.fail'],
