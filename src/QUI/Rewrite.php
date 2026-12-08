@@ -8,6 +8,8 @@ namespace QUI;
 
 use QUI;
 use QUI\Database\Exception;
+use QUI\Events\Projects\SiteSaveBeforeEvent;
+use QUI\Events\Projects\SiteSaveEvent;
 use QUI\Projects\Media\File;
 use QUI\Projects\Media\Image;
 use QUI\Projects\Media\Utils as MediaUtils;
@@ -1942,18 +1944,10 @@ class Rewrite
 
         $childrenIds = array_flip($Site->getChildrenIdsRecursive());
 
-        /**
-         * Helper for site event triggering
-         *
-         * @param $eventName
-         * @param Interfaces\Projects\Site $Site
-         */
-        $triggerEvent = static function ($eventName, QUI\Interfaces\Projects\Site $Site): void {
+        $triggerEvent = static function (string $eventName, SiteSaveBeforeEvent | SiteSaveEvent $Event): void {
             try {
-                QUI::getEvents()->fireEvent($eventName, [$Site]);
-                if ($eventName === 'siteSaveBefore') {
-                    QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteSaveBeforeEvent($Site));
-                }
+                QUI::getEvents()->fireEvent($eventName, [$Event->Site]);
+                QUI::getEvents()->dispatch($Event);
             } catch (QUI\ExceptionStack $Exception) {
                 $list = $Exception->getExceptionList();
 
@@ -1972,14 +1966,14 @@ class Rewrite
                 try {
                     $Child = $Project->get($childId)->getEdit();
 
-                    $triggerEvent('siteSaveBefore', $Child);
+                    $triggerEvent('siteSaveBefore', new SiteSaveBeforeEvent($Child));
 
                     // ich denke wir brauchen kein children save,
                     // nur die events damit die registerPaths ausgeführt werden
                     // falls doch:
                     // $Child->save(QUI::getUsers()->getSystemUser());
 
-                    $triggerEvent('siteSave', $Child);
+                    $triggerEvent('siteSave', new SiteSaveEvent($Child, null));
                 } catch (QUI\Exception $Exception) {
                     QUI\System\Log::addNotice($Exception->getMessage());
                 }

@@ -1082,6 +1082,7 @@ class Edit extends Site
         try {
             $this->Events->fireEvent('save', [$this, $SaveUser]);
             QUI::getEvents()->fireEvent('siteSave', [$this, $SaveUser]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteSaveEvent($this, $SaveUser));
         } catch (QUI\ExceptionStack $Exception) {
             $list = $Exception->getExceptionList();
 

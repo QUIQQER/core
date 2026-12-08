@@ -7,6 +7,7 @@ use QUI\Events\Event;
 use QUI\Events\Manager as EventsManager;
 use QUI\Events\Projects\SiteDeleteEvent;
 use QUI\Events\Projects\SiteGetUrlRewrittenEvent;
+use QUI\Events\Projects\SiteSaveEvent;
 use QUI\Interfaces\Projects\Site as SiteInterface;
 use QUI\Permissions\Permission;
 use ReflectionProperty;
@@ -229,17 +230,27 @@ class ProjectSiteDbalTest extends ProjectIntegrationTestCase
         $SaveUser = QUI::getUsers()->getSystemUser();
         $Nobody = QUI::getUsers()->getNobody();
         $localUsers = [];
-        $globalUsers = [];
+        $globalCalls = [];
         $localListener = static function ($SavedSite, $User = null) use (&$localUsers): void {
             $localUsers[] = $User;
         };
-        $globalListener = static function ($SavedSite, $User = null) use ($siteId, &$globalUsers): void {
-            if ($SavedSite->getId() === $siteId) {
-                $globalUsers[] = $User;
+        $Events = new class extends EventsManager {
+            public function __construct()
+            {
+                $this->Events = new Event();
             }
         };
+        $Events->addEvent('onSiteSave', static function ($SavedSite, $User = null) use ($siteId, &$globalCalls): void {
+            if ($SavedSite->getId() === $siteId) {
+                $globalCalls[] = ['legacy', $SavedSite, $User];
+            }
+        });
+        $Events->addListener(SiteSaveEvent::class, static function (SiteSaveEvent $Event) use (&$globalCalls): void {
+            $globalCalls[] = ['typed', $Event->Site, $Event->SaveUser];
+        });
         $Site->Events->addEvent('onSave', $localListener);
-        QUI::getEvents()->addEvent('onSiteSave', $globalListener);
+        $OriginalEvents = QUI::$Events;
+        QUI::$Events = $Events;
 
         try {
             QUI::getUsers()->withSessionUser($Nobody, static function () use ($Site, $SaveUser): void {
@@ -248,11 +259,54 @@ class ProjectSiteDbalTest extends ProjectIntegrationTestCase
             });
 
             self::assertSame([$SaveUser], $localUsers);
-            self::assertSame([$SaveUser], $globalUsers);
+            self::assertSame([
+                ['legacy', $Site, $SaveUser],
+                ['typed', $Site, $SaveUser],
+            ], $globalCalls);
         } finally {
             $Site->Events->removeEvent('onSave', $localListener);
-            QUI::getEvents()->removeEvent('onSiteSave', $globalListener);
+            QUI::$Events = $OriginalEvents;
             $Site->delete($SaveUser);
+        }
+    }
+
+    public function testReregisteringChildPathsDispatchesSiteSaveWithNoSaveUser(): void
+    {
+        $Project = self::getTestProject();
+        $Root = $Project->firstChild()->getEdit();
+        $name = 'phpunit-rewrite-events-' . uniqid();
+        $Parent = new Site\Edit($Project, $Root->createChild(['name' => $name]));
+        $OriginalEvents = QUI::$Events;
+        $calls = [];
+        $Events = new class extends EventsManager {
+            public function __construct()
+            {
+                $this->Events = new Event();
+            }
+        };
+        $Events->addEvent('onSiteSave', static function (SiteInterface $Site, mixed ...$args) use (&$calls): void {
+            $calls[] = ['legacy', $Site->getId(), $args];
+        });
+        $Events->addListener(SiteSaveEvent::class, static function (SiteSaveEvent $Event) use (&$calls): void {
+            $calls[] = ['typed', $Event->Site->getId(), $Event->SaveUser];
+        });
+
+        try {
+            $childId = $Parent->createChild(['name' => 'child']);
+            $Child = new Site\Edit($Project, $childId);
+            $Child->activate();
+            $Rewrite = new QUI\Rewrite();
+            QUI::$Events = $Events;
+            $Rewrite->registerPath('/' . $name . '/child', $Child);
+            $Rewrite->registerPath('/' . $name, $Parent);
+
+            self::assertSame([
+                ['legacy', $childId, []],
+                ['typed', $childId, null],
+            ], $calls);
+        } finally {
+            QUI::$Events = $OriginalEvents;
+            $Parent->delete();
         }
     }
 
