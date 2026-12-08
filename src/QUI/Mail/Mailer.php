@@ -170,6 +170,7 @@ class Mailer extends QUI\QDOM
             QUI::getEvents()->fireEvent('mailerSendInit', [
                 $this
             ]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Mail\MailerSendInitEvent($this));
         } catch (QUI\Exception $Exception) {
             QUI\System\Log::writeException($Exception);
         }
@@ -185,6 +186,7 @@ class Mailer extends QUI\QDOM
 
         try {
             QUI::getEvents()->fireEvent('mailerSendBegin', [$this, $PHPMailer]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Mail\MailerSendBeginEvent($this, $PHPMailer));
         } catch (QUI\Exception $Exception) {
             QUI\System\Log::writeException($Exception);
         }
@@ -292,6 +294,7 @@ class Mailer extends QUI\QDOM
 
         try {
             QUI::getEvents()->fireEvent('mailerSend', [$this, $PHPMailer]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Mail\MailerSendEvent($this, $PHPMailer));
         } catch (QUI\Exception $Exception) {
             QUI\System\Log::writeException($Exception);
         }

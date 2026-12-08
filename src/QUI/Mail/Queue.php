@@ -384,6 +384,7 @@ class Queue
             QUI::getEvents()->fireEvent('mailerSendInit', [
                 $this
             ]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Mail\MailerSendInitEvent($this));
         } catch (QUI\Exception $Exception) {
             QUI\System\Log::writeException($Exception);
         }
@@ -518,12 +519,14 @@ class Queue
 
             try {
                 QUI::getEvents()->fireEvent('mailerSendBegin', [$this, $PhpMailer]);
+                QUI::getEvents()->dispatch(new \QUI\Events\Mail\MailerSendBeginEvent($this, $PhpMailer));
             } catch (QUI\Exception $Exception) {
                 QUI\System\Log::writeException($Exception);
             }
 
             try {
                 QUI::getEvents()->fireEvent('mailerSend', [$this, $PhpMailer]);
+                QUI::getEvents()->dispatch(new \QUI\Events\Mail\MailerSendEvent($this, $PhpMailer));
             } catch (QUI\Exception $Exception) {
                 QUI\System\Log::writeException($Exception);
             }
