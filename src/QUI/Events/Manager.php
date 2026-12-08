@@ -36,19 +36,26 @@ use function var_export;
  * Registered and set global events
  *
  * String callbacks registered via addEvent() are persisted to a generated PHP cache file.
+ *
+ * @phpstan-import-type EventDefinition from EventsXml
+ * @phpstan-type SiteEventDefinition array{event: string, callback: string, sitetype: string, priority: int}
+ * @phpstan-type EventCache array{
+ *     events: array<int, EventDefinition>,
+ *     siteEvents: array<int, SiteEventDefinition>,
+ *     listeners: list<EventDefinition>
+ * }
  */
 class Manager implements QUI\Interfaces\Events, EventDispatcherInterface
 {
     protected const CACHE_FILE = 'cache/events.php';
 
-    /**
-     * @var array<int, array{
-     *     event: string,
-     *     callback: string,
-     *     sitetype: string,
-     *     priority: int
-     * }>
-     */
+    private const EMPTY_CACHE = [
+        'events' => [],
+        'siteEvents' => [],
+        'listeners' => []
+    ];
+
+    /** @var array<int, SiteEventDefinition> */
     protected array $siteEvents = [];
 
     protected Event $Events;
@@ -58,7 +65,7 @@ class Manager implements QUI\Interfaces\Events, EventDispatcherInterface
     private ?Dispatcher $Dispatcher = null;
 
     /**
-     * Load persisted string events and site events from the generated cache file.
+     * Load event registrations from the generated cache file.
      */
     public function __construct()
     {
@@ -85,11 +92,16 @@ class Manager implements QUI\Interfaces\Events, EventDispatcherInterface
      */
     public function addListener(string $eventType, callable $listener, int $priority = 0): void
     {
+        $this->getListenerProvider()->addListener($eventType, $listener, $priority);
+    }
+
+    private function getListenerProvider(): ListenerProvider
+    {
         if ($this->ListenerProvider === null) {
             $this->ListenerProvider = new ListenerProvider();
         }
 
-        $this->ListenerProvider->addListener($eventType, $listener, $priority);
+        return $this->ListenerProvider;
     }
 
     /**
@@ -110,6 +122,33 @@ class Manager implements QUI\Interfaces\Events, EventDispatcherInterface
         }
 
         return $this->Dispatcher->dispatch($event);
+    }
+
+    /** Import the listener declarations of a package during setup. */
+    public function importEventsFromXml(string $file, string $package): void
+    {
+        $definitions = EventsXml::read($file, $package, legacyDefaultPriority: 10);
+
+        foreach ($definitions['events'] as $definition) {
+            $this->addEvent(
+                $definition['event'],
+                $definition['callback'],
+                $definition['priority'],
+                $definition['package']
+            );
+        }
+
+        if ($definitions['listeners'] === []) {
+            return;
+        }
+
+        $ListenerProvider = $this->getListenerProvider();
+
+        foreach ($definitions['listeners'] as $definition) {
+            $ListenerProvider->addXmlListener($definition);
+        }
+
+        $this->writeCache();
     }
 
     /**
@@ -185,23 +224,19 @@ class Manager implements QUI\Interfaces\Events, EventDispatcherInterface
                 QUI::$Events->Events = new Event();
                 QUI::$Events->persistedEvents = [];
                 QUI::$Events->siteEvents = [];
+                QUI::$Events->ListenerProvider?->removeXmlListeners();
             }
 
-            self::writeCacheData([
-                'events' => [],
-                'siteEvents' => []
-            ]);
+            self::writeCacheData(self::EMPTY_CACHE);
             return;
         }
 
-        $data['events'] = array_values(
-            array_filter(
-                $data['events'],
-                static function (array $event) use ($package): bool {
-                    return $event['package'] !== $package;
-                }
-            )
-        );
+        $belongsToAnotherPackage = static function (array $event) use ($package): bool {
+            return $event['package'] !== $package;
+        };
+
+        $data['events'] = array_values(array_filter($data['events'], $belongsToAnotherPackage));
+        $data['listeners'] = array_values(array_filter($data['listeners'], $belongsToAnotherPackage));
 
         if (QUI::$Events instanceof self) {
             QUI::$Events->removePackageEventsByName($package);
@@ -227,12 +262,7 @@ class Manager implements QUI\Interfaces\Events, EventDispatcherInterface
     /**
      * Return the persisted site event entries registered for a site type.
      *
-     * @return array<int, array{
-     *     event: string,
-     *     callback: string,
-     *     sitetype: string,
-     *     priority: int
-     * }>
+     * @return array<int, SiteEventDefinition>
      */
     public function getSiteListByType(string $type): array
     {
@@ -393,14 +423,7 @@ class Manager implements QUI\Interfaces\Events, EventDispatcherInterface
 
     //endregion
 
-    /**
-     * @var array<int, array{
-     *     event: string,
-     *     callback: string,
-     *     package: string,
-     *     priority: int
-     * }>
-     */
+    /** @var array<int, EventDefinition> */
     protected array $persistedEvents = [];
 
     /**
@@ -427,6 +450,10 @@ class Manager implements QUI\Interfaces\Events, EventDispatcherInterface
                 (int)$params['priority'],
                 trim($params['package'])
             );
+        }
+
+        foreach ($data['listeners'] as $definition) {
+            $this->getListenerProvider()->addXmlListener($definition);
         }
     }
 
@@ -455,30 +482,14 @@ class Manager implements QUI\Interfaces\Events, EventDispatcherInterface
     /**
      * Read the persisted event cache.
      *
-     * @return array{
-     *     events: array<int, array{
-     *         event: string,
-     *         callback: string,
-     *         package: string,
-     *         priority: int
-     *     }>,
-     *     siteEvents: array<int, array{
-     *         event: string,
-     *         callback: string,
-     *         sitetype: string,
-     *         priority: int
-     *     }>
-     * }
+     * @return EventCache
      */
     protected static function readCacheData(): array
     {
         $cacheFile = self::getCacheFile();
 
         if (!is_file($cacheFile)) {
-            return [
-                'events' => [],
-                'siteEvents' => []
-            ];
+            return self::EMPTY_CACHE;
         }
 
         try {
@@ -491,20 +502,22 @@ class Manager implements QUI\Interfaces\Events, EventDispatcherInterface
                 || !is_array($data['events'])
                 || !is_array($data['siteEvents'])
             ) {
-                return [
-                    'events' => [],
-                    'siteEvents' => []
-                ];
+                return self::EMPTY_CACHE;
+            }
+
+            if (
+                !isset($data['listeners'])
+                || !is_array($data['listeners'])
+                || !array_is_list($data['listeners'])
+            ) {
+                $data['listeners'] = [];
             }
 
             return $data;
         } catch (Throwable $Exception) {
             QUI\System\Log::writeDebugException($Exception);
 
-            return [
-                'events' => [],
-                'siteEvents' => []
-            ];
+            return self::EMPTY_CACHE;
         }
     }
 
@@ -515,27 +528,15 @@ class Manager implements QUI\Interfaces\Events, EventDispatcherInterface
     {
         self::writeCacheData([
             'events' => $this->persistedEvents,
-            'siteEvents' => $this->siteEvents
+            'siteEvents' => $this->siteEvents,
+            'listeners' => $this->ListenerProvider?->getXmlListeners() ?? []
         ]);
     }
 
     /**
      * Write the full persisted event state to disk.
      *
-     * @param array{
-     *     events: array<int, array{
-     *         event: string,
-     *         callback: string,
-     *         package: string,
-     *         priority: int
-     *     }>,
-     *     siteEvents: array<int, array{
-     *         event: string,
-     *         callback: string,
-     *         sitetype: string,
-     *         priority: int
-     *     }>
-     * } $data
+     * @param EventCache $data
      */
     protected static function writeCacheData(array $data): void
     {
@@ -620,6 +621,8 @@ class Manager implements QUI\Interfaces\Events, EventDispatcherInterface
      */
     protected function removePackageEventsByName(string $packageName): void
     {
+        $this->ListenerProvider?->removeXmlListeners($packageName);
+
         foreach ($this->Events->getList() as $event => $entries) {
             foreach ($entries as $entry) {
                 if ($entry['package'] !== $packageName) {
@@ -645,10 +648,7 @@ class Manager implements QUI\Interfaces\Events, EventDispatcherInterface
      */
     protected static function rebuildCache(): void
     {
-        $data = [
-            'events' => [],
-            'siteEvents' => []
-        ];
+        $data = self::EMPTY_CACHE;
 
         foreach (self::getEventXmlFiles() as $file => $packageName) {
             self::appendEventsFromXml($data, $file, $packageName);
@@ -752,73 +752,16 @@ class Manager implements QUI\Interfaces\Events, EventDispatcherInterface
         return $path;
     }
 
-    /**
-     * Append event definitions from an `events.xml` file.
-     *
-     * @param array{
-     *     events: array<int, array{
-     *         event: string,
-     *         callback: string,
-     *         package: string,
-     *         priority: int
-     *     }>,
-     *     siteEvents: array<int, array{
-     *         event: string,
-     *         callback: string,
-     *         sitetype: string,
-     *         priority: int
-     *     }>
-     * } $data
-     * @param string $file
-     * @param string $packageName
-     */
+    /** @param EventCache $data */
     protected static function appendEventsFromXml(array &$data, string $file, string $packageName): void
     {
-        try {
-            $Dom = new DOMDocument();
-            $Dom->load($file);
+        $definitions = EventsXml::read($file, $packageName, legacyDefaultPriority: 0);
 
-            foreach ($Dom->getElementsByTagName('event') as $Event) {
-                $on = trim($Event->getAttribute('on'));
-                $fire = trim($Event->getAttribute('fire'));
-
-                if ($on === '' || $fire === '') {
-                    continue;
-                }
-
-                $priority = (int)$Event->getAttribute('priority');
-
-                $data['events'][] = [
-                    'event' => $on,
-                    'callback' => $fire,
-                    'package' => $packageName,
-                    'priority' => $priority
-                ];
-            }
-        } catch (Throwable $Exception) {
-            QUI\System\Log::writeDebugException($Exception);
-        }
+        array_push($data['events'], ...$definitions['events']);
+        array_push($data['listeners'], ...$definitions['listeners']);
     }
 
-    /**
-     * Append site event definitions from a `site.xml` file.
-     *
-     * @param array{
-     *     events: array<int, array{
-     *         event: string,
-     *         callback: string,
-     *         package: string,
-     *         priority: int
-     *     }>,
-     *     siteEvents: array<int, array{
-     *         event: string,
-     *         callback: string,
-     *         sitetype: string,
-     *         priority: int
-     *     }>
-     * } $data
-     * @param string $file
-     */
+    /** @param EventCache $data */
     protected static function appendSiteEventsFromXml(array &$data, string $file): void
     {
         try {

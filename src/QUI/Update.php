@@ -528,7 +528,7 @@ class Update
     /**
      * Import / register quiqqer events
      *
-     * @param string $xml_file - path to an engine.xml
+     * @param string $xml_file - path to an events.xml
      * @param string $packageName - optional, Name of the package
      * @throws Exception
      */
@@ -540,32 +540,7 @@ class Update
 
         Log::addDebug('Read: ' . $xml_file);
 
-        $events = XML::getEventsFromXml($xml_file);
-        $Events = QUI::getEvents();
-
-        foreach ($events as $Event) {
-            /* @var $Event DOMElement */
-            if (!$Event->getAttribute('on')) {
-                continue;
-            }
-
-            if (!$Event->getAttribute('fire')) {
-                continue;
-            }
-
-            $priority = 10;
-
-            if ($Event->getAttribute('priority')) {
-                $priority = (int)$Event->getAttribute('priority');
-            }
-
-            $Events->addEvent(
-                $Event->getAttribute('on'),
-                $Event->getAttribute('fire'),
-                $priority,
-                $packageName
-            );
-        }
+        QUI::getEvents()->importEventsFromXml($xml_file, $packageName);
     }
 
     /**

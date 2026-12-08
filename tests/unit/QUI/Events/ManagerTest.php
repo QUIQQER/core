@@ -6,6 +6,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
 use QUI;
 use QUI\Config;
+use QUI\Update;
+use stdClass;
 
 #[RunTestsInSeparateProcesses]
 class ManagerTest extends TestCase
@@ -16,6 +18,8 @@ class ManagerTest extends TestCase
 
     protected ?Manager $originalGlobalEvents = null;
 
+    private ?string $eventsXml = null;
+
     public static function persistedNoArgsHandler(): string
     {
         return 'persisted';
@@ -24,6 +28,16 @@ class ManagerTest extends TestCase
     public static function persistedWithArgsHandler(string $value): string
     {
         return 'persisted:' . $value;
+    }
+
+    public static function firstTypedHandler(stdClass $Event): void
+    {
+        $Event->calls[] = 'first';
+    }
+
+    public static function secondTypedHandler(stdClass $Event): void
+    {
+        $Event->calls[] = 'second';
     }
 
     protected function setUp(): void
@@ -44,6 +58,10 @@ class ManagerTest extends TestCase
 
     protected function tearDown(): void
     {
+        if ($this->eventsXml !== null) {
+            unlink($this->eventsXml);
+        }
+
         if ($this->cacheBackup !== null) {
             file_put_contents($this->cacheFile, $this->cacheBackup);
         } elseif (file_exists($this->cacheFile)) {
@@ -288,8 +306,122 @@ class ManagerTest extends TestCase
 
         $data = $this->invokeProtectedStatic(Manager::class, 'readCacheData');
 
-        $this->assertSame(['events' => [], 'siteEvents' => []], $data);
+        $this->assertSame(['events' => [], 'siteEvents' => [], 'listeners' => []], $data);
     }
+
+    public function testSetupImportPersistsTypedXmlListenersAlongsideStringEvents(): void
+    {
+        $handler = self::class;
+        $xml = $this->writeEventsXml(<<<XML
+            <quiqqer><events>
+                <event on="onLegacy" fire="$handler::persistedNoArgsHandler"/>
+                <event listen="stdClass" fire="$handler::firstTypedHandler"/>
+                <event listen="stdClass" fire="$handler::secondTypedHandler" priority="0"/>
+            </events></quiqqer>
+            XML);
+
+        Update::importEvents($xml, 'pkg/example');
+
+        $Events = QUI::getEvents();
+        self::assertSame(['second', 'first'], $Events->dispatch(new stdClass())->calls);
+        self::assertSame([$handler . '::persistedNoArgsHandler' => 'persisted'], $Events->fireEvent('onLegacy'));
+
+        $data = require $this->cacheFile;
+        self::assertSame([10, 0], array_column($data['listeners'], 'priority'));
+
+        $ReloadedEvents = new Manager();
+        self::assertSame(['second', 'first'], $ReloadedEvents->dispatch(new stdClass())->calls);
+    }
+
+    public function testRepeatedXmlImportReplacesTheListenerAndItsPriority(): void
+    {
+        $handler = self::class;
+        $xml = $this->writeEventsXml(<<<XML
+            <events>
+                <event listen="stdClass" fire="$handler::firstTypedHandler" priority="-5"/>
+                <event listen="stdClass" fire="$handler::secondTypedHandler"/>
+            </events>
+            XML);
+
+        Update::importEvents($xml, 'pkg/example');
+        self::assertSame(['first', 'second'], QUI::getEvents()->dispatch(new stdClass())->calls);
+
+        file_put_contents($xml, str_replace('priority="-5"', 'priority="20"', file_get_contents($xml)));
+        Update::importEvents($xml, 'pkg/example');
+
+        self::assertSame(['second', 'first'], QUI::getEvents()->dispatch(new stdClass())->calls);
+        self::assertSame(['second', 'first'], (new Manager())->dispatch(new stdClass())->calls);
+    }
+
+    public function testCacheRebuildReaderHandlesTypedListenersAndRejectsAmbiguousSelectors(): void
+    {
+        $handler = self::class;
+        $xml = $this->writeEventsXml(<<<XML
+            <events>
+                <event listen="stdClass" on="onAmbiguous" fire="$handler::firstTypedHandler"/>
+                <event listen="" fire="$handler::firstTypedHandler"/>
+                <event listen="stdClass"/>
+                <event fire="$handler::firstTypedHandler"/>
+                <event listen="\\stdClass" fire="\\{$handler}::secondTypedHandler"/>
+                <event on="onLegacy" fire="$handler::persistedNoArgsHandler"/>
+            </events>
+            XML);
+        $data = ['events' => [], 'siteEvents' => [], 'listeners' => []];
+
+        $AppendEventsFromXml = new \ReflectionMethod(Manager::class, 'appendEventsFromXml');
+        $AppendEventsFromXml->invokeArgs(null, [&$data, $xml, 'pkg/example']);
+
+        self::assertSame(['onLegacy'], array_column($data['events'], 'event'));
+        self::assertSame([[
+            'event' => stdClass::class,
+            'callback' => $handler . '::secondTypedHandler',
+            'package' => 'pkg/example',
+            'priority' => 10
+        ]], $data['listeners']);
+    }
+
+    public function testPackageClearAndUninstallRemoveOnlyTheirXmlListeners(): void
+    {
+        $handler = self::class;
+        $xml = $this->writeEventsXml(
+            "<events><event listen=\"stdClass\" fire=\"$handler::firstTypedHandler\"/></events>"
+        );
+        Update::importEvents($xml, 'pkg/remove');
+
+        file_put_contents(
+            $xml,
+            "<events><event listen=\"stdClass\" fire=\"$handler::secondTypedHandler\"/></events>"
+        );
+        Update::importEvents($xml, 'pkg/keep');
+
+        $Events = QUI::getEvents();
+        $Events->addListener(stdClass::class, static function (stdClass $Event): void {
+            $Event->calls[] = 'runtime';
+        });
+        self::assertSame(['runtime', 'first', 'second'], $Events->dispatch(new stdClass())->calls);
+
+        Manager::clear('pkg/remove');
+        self::assertSame(['runtime', 'second'], $Events->dispatch(new stdClass())->calls);
+        self::assertSame(['second'], (new Manager())->dispatch(new stdClass())->calls);
+
+        $Package = $this->createMock(QUI\Package\Package::class);
+        $Package->method('getName')->willReturn('pkg/keep');
+        $Events->removePackageEvents($Package);
+
+        self::assertSame(['runtime'], $Events->dispatch(new stdClass())->calls);
+        self::assertFalse(isset((new Manager())->dispatch(new stdClass())->calls));
+    }
+
+    private function writeEventsXml(string $content): string
+    {
+        $file = tempnam(VAR_DIR, 'events.xml-');
+        self::assertNotFalse($file);
+        $this->eventsXml = $file;
+        file_put_contents($file, $content);
+
+        return $file;
+    }
+
     protected function invokeProtectedStatic(string $class, string $method, mixed ...$args): mixed
     {
         $ReflectionMethod = new \ReflectionMethod($class, $method);
