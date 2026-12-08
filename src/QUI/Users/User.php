@@ -1949,11 +1949,21 @@ class User implements QUIUserInterface
     public function getAvatar(): ?QUI\Projects\Media\Image
     {
         $result = QUI::getEvents()->fireEvent('userGetAvatar', [$this]);
+        $Image = null;
 
         foreach ($result as $Entry) {
             if ($Entry instanceof QUI\Projects\Media\Image) {
-                return $Entry;
+                $Image = $Entry;
+                break;
             }
+        }
+
+        $Event = new \QUI\Events\Users\UserGetAvatarEvent($this, $Image);
+        QUI::getEvents()->dispatch($Event);
+        $Image = $Event->getImage();
+
+        if ($Image !== null) {
+            return $Image;
         }
 
         $avatar = $this->getAttribute('avatar');

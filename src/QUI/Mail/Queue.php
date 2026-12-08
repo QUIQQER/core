@@ -542,12 +542,13 @@ class Queue
 
             return true;
         } catch (Exception $Exception) {
-            $retries = QUI::getEvents()->fireEvent('onMailQueueSendError', [$this, $PhpMailer, $Exception]);
+            $results = QUI::getEvents()->fireEvent('onMailQueueSendError', [$this, $PhpMailer, $Exception]);
+            $handled = array_filter($results) !== [];
+            $Event = new \QUI\Events\Mail\MailQueueSendErrorEvent($this, $PhpMailer, $Exception, $handled);
+            QUI::getEvents()->dispatch($Event);
 
-            foreach ($retries as $retry) {
-                if ($retry) {
-                    return true;
-                }
+            if ($Event->isHandled()) {
+                return true;
             }
 
             $message = $Exception->getMessage();

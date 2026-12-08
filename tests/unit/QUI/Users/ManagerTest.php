@@ -10,6 +10,8 @@ use PHPUnit\Framework\TestCase;
 use QUI;
 use QUI\Config;
 use QUI\Events\Manager as EventsManager;
+use QUI\Events\Users\UserGetBySessionEvent;
+use QUI\Events\Users\UserGetEvent;
 use QUI\Interfaces\Users\User;
 use QUI\Session as WebSession;
 use QUI\System\Console\Session;
@@ -18,6 +20,65 @@ use ReflectionProperty;
 
 class ManagerTest extends TestCase
 {
+    public function testTypedUserListenerCanReplaceTheLastLegacyUser(): void
+    {
+        $id = 2147483600;
+        $First = $this->createMock(User::class);
+        $Last = $this->createMock(User::class);
+        $Replacement = $this->createMock(User::class);
+        $Events = $this->createMock(EventsManager::class);
+        $Events->expects(self::once())->method('fireEvent')->with('userGet', [$id])
+            ->willReturn([false, $First, $Last]);
+        $Events->expects(self::once())->method('dispatch')->willReturnCallback(
+            static function (UserGetEvent $Event) use ($id, $Last, $Replacement): UserGetEvent {
+                self::assertSame($id, $Event->id);
+                self::assertSame($Last, $Event->getUser());
+                $Event->setUser($Replacement);
+
+                return $Event;
+            }
+        );
+
+        $OriginalEvents = QUI::$Events;
+        QUI::$Events = $Events;
+
+        try {
+            self::assertSame($Replacement, (new Manager())->get($id));
+        } finally {
+            QUI::$Events = $OriginalEvents;
+        }
+    }
+
+    public function testTypedSessionListenerCanResolveTheSessionUserWithoutRecursing(): void
+    {
+        $Users = new Manager();
+        $First = $this->createMock(User::class);
+        $Last = $this->createMock(User::class);
+        $Replacement = $this->createMock(User::class);
+        $Events = $this->createMock(EventsManager::class);
+        $Events->expects(self::once())->method('fireEvent')->with('userGetBySession')
+            ->willReturn([false, $First, $Last]);
+        $Events->expects(self::once())->method('dispatch')->willReturnCallback(
+            static function (UserGetBySessionEvent $Event) use ($Users, $Last, $Replacement): UserGetBySessionEvent {
+                self::assertSame($Last, $Event->getUser());
+                self::assertInstanceOf(Nobody::class, $Users->getUserBySession());
+                $Event->setUser($Replacement);
+
+                return $Event;
+            }
+        );
+
+        $OriginalEvents = QUI::$Events;
+        QUI::$Events = $Events;
+
+        try {
+            self::assertSame($Replacement, $Users->getUserBySession());
+            self::assertSame($Replacement, $Users->getUserBySession());
+        } finally {
+            QUI::$Events = $OriginalEvents;
+        }
+    }
+
     #[DataProvider('validUsernameProvider')]
     public function testCheckUsernameSignsAcceptsValidUsernames(string $username): void
     {

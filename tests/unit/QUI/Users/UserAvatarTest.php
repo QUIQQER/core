@@ -8,6 +8,7 @@ use Monolog\Logger as MonologLogger;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use QUI;
+use QUI\Events\Users\UserGetAvatarEvent;
 use QUI\Log\Logger;
 use QUI\Projects\Manager as ProjectManager;
 use QUI\Projects\Media;
@@ -148,6 +149,31 @@ class UserAvatarTest extends TestCase
 
         self::assertSame($Image, $User->getAvatar());
         self::assertSame([], $this->Handler->getRecords());
+    }
+
+    public function testTypedAvatarListenerCanReplaceTheFirstLegacyImage(): void
+    {
+        $First = $this->createMock(Image::class);
+        $Later = $this->createMock(Image::class);
+        $Replacement = $this->createMock(Image::class);
+        $User = $this->getMockBuilder(User::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['getAttribute'])
+            ->getMock();
+        $User->expects(self::never())->method('getAttribute');
+        QUI::$Events->expects(self::once())->method('fireEvent')
+            ->with('userGetAvatar', [$User])->willReturn([null, $First, $Later]);
+        QUI::$Events->expects(self::once())->method('dispatch')->willReturnCallback(
+            static function (UserGetAvatarEvent $Event) use ($User, $First, $Replacement): UserGetAvatarEvent {
+                self::assertSame($User, $Event->User);
+                self::assertSame($First, $Event->getImage());
+                $Event->setImage($Replacement);
+
+                return $Event;
+            }
+        );
+
+        self::assertSame($Replacement, $User->getAvatar());
     }
 
     private function imageUrl(string $state, int $id): string
