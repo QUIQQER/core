@@ -13,7 +13,7 @@
             <pt><![CDATA[Nova palavra-passe]]></pt>
         </locale>
         <locale name="user.panel.password.repeat">
-            <pt><![CDATA[Repetir palavra-passe]]></pt>
+            <pt><![CDATA[Repetir a nova palavra-passe]]></pt>
         </locale>
         <locale name="user.panel.password.show">
             <pt><![CDATA[Mostrar palavras-passe]]></pt>
@@ -21,8 +21,14 @@
         <locale name="user.panel.password.old">
             <pt><![CDATA[Palavra-passe atual]]></pt>
         </locale>
+        <locale name="quiqqer.auth.login.show_password">
+            <pt><![CDATA[Mostrar palavra-passe]]></pt>
+        </locale>
+        <locale name="user.panel.password.intro">
+            <pt><![CDATA[Introduza a sua palavra-passe atual e a nova.]]></pt>
+        </locale>
         <locale name="message.set.new.password">
-            <pt><![CDATA[Tem de alterar a sua palavra-passe. Introduza uma nova palavra-passe.]]></pt>
+            <pt><![CDATA[Altere a sua palavra-passe para continuar.]]></pt>
         </locale>
         <locale name="exception.user.oldPassword.is.wrong">
             <pt><![CDATA[A palavra-passe anterior não está correta.]]></pt>
@@ -435,10 +441,6 @@
         </locale>
     </groups>
     <groups name="quiqqer/core" datatype="php">
-
-        <locale name="quiqqer.auth.login.show_password">
-            <pt><![CDATA[Mostrar palavra-passe]]></pt>
-        </locale>
 
         <locale name="message.ajax.user.setAndSendPassword.no_mail_sent">
             <pt><![CDATA[A palavra-passe do utilizador [user] foi redefinida, mas não foi possível enviá-la por e-mail porque não existe um endereço de e-mail nos dados do utilizador.]]></pt>

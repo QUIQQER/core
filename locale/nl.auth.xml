@@ -12,7 +12,7 @@
             <nl><![CDATA[Nieuw wachtwoord]]></nl>
         </locale>
         <locale name="user.panel.password.repeat">
-            <nl><![CDATA[Wachtwoord herhalen]]></nl>
+            <nl><![CDATA[Nieuw wachtwoord herhalen]]></nl>
         </locale>
         <locale name="user.panel.password.show">
             <nl><![CDATA[Wachtwoorden tonen]]></nl>
@@ -20,8 +20,14 @@
         <locale name="user.panel.password.old">
             <nl><![CDATA[Huidig wachtwoord]]></nl>
         </locale>
+        <locale name="quiqqer.auth.login.show_password">
+            <nl><![CDATA[Wachtwoord tonen]]></nl>
+        </locale>
+        <locale name="user.panel.password.intro">
+            <nl><![CDATA[Voer uw huidige en uw nieuwe wachtwoord in.]]></nl>
+        </locale>
         <locale name="message.set.new.password">
-            <nl><![CDATA[U moet uw wachtwoord wijzigen. Geef een nieuw wachtwoord op.]]></nl>
+            <nl><![CDATA[Wijzig uw wachtwoord om door te gaan.]]></nl>
         </locale>
         <locale name="exception.user.oldPassword.is.wrong">
             <nl><![CDATA[Het huidige wachtwoord is onjuist.]]></nl>
@@ -465,10 +471,6 @@
         </locale>
     </groups>
     <groups name="quiqqer/core" datatype="php">
-
-        <locale name="quiqqer.auth.login.show_password">
-            <nl><![CDATA[Wachtwoord tonen]]></nl>
-        </locale>
 
         <locale name="message.ajax.user.setAndSendPassword.no_mail_sent">
             <nl><![CDATA[

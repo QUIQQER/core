@@ -1,16 +1,27 @@
+.qui-controls-user-password-quiWindow {
+    --qui-window-simpleWindow-closeButton-gap: 0.75rem;
+}
+
+.qui-controls-user-password-quiWindow .qui-window-simpleWindow-content {
+    height: auto;
+}
+
 .qui-controls-user-password-window {
-    box-sizing: border-box;
-    padding: 2rem 1.5rem 0.5rem;
-    max-width: 400px;
-    margin-inline: auto;
+    padding: var(--_login-padding) var(--_login-padding) 0.5rem;
 }
 
-.qui-controls-user-password-window-header h1 {
-    font-size: 1.5rem;
-    line-height: 1.2;
-    margin-bottom: 1.25rem;
+.qui-controls-user-password-window [role="alert"]:not([hidden]) {
+    margin-bottom: 1rem;
 }
 
-.qui-controls-user-password-quiWindow input[name="show"] {
-    vertical-align: middle;
+.qui-controls-user-password-quiWindow .qui-window-simpleWindow__buttons {
+    flex: none;
+    flex-direction: column;
+    padding: 1rem var(--_login-padding) var(--_login-padding);
+    background: var(--_login-surface);
+}
+
+.qui-controls-user-password-quiWindow .btn-primary {
+    --padding-block: 0.875em;
+    font-weight: 600;
 }

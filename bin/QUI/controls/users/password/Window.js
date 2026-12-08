@@ -8,10 +8,12 @@ define('controls/users/password/Window', [
     'qui/controls/windows/SimpleConfirmWindow',
     'controls/users/password/Password',
     'Locale',
+    'controls/users/LoginWindowHeader',
 
+    'css!controls/users/LoginWindow.css',
     'css!controls/users/password/Window.css'
 
-], function (QUI, SimpleConfirmWindow, Password, QUILocale) {
+], function (QUI, SimpleConfirmWindow, Password, QUILocale, createHeader) {
     "use strict";
 
     return new Class({
@@ -19,7 +21,6 @@ define('controls/users/password/Window', [
         Type: 'controls/users/password/Password',
 
         Binds: [
-            '$onOpen',
             'create'
         ],
 
@@ -27,21 +28,26 @@ define('controls/users/password/Window', [
             'class': 'qui-controls-user-password-quiWindow',
             icon: 'fa fa-key',
             title: QUILocale.get('quiqqer/core', 'menu.profile.userPassword.text'),
-            maxHeight: 600,
-            maxWidth: 500,
+            maxHeight: false,
+            maxWidth: 480,
+            resizable: false,
+            autoresize: true,
             uid: false,
             autoclose: false,
             message: false,
             mustChange: false,
             showCloseButton: true,
+            closeButtonText: QUILocale.get('quiqqer/core', 'close'),
             buttonSubmit: {
-                text: QUILocale.get('quiqqer/core', 'accept'),
-                icon: 'fa fa-check',
-                'class': 'btn btn-success'
+                text: QUILocale.get('quiqqer/core', 'menu.profile.userPassword.text'),
+                icon: false,
+                order: 1,
+                'class': 'btn btn-primary'
             },
             buttonCancel: {
                 text: QUILocale.get('quiqqer/core', 'cancel'),
                 icon: false,
+                order: 2,
                 'class': 'btn btn-link-body'
             }
         },
@@ -78,109 +84,129 @@ define('controls/users/password/Window', [
                 this.setAttribute('uid', USER.id);
             }
 
-            this.$Password = null;
-            this.$Message = null;
+            const backdrop = this.Background.getElm();
+            backdrop.classList.add('quiqqer-loginWindow-backdrop');
+            backdrop.style.removeProperty('background-color');
+            this.Background.setAttribute('opacity', 1);
 
+            this.$saving = false;
             this.addEvents({
-                onOpen: this.$onOpen
+                onOpenBegin: () => this.$createPasswordForm(),
+                onOpen: () => this.$Password?.getElm().elements.oldPassword.focus(),
+                onCloseBegin: () => this.$disposePasswordForm(),
+                onDestroy: () => this.$disposePasswordForm()
             });
         },
 
         create: function () {
-            const Elm = this.parent();
-
-            if (this.getAttribute('showCloseButton') === false) {
-                const CloseButton = Elm.querySelector('.qui-window-simpleWindow__closeBtn');
-
-                if (CloseButton && CloseButton.parentNode) {
-                    CloseButton.parentNode.removeChild(CloseButton);
-                }
+            if (this.$Elm) {
+                return this.$Elm;
             }
 
-            return Elm;
+            const dialog = this.parent();
+            const content = this.getContent();
+            if (!this.getAttribute('showCloseButton')) {
+                dialog.querySelector(':scope > button[name="close"]')?.remove();
+            }
+
+            const introKey = this.getAttribute('mustChange') ? 'message.set.new.password' : 'user.panel.password.intro';
+            const description = this.getAttribute('message') || QUILocale.get('quiqqer/core', introKey);
+            const {Header, Heading, Intro} = createHeader(this.getId(), this.getAttribute('title'), description);
+            Header.classList.add('qui-controls-user-password-window-header');
+            dialog.setAttribute('aria-labelledby', Heading.id);
+            dialog.setAttribute('aria-describedby', Intro.id);
+            content.append(Header);
+
+            const body = document.createElement('div');
+            body.className = 'qui-controls-user-password-window';
+            content.append(body);
+
+            this.$Message = document.createElement('div');
+            this.$Message.className = 'q-message q-message-error';
+            this.$Message.setAttribute('role', 'alert');
+            this.$Message.hidden = true;
+            body.append(this.$Message);
+
+            dialog.addEventListener('keydown', event => {
+                if (event.key === 'Escape') {
+                    event.stopPropagation();
+                    this.cancel();
+                }
+            });
+            return dialog;
         },
 
-        /**
-         * event : on open
-         */
-        $onOpen: function (Win) {
-            const Content = Win.getContent();
-            const initialMessage = this.getAttribute('message');
-
-            Content.set('html', '<div class="qui-controls-user-password-window"></div>');
-            const Wrapper = Content.querySelector('.qui-controls-user-password-window');
-            this.$Message = null;
-
-            if (this.getAttribute('title')) {
-                new Element('div', {
-                    'class': 'qui-controls-user-password-window-header',
-                    html: '<h1>' + this.getAttribute('title') + '</h1>'
-                }).inject(Wrapper);
-            }
-
-            this.$Message = new Element('div', {
-                'class': 'q-message q-message-info',
-                html: initialMessage || ''
-            }).inject(Wrapper);
-
-            if (!initialMessage) {
-                this.$Message.setStyle('display', 'none');
+        $createPasswordForm: function () {
+            if (this.$Password) {
+                return;
             }
 
             this.$Password = new Password({
                 uid: this.getAttribute('uid'),
-                mustChange: false,
-                events: {
-                    onSaveBegin: function () {
-                        Win.Loader.show();
-                    },
-                    onSave: function () {
-                        Win.Loader.hide();
-                    }
+                events: {onSubmit: () => this.submit()}
+            });
+
+            // Control.inject() schedules a load that can recreate the form after an immediate close.
+            const form = this.$Password.getElm();
+            form.dataset.quiid = this.$Password.getId();
+            this.$Message.parentElement.append(form);
+            const submit = this.$Buttons.querySelector('button[name="submit"]');
+            if (submit) {
+                submit.type = 'submit';
+                submit.setAttribute('form', form.id);
+            }
+        },
+
+        $disposePasswordForm: function () {
+            if (this.$Password) {
+                this.$Password.getElm().reset();
+                this.$Password.destroy();
+                this.$Password = null;
+                if (this.$saving) {
+                    this.$saving = false;
+                    this.Loader.hide();
                 }
-            }).inject(Wrapper);
-
-            if (this.getAttribute('mustChange')) {
-                this.Background.getElm().removeEvents('click');
             }
         },
 
-        /**
-         * Submit the new password
-         */
-        submit: function () {
-            const self = this;
+        getOpeningHeight: function () {
+            const preferred = this.parent();
+            if (this.getAttribute('mobileMode') === 'fullScreen') {
+                return preferred;
+            }
+            const height = Math.ceil(
+                this.getContent().getBoundingClientRect().height + this.$Buttons.getBoundingClientRect().height
+            );
+            return Math.min(preferred, height, Math.max(QUI.getWindowSize().y - 24, 0));
+        },
 
+        submit: function (event) {
+            // The confirm window also invokes this handler directly on button clicks.
+            event?.preventDefault();
+            const password = this.$Password;
+            if (!password || this.$saving || !password.getElm().reportValidity()) {
+                return;
+            }
+
+            this.$saving = true;
             this.Loader.show();
-            this.$Password.save().then(function () {
-                self.$setMessage(false);
-                this.close();
-                this.fireEvent('success', [this]);
-            }.bind(this)).catch(function (e) {
-                this.Loader.hide();
-                this.fireEvent('error', [this]);
-                self.$setMessage(e.getMessage(), 'error');
-
-            }.bind(this));
-        },
-
-        $setMessage: function (message, type) {
-            if (!this.$Message) {
-                return;
-            }
-
-            this.$Message.removeClass('q-message-info');
-            this.$Message.removeClass('q-message-error');
-
-            if (!message) {
-                this.$Message.set('html', '');
-                this.$Message.setStyle('display', 'none');
-                return;
-            }
-
-            this.$Message.set('html', message);
-            this.$Message.addClass(type === 'error' ? 'q-message-error' : 'q-message-info');
-            this.$Message.setStyle('display', null);
+            password.save().then(() => {
+                if (this.$Password === password) {
+                    this.close();
+                    this.fireEvent('success', [this]);
+                }
+            }).catch(error => {
+                if (this.$Password === password) {
+                    this.$Message.textContent = error.getMessage();
+                    this.$Message.hidden = false;
+                    this.fireEvent('error', [this]);
+                }
+            }).finally(() => {
+                if (this.$Password === password) {
+                    this.$saving = false;
+                    this.Loader.hide();
+                }
+            });
         },
 
         cancel: function () {

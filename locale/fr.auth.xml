@@ -13,7 +13,7 @@
             <fr><![CDATA[Nouveau mot de passe]]></fr>
         </locale>
         <locale name="user.panel.password.repeat">
-            <fr><![CDATA[Répéter le mot de passe]]></fr>
+            <fr><![CDATA[Confirmer le nouveau mot de passe]]></fr>
         </locale>
         <locale name="user.panel.password.show">
             <fr><![CDATA[Afficher les mots de passe]]></fr>
@@ -21,8 +21,14 @@
         <locale name="user.panel.password.old">
             <fr><![CDATA[Mot de passe actuel]]></fr>
         </locale>
+        <locale name="quiqqer.auth.login.show_password">
+            <fr><![CDATA[Afficher le mot de passe]]></fr>
+        </locale>
+        <locale name="user.panel.password.intro">
+            <fr><![CDATA[Saisissez votre mot de passe actuel et votre nouveau mot de passe.]]></fr>
+        </locale>
         <locale name="message.set.new.password">
-            <fr><![CDATA[Vous devez changer votre mot de passe. Veuillez saisir un nouveau mot de passe.]]></fr>
+            <fr><![CDATA[Modifiez votre mot de passe pour continuer.]]></fr>
         </locale>
         <locale name="exception.user.oldPassword.is.wrong">
             <fr><![CDATA[L’ancien mot de passe est incorrect.]]></fr>
@@ -435,10 +441,6 @@
         </locale>
     </groups>
     <groups name="quiqqer/core" datatype="php">
-
-        <locale name="quiqqer.auth.login.show_password">
-            <fr><![CDATA[Afficher le mot de passe]]></fr>
-        </locale>
 
         <locale name="message.ajax.user.setAndSendPassword.no_mail_sent">
             <fr><![CDATA[Le mot de passe de l’utilisateur [user] a été réinitialisé, mais n’a pas pu être envoyé par e-mail, car aucune adresse e-mail n’est enregistrée dans ses données.]]></fr>

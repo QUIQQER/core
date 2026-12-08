@@ -1,4 +1,4 @@
-.qui-window-popup.quiqqer-loginWindow {
+.qui-window-popup:is(.quiqqer-loginWindow, .qui-controls-user-password-quiWindow) {
     --_login-padding: var(--quiqqer-core-login-window-padding, 2.5rem);
     --_login-gap: var(--quiqqer-core-login-window-gap, 0.75rem);
     --_login-muted: var(--quiqqer-core-login-window-muted, var(--qui-colors-gray-700));
@@ -17,7 +17,7 @@
     line-height: 1.5;
 }
 
-.qui-window-popup.quiqqer-loginWindow:focus {
+.qui-window-popup:is(.quiqqer-loginWindow, .qui-controls-user-password-quiWindow):focus {
     box-shadow: var(--_login-shadow);
 }
 
@@ -75,9 +75,9 @@
 
 .quiqqer-loginWindow-logo {
     display: block;
-    max-width: min(100%, 13rem);
-    max-height: var(--_login-logo-height);
-    object-fit: contain;
+    width: min(100%, 13rem);
+    height: var(--_login-logo-height);
+    object-fit: scale-down;
     margin-bottom: 0.75rem;
 }
 
@@ -94,6 +94,11 @@
     min-height: 0;
     overflow-y: hidden;
     padding: var(--_login-padding);
+}
+
+.quiqqer-loginWindow-body[aria-busy="true"] > .quiqqer-login {
+    /* Reserve space for the two password-login fields and their actions. */
+    min-block-size: 20rem;
 }
 
 .quiqqer-loginWindow-body--ready {
@@ -131,7 +136,7 @@
 }
 
 @media (max-width: 480px) {
-    .qui-window-popup.quiqqer-loginWindow {
+    .qui-window-popup:is(.quiqqer-loginWindow, .qui-controls-user-password-quiWindow) {
         --_login-padding: 1.5rem;
         --_login-radius: var(--quiqqer-core-login-window-radius, 1.25rem);
     }

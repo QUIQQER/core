@@ -17,16 +17,22 @@
             <de><![CDATA[Neues Passwort]]></de>
         </locale>
         <locale name="user.panel.password.repeat">
-            <de><![CDATA[Passwort wiederholen]]></de>
+            <de><![CDATA[Neues Passwort wiederholen]]></de>
         </locale>
         <locale name="user.panel.password.show">
             <de><![CDATA[Passwörter anzeigen]]></de>
         </locale>
         <locale name="user.panel.password.old">
-            <de><![CDATA[Aktuelles Password]]></de>
+            <de><![CDATA[Aktuelles Passwort]]></de>
+        </locale>
+        <locale name="quiqqer.auth.login.show_password">
+            <de><![CDATA[Passwort anzeigen]]></de>
+        </locale>
+        <locale name="user.panel.password.intro">
+            <de><![CDATA[Gib dein aktuelles und dein neues Passwort ein.]]></de>
         </locale>
         <locale name="message.set.new.password">
-            <de><![CDATA[Du musst dein Passwort ändern. Bitte gebe ein neues Passwort ein.]]></de>
+            <de><![CDATA[Ändere dein Passwort, um fortzufahren.]]></de>
         </locale>
         <locale name="exception.user.oldPassword.is.wrong">
             <de><![CDATA[Das alte Passwort ist nicht korrekt.]]></de>
@@ -522,10 +528,6 @@
         </locale>
     </groups>
     <groups name="quiqqer/core" datatype="php">
-
-        <locale name="quiqqer.auth.login.show_password">
-            <de><![CDATA[Passwort anzeigen]]></de>
-        </locale>
 
         <locale name="message.ajax.user.setAndSendPassword.no_mail_sent">
             <de>

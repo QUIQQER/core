@@ -13,7 +13,7 @@
             <es><![CDATA[Nueva contraseña]]></es>
         </locale>
         <locale name="user.panel.password.repeat">
-            <es><![CDATA[Repetir contraseña]]></es>
+            <es><![CDATA[Repetir la nueva contraseña]]></es>
         </locale>
         <locale name="user.panel.password.show">
             <es><![CDATA[Mostrar contraseñas]]></es>
@@ -21,8 +21,14 @@
         <locale name="user.panel.password.old">
             <es><![CDATA[Contraseña actual]]></es>
         </locale>
+        <locale name="quiqqer.auth.login.show_password">
+            <es><![CDATA[Mostrar contraseña]]></es>
+        </locale>
+        <locale name="user.panel.password.intro">
+            <es><![CDATA[Introduce tu contraseña actual y la nueva.]]></es>
+        </locale>
         <locale name="message.set.new.password">
-            <es><![CDATA[Debes cambiar tu contraseña. Introduce una nueva contraseña.]]></es>
+            <es><![CDATA[Cambia tu contraseña para continuar.]]></es>
         </locale>
         <locale name="exception.user.oldPassword.is.wrong">
             <es><![CDATA[La contraseña anterior no es correcta.]]></es>
@@ -435,10 +441,6 @@
         </locale>
     </groups>
     <groups name="quiqqer/core" datatype="php">
-
-        <locale name="quiqqer.auth.login.show_password">
-            <es><![CDATA[Mostrar contraseña]]></es>
-        </locale>
 
         <locale name="message.ajax.user.setAndSendPassword.no_mail_sent">
             <es><![CDATA[La contraseña del usuario [user] se ha restablecido, pero no se ha podido enviar por correo electrónico porque no hay ninguna dirección de correo registrada en sus datos.]]></es>
