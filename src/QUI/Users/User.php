@@ -2040,6 +2040,7 @@ class User implements QUIUserInterface
             'userChangePasswordBefore',
             [$this, $newPassword, $oldPassword]
         );
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserChangePasswordBeforeEvent($this->getUUID()));
 
         $this->updatePassword($newPassword);
 
@@ -2047,6 +2048,7 @@ class User implements QUIUserInterface
             'userChangePassword',
             [$this, $newPassword, $oldPassword]
         );
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserChangePasswordEvent($this->getUUID()));
     }
 
     /**
@@ -2219,6 +2221,10 @@ class User implements QUIUserInterface
         }
 
         QUI::getEvents()->fireEvent('userActivateBegin', [$this, $code, $PermissionUser]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserActivateBeginEvent(
+            $this->getUUID(),
+            $PermissionUser?->getUUID()
+        ));
 
 
         // benutzer ist schon aktiv, aktivierung kann nicht durchgeführt werden
