@@ -172,6 +172,8 @@ When PHPUnit cannot resolve optional package dependencies, MCP classes, external
 ## Coding Standards
 
 - Use PSR-12 for PHP.
+- Use PSR-14 for every PHP event in new modules and for new event integrations in existing modules. Follow
+  [PHP Events With PSR-14](./quiqqer_extension_points.md#php-events-with-psr-14) for dispatch and registration.
 - Use package-local PHPCS and PHPStan when available.
 - Use JSHint when a package provides JavaScript linting.
 - Keep imports organized and names consistent with the package namespace.

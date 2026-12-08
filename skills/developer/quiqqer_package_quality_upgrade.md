@@ -36,6 +36,7 @@ Inspect at least:
 - `database.xml`
 - `locale.xml`, referenced language files, locale groups, and translation coverage
 - active legacy database calls
+- PHP event publishers and listeners, including `events.xml` and calls to `fireEvent()` and `addEvent()`
 - native external-command execution and existing Symfony Process usage
 - readability of production code, tests, fixtures, and examples
 
@@ -461,3 +462,13 @@ Prefer separate Conventional Commits for:
 
 Commit or push only when the developer requests it. Report commits when present, PHPStan level, test count/assertions,
 skipped tests, CI-only stubs, DBAL/schema changes, and any remaining risks.
+
+### PHP Event Quality Check
+
+Apply the [PSR-14 rules](./quiqqer_extension_points.md#php-events-with-psr-14) to every PHP event in a new module and to
+new event integrations in existing modules. Review event classes, `dispatch()`, `addListener()`, and `events.xml`
+registrations. Use `fireEvent()`, `addEvent()`, and `<event on="…">` only for existing compatibility contracts.
+
+When an event migration is in scope, verify that the module's Composer minimum provides the event classes, validate
+changed `events.xml` declarations, and test that each listener runs once through the normal entry point. Preserve
+existing legacy contracts for callers that still use them.
