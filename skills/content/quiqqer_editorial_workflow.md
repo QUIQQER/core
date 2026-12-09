@@ -8,13 +8,15 @@ category: content
 
 Identify the page type, project language and part of the page the editor wants to change. Read existing content
 before editing it. Look up the relevant instructions in the [public QUIQQER skill catalog](https://www.quiqqer.com/skills).
-Check the installed packages, active template and available settings on the target site before applying them.
-Its authenticated MCP can also provide project-specific skills or instructions matching the installed version.
+The target site's authenticated MCP can also provide project-specific skills or instructions matching the installed version.
 
-If you are unsure which QUIQQER feature can deliver the requested result, describe it in the editor's terms
-and search the [public MCP catalog](https://www.quiqqer.com/mcp) with `quiqqer_capability_search` and
-`view: "available"`. Try an English term for the feature if needed. Before using a match, check that the
-provider package and the feature are available on the target site.
+For text-only edits, work directly on the content. For a feature request, follow these steps in order:
+
+1. Inspect the active template, installed packages and their relevant settings on the target site. Use an existing
+   feature when it fits. For example, check the template settings for a light/dark mode switch.
+2. If the site offers no suitable feature, search the [public MCP catalog](https://www.quiqqer.com/mcp) with
+   `quiqqer_capability_search` and `view: "available"`. If a match requires a package or update, tell the editor.
+3. Consider a custom implementation only if neither the target site nor the catalog offers a suitable option.
 
 - With `quiqqer/bricks`, pages, news articles and blog posts can embed a brick directly between paragraphs.
   Use `quiqqer_bricks_create_and_edit_blocks` to select or create the brick, then insert its reference at the
@@ -34,11 +36,9 @@ provider package and the feature are available on the target site.
   Compare the intended display size with the source dimensions (available for QUIQQER images via
   `quiqqer_media_get` when recorded). If the benefit is unclear, ask once which images should open larger.
   If a click already leads somewhere else, clarify whether to replace that link before changing its behavior.
-- When enlargement is appropriate, look up `media.image-zoom` in the public QUIQQER capability catalog
-  (`quiqqer_capability_search`, `view: "available"`). Check the provider on the **target installation**,
-  for example with `quiqqer_system_info_get`. If installed, apply the capability's instructions or the
-  brick's matching image setting. If the provider is missing, name the package needed and leave the image
-  unchanged. If installation status is unknown, clarify it before applying zoom.
+- When enlargement is appropriate, follow the feature checks above. Use the site's existing zoom support or
+  the brick's matching image setting. If the site lacks zoom, search for `media.image-zoom` and tell the editor
+  which package is needed. If installation status is unknown, clarify it before applying zoom.
 
 Preserve the preview, alt text and caption. Read back the saved change. When a preview is available,
 confirm that clicking the image opens the intended larger version.
