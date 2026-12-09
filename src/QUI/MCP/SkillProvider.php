@@ -19,6 +19,10 @@ class SkillProvider implements SkillProviderInterface
         $root = dirname(__DIR__, 3);
 
         $repository->addFromMarkdownFile(
+            $root . '/skills/content/quiqqer_editorial_workflow.md'
+        );
+
+        $repository->addFromMarkdownFile(
             $root . '/skills/developer/quiqqer_developer_workflow.md'
         );
 

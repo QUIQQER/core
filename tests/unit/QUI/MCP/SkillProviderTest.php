@@ -54,6 +54,7 @@ class SkillProviderTest extends TestCase
     private function registeredSkillFiles(): array
     {
         $names = [
+            'quiqqer_editorial_workflow',
             'quiqqer_developer_workflow',
             'quiqqer_extension_points',
             'quiqqer_package_quality_upgrade',
@@ -87,7 +88,8 @@ class SkillProviderTest extends TestCase
             self::assertArrayNotHasKey($name, $skills, 'Each skill must be registered only once.');
             self::assertMatchesRegularExpression('/^name: ' . preg_quote($name, '/') . '$/m', $parts[1]);
             self::assertMatchesRegularExpression('/^description: \S[^\r\n]*$/m', $parts[1]);
-            self::assertMatchesRegularExpression('/^category: developer$/m', $parts[1]);
+            $category = $name === 'quiqqer_editorial_workflow' ? 'content' : 'developer';
+            self::assertMatchesRegularExpression('/^category: ' . $category . '$/m', $parts[1]);
             self::assertNotSame('', trim($parts[2]));
             $skills[$name] = ['metadata' => $parts[1], 'content' => $parts[2]];
         }
