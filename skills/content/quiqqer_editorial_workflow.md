@@ -11,6 +11,11 @@ before editing it. Look up the relevant instructions in the [public QUIQQER skil
 Check the installed packages, active template and available settings on the target site before applying them.
 Its authenticated MCP can also provide project-specific skills or instructions matching the installed version.
 
+If you are unsure which QUIQQER feature can deliver the requested result, describe it in the editor's terms
+and search the [public MCP catalog](https://www.quiqqer.com/mcp) with `quiqqer_capability_search` and
+`view: "available"`. Try an English term for the feature if needed. Before using a match, check that the
+provider package and the feature are available on the target site.
+
 - With `quiqqer/bricks`, pages, news articles and blog posts can embed a brick directly between paragraphs.
   Use `quiqqer_bricks_create_and_edit_blocks` to select or create the brick, then insert its reference at the
   intended position in the body. For example, `{{brick id=42}}` renders brick 42. Use the actual ID from the
