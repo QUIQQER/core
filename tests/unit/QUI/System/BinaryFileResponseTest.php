@@ -62,8 +62,19 @@ class BinaryFileResponseTest extends TestCase
         ]);
         $Response = $this->response()->prepare($Request);
 
+        // Symfony versions differ in whether they percent-encode the X-Sendfile path.
+        $encodedPath = rawurlencode($this->file);
+        $encodedPath = strtr($encodedPath, [
+            '%2F' => '/',
+            '%5C' => '\\'
+        ]);
+        $expectedPaths = [
+            $this->file,
+            $encodedPath
+        ];
+
         self::assertSame(200, $Response->getStatusCode());
-        self::assertSame($this->file, $Response->headers->get('X-Sendfile'));
+        self::assertContains($Response->headers->get('X-Sendfile'), $expectedPaths);
         self::assertSame('10', $Response->headers->get('Content-Length'));
         self::assertSame('application/octet-stream', $Response->headers->get('Content-Type'));
         self::assertSame('', $this->body($Response));
