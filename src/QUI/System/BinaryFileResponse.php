@@ -30,7 +30,13 @@ class BinaryFileResponse extends SymfonyBinaryFileResponse
             && ($Request->isMethod('GET') || $Request->isMethod('HEAD'))
         ) {
             if ($type === 'X-Sendfile') {
-                $Request->headers->set('X-Sendfile-Type', $type);
+                $path = $this->file->getRealPath();
+
+                // Apache can read the header literally or URL-decode it, depending on its configuration.
+                // Delegate only if percent-encoding the path would leave it unchanged.
+                if ($path !== false && preg_match('#[^A-Za-z0-9._~/\\\\-]#', $path) === 0) {
+                    $Request->headers->set('X-Sendfile-Type', $type);
+                }
             } elseif ($type === 'X-Accel-Redirect') {
                 $mapping = $this->getAccelMapping($Request);
 

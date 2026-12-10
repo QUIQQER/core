@@ -17,12 +17,21 @@ class BinaryFileResponseTest extends TestCase
 
     private string $file;
 
+    private string $quotedDirectory;
+
+    private string $fileWithSpecialCharacters;
+
     protected function setUp(): void
     {
-        $this->directory = sys_get_temp_dir() . '/quiqqer-sendfile-' . bin2hex(random_bytes(8)) . ' "quoted"/';
+        $this->directory = sys_get_temp_dir() . '/quiqqer-sendfile-' . bin2hex(random_bytes(8)) . '/';
         mkdir($this->directory, 0700);
-        $this->file = $this->directory . 'test ü #%.txt';
+        $this->file = $this->directory . 'test.txt';
         file_put_contents($this->file, '0123456789');
+
+        $this->quotedDirectory = $this->directory . '"quoted"/';
+        mkdir($this->quotedDirectory, 0700);
+        $this->fileWithSpecialCharacters = $this->quotedDirectory . 'test ü #%.txt';
+        file_put_contents($this->fileWithSpecialCharacters, '0123456789');
     }
 
     protected function tearDown(): void
@@ -31,6 +40,8 @@ class BinaryFileResponseTest extends TestCase
             unlink($this->file);
         }
 
+        unlink($this->fileWithSpecialCharacters);
+        rmdir($this->quotedDirectory);
         rmdir($this->directory);
     }
 
@@ -62,22 +73,38 @@ class BinaryFileResponseTest extends TestCase
         ]);
         $Response = $this->response()->prepare($Request);
 
-        // Symfony versions differ in whether they percent-encode the X-Sendfile path.
-        $encodedPath = rawurlencode($this->file);
-        $encodedPath = strtr($encodedPath, [
-            '%2F' => '/',
-            '%5C' => '\\'
-        ]);
-        $expectedPaths = [
-            $this->file,
-            $encodedPath
-        ];
-
         self::assertSame(200, $Response->getStatusCode());
-        self::assertContains($Response->headers->get('X-Sendfile'), $expectedPaths);
+        self::assertSame(realpath($this->file), $Response->headers->get('X-Sendfile'));
         self::assertSame('10', $Response->headers->get('Content-Length'));
         self::assertSame('application/octet-stream', $Response->headers->get('Content-Type'));
         self::assertSame('', $this->body($Response));
+    }
+
+    /** @param array<string, string> $headers */
+    #[DataProvider('sendfileFallbackRequests')]
+    public function testSendfileStreamsPathsThatNeedEncoding(
+        string $method,
+        array $headers,
+        int $status,
+        string $body,
+        ?string $contentRange
+    ): void {
+        $server = ['QUIQQER_SENDFILE_TYPE' => 'X-Sendfile'] + $headers;
+        $Request = Request::create('/file', $method, [], [], [], $server);
+        $Response = $this->response($this->fileWithSpecialCharacters)->prepare($Request);
+
+        self::assertSame($status, $Response->getStatusCode());
+        self::assertFalse($Response->headers->has('X-Sendfile'));
+        self::assertSame($contentRange, $Response->headers->get('Content-Range'));
+        self::assertSame($body, $this->body($Response));
+    }
+
+    /** @return iterable<string, array{string, array<string, string>, int, string, ?string}> */
+    public static function sendfileFallbackRequests(): iterable
+    {
+        yield 'GET' => ['GET', [], 200, '0123456789', null];
+        yield 'HEAD' => ['HEAD', [], 200, '', null];
+        yield 'range GET' => ['GET', ['HTTP_RANGE' => 'bytes=2-5'], 206, '2345', 'bytes 2-5/10'];
     }
 
     /** @return iterable<string, array{string}> */
@@ -91,15 +118,15 @@ class BinaryFileResponseTest extends TestCase
     {
         $Request = Request::create('/file', 'GET', [], [], [], [
             'QUIQQER_SENDFILE_TYPE' => 'X-Accel-Redirect',
-            'QUIQQER_ACCEL_MAPPING' => '/unrelated/=/other/, ' . $this->directory . '=/private/',
+            'QUIQQER_ACCEL_MAPPING' => '/unrelated/=/other/, ' . $this->quotedDirectory . '=/private/',
             'HTTP_X_ACCEL_MAPPING' => '/=/attacker/',
             'HTTP_RANGE' => 'bytes=2-5'
         ]);
-        $Response = $this->response()->prepare($Request);
+        $Response = $this->response($this->fileWithSpecialCharacters)->prepare($Request);
 
         self::assertSame(200, $Response->getStatusCode());
         self::assertSame(
-            rawurlencode('/private/' . basename($this->file)),
+            rawurlencode('/private/' . basename($this->fileWithSpecialCharacters)),
             $Response->headers->get('X-Accel-Redirect')
         );
         self::assertFalse($Response->headers->has('Content-Range'));
@@ -148,10 +175,11 @@ class BinaryFileResponseTest extends TestCase
 
     public function testHeadAccelRequestRetainsOffloadHeaderWithoutBody(): void
     {
-        $Response = $this->response()->prepare(Request::create('/file', 'HEAD', [], [], [], [
+        $Request = Request::create('/file', 'HEAD', [], [], [], [
             'QUIQQER_SENDFILE_TYPE' => 'X-Accel-Redirect',
-            'QUIQQER_ACCEL_MAPPING' => $this->directory . '=/private/'
-        ]));
+            'QUIQQER_ACCEL_MAPPING' => $this->quotedDirectory . '=/private/'
+        ]);
+        $Response = $this->response($this->fileWithSpecialCharacters)->prepare($Request);
 
         self::assertTrue($Response->headers->has('X-Accel-Redirect'));
         self::assertSame('10', $Response->headers->get('Content-Length'));
@@ -212,9 +240,9 @@ class BinaryFileResponseTest extends TestCase
         self::assertFileDoesNotExist($this->file);
     }
 
-    private function response(): BinaryFileResponse
+    private function response(?string $file = null): BinaryFileResponse
     {
-        return new BinaryFileResponse($this->file, 200, ['Content-Type' => 'application/octet-stream']);
+        return new BinaryFileResponse($file ?? $this->file, 200, ['Content-Type' => 'application/octet-stream']);
     }
 
     private function body(BinaryFileResponse $Response): string
