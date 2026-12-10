@@ -19,6 +19,10 @@ class SkillProvider implements SkillProviderInterface
         $root = dirname(__DIR__, 3);
 
         $repository->addFromMarkdownFile(
+            $root . '/skills/content/quiqqer_editorial_workflow.md'
+        );
+
+        $repository->addFromMarkdownFile(
             $root . '/skills/developer/quiqqer_developer_workflow.md'
         );
 
@@ -45,5 +49,11 @@ class SkillProvider implements SkillProviderInterface
         $repository->addFromMarkdownFile(
             $root . '/skills/developer/quiqqer_secure_coding.md'
         );
+
+        // The QUI component is deployed to bin/qui and is outside MCP's package-provider discovery.
+        $actionMenuSkillPath = OPT_DIR . 'bin/qui/skills/developer/quiqqer_qui_action_menu.md';
+        if (is_file($actionMenuSkillPath)) {
+            $repository->addFromMarkdownFile($actionMenuSkillPath);
+        }
     }
 }

@@ -213,6 +213,7 @@ class Image extends Item implements QUI\Interfaces\Projects\Media\File
 
                 if ($Image !== null) {
                     QUI::getEvents()->fireEvent('mediaCreateSizeCache', [$this, $Image]);
+                    QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaCreateSizeCacheEvent($this, $Image));
                 }
 
                 return $cacheFile;

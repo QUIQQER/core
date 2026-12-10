@@ -1,0 +1,7 @@
+<?php
+
+namespace QUI\Events\Packages;
+
+final readonly class UpdateEndEvent
+{
+}

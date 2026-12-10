@@ -22,6 +22,8 @@ implementing specialized work:
   environment components before adding CSS or applying the three-layer variable pattern.
 - `quiqqer_frontend_javascript` for JavaScript in packages: vanilla JavaScript instead of MooTools and element
   selection through `data-name` attributes.
+- `quiqqer_qui_action_menu` for pop-up action lists, selection menus, dropdown links and context menus.
+  Use the shared `qui/controls/menu/Menu`; its integration skill ships in `packages/bin/qui/skills/developer/`.
 - `quiqqer_frontend_accessibility` for every change to HTML templates, markup, or DOM-creating JavaScript:
   semantic HTML, targeted ARIA usage, keyboard and focus handling.
 - `quiqqer_secure_coding` whenever dynamic values are written into Smarty templates or database queries
@@ -31,6 +33,16 @@ Combine focused skills when a task spans several areas, for example when a packa
 extension declaration. Keep this workflow loaded for branch selection, atomic commits, validation, and handover rules.
 
 ## Development Scope
+
+Before recommending or building a feature, check whether a QUIQQER package already provides it. Describe the
+user's goal in functional terms and consider how it could be implemented, even when the user has not named a
+component. Search the public QUIQQER MCP capability catalog with `quiqqer_capability_search` and
+`view: "available"`. Try English terms for the underlying function when the user's wording yields no match,
+or browse `quiqqer_capability_list`. The catalog is available at [the public MCP endpoint](https://www.quiqqer.com/mcp).
+
+For a candidate package, check the installed version and the required API or tools on the target installation
+using the local checkout or its authenticated MCP. If the package or feature is missing, explain which package
+or update would provide it. A missing MCP tool alone does not establish that the package is absent.
 
 - Prefer creating or extending a package for normal project work.
 - Change Core only when the task explicitly targets platform behavior.
@@ -160,6 +172,8 @@ When PHPUnit cannot resolve optional package dependencies, MCP classes, external
 ## Coding Standards
 
 - Use PSR-12 for PHP.
+- Use PSR-14 for every PHP event in new modules and for new event integrations in existing modules. Follow
+  [PHP Events With PSR-14](./quiqqer_extension_points.md#php-events-with-psr-14) for dispatch and registration.
 - Use package-local PHPCS and PHPStan when available.
 - Use JSHint when a package provides JavaScript linting.
 - Keep imports organized and names consistent with the package namespace.

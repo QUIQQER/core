@@ -10,6 +10,9 @@ use PHPUnit\Framework\TestCase;
 use QUI;
 use QUI\Config;
 use QUI\Events\Manager as EventsManager;
+use QUI\Events\Users\UserGetBySessionEvent;
+use QUI\Events\Users\UserGetEvent;
+use QUI\Events\Users\UserLoginErrorEvent;
 use QUI\Interfaces\Users\User;
 use QUI\Session as WebSession;
 use QUI\System\Console\Session;
@@ -18,6 +21,65 @@ use ReflectionProperty;
 
 class ManagerTest extends TestCase
 {
+    public function testTypedUserListenerCanReplaceTheLastLegacyUser(): void
+    {
+        $id = 2147483600;
+        $First = $this->createMock(User::class);
+        $Last = $this->createMock(User::class);
+        $Replacement = $this->createMock(User::class);
+        $Events = $this->createMock(EventsManager::class);
+        $Events->expects(self::once())->method('fireEvent')->with('userGet', [$id])
+            ->willReturn([false, $First, $Last]);
+        $Events->expects(self::once())->method('dispatch')->willReturnCallback(
+            static function (UserGetEvent $Event) use ($id, $Last, $Replacement): UserGetEvent {
+                self::assertSame($id, $Event->id);
+                self::assertSame($Last, $Event->getUser());
+                $Event->setUser($Replacement);
+
+                return $Event;
+            }
+        );
+
+        $OriginalEvents = QUI::$Events;
+        QUI::$Events = $Events;
+
+        try {
+            self::assertSame($Replacement, (new Manager())->get($id));
+        } finally {
+            QUI::$Events = $OriginalEvents;
+        }
+    }
+
+    public function testTypedSessionListenerCanResolveTheSessionUserWithoutRecursing(): void
+    {
+        $Users = new Manager();
+        $First = $this->createMock(User::class);
+        $Last = $this->createMock(User::class);
+        $Replacement = $this->createMock(User::class);
+        $Events = $this->createMock(EventsManager::class);
+        $Events->expects(self::once())->method('fireEvent')->with('userGetBySession')
+            ->willReturn([false, $First, $Last]);
+        $Events->expects(self::once())->method('dispatch')->willReturnCallback(
+            static function (UserGetBySessionEvent $Event) use ($Users, $Last, $Replacement): UserGetBySessionEvent {
+                self::assertSame($Last, $Event->getUser());
+                self::assertInstanceOf(Nobody::class, $Users->getUserBySession());
+                $Event->setUser($Replacement);
+
+                return $Event;
+            }
+        );
+
+        $OriginalEvents = QUI::$Events;
+        QUI::$Events = $Events;
+
+        try {
+            self::assertSame($Replacement, $Users->getUserBySession());
+            self::assertSame($Replacement, $Users->getUserBySession());
+        } finally {
+            QUI::$Events = $OriginalEvents;
+        }
+    }
+
     #[DataProvider('validUsernameProvider')]
     public function testCheckUsernameSignsAcceptsValidUsernames(string $username): void
     {
@@ -137,8 +199,22 @@ class ManagerTest extends TestCase
     {
         QUI::$Session = new Session();
 
-        $Events = $this->createMock(EventsManager::class);
-        $Events->method('fireEvent')->willReturn([]);
+        $errorCalls = [];
+        $Events = $this->createPartialMock(EventsManager::class, ['fireEvent']);
+        $Events->method('fireEvent')->willReturnCallback(
+            static function (string $event, array $arguments) use (&$errorCalls): array {
+                if ($event === 'userLoginError') {
+                    $errorCalls[] = ['legacy', ...$arguments];
+                }
+
+                return [];
+            }
+        );
+        $Events->addListener(UserLoginErrorEvent::class, static function (UserLoginErrorEvent $Event) use (
+            &$errorCalls
+        ): void {
+            $errorCalls[] = ['typed', $Event->userId, $Event->Exception, $Event->Authenticator];
+        });
         QUI::$Events = $Events;
 
         $responses = [];
@@ -166,6 +242,12 @@ class ManagerTest extends TestCase
                     'reason' => $Exception->getAttribute('reason')
                 ];
             }
+
+            self::assertSame([
+                ['legacy', 'test-user-uuid', $AuthenticationError, $Authenticator],
+                ['typed', 'test-user-uuid', $AuthenticationError, $Authenticator],
+            ], $errorCalls);
+            $errorCalls = [];
         }
 
         self::assertCount(2, $responses);
@@ -214,18 +296,22 @@ class ManagerTest extends TestCase
         $Config->method('get')->willReturn(false);
         QUI::$Conf = $Config;
 
-        $loginError = null;
-        $Events = $this->createMock(EventsManager::class);
+        $errorCalls = [];
+        $Events = $this->createPartialMock(EventsManager::class, ['fireEvent']);
         $Events->method('fireEvent')->willReturnCallback(
-            static function (string $event, array $arguments) use (&$loginError, $userId): array {
+            static function (string $event, array $arguments) use (&$errorCalls): array {
                 if ($event === 'userLoginError') {
-                    self::assertSame($userId, $arguments[0]);
-                    $loginError = $arguments[1];
+                    $errorCalls[] = ['legacy', ...$arguments];
                 }
 
                 return [];
             }
         );
+        $Events->addListener(UserLoginErrorEvent::class, static function (UserLoginErrorEvent $Event) use (
+            &$errorCalls
+        ): void {
+            $errorCalls[] = ['typed', $Event->userId, $Event->Exception, $Event->Authenticator];
+        });
         QUI::$Events = $Events;
 
         try {
@@ -238,7 +324,10 @@ class ManagerTest extends TestCase
                 QUI::getLocale()->get('quiqqer/core', 'exception.login.expire', ['expire' => $expire]),
                 $Exception->getMessage()
             );
-            self::assertSame($Exception, $loginError);
+            self::assertSame([
+                ['legacy', $userId, $Exception],
+                ['typed', $userId, $Exception, null],
+            ], $errorCalls);
             self::assertFalse((bool)$Session->get('auth'));
         }
     }

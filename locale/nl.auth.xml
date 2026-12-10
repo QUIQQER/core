@@ -1,0 +1,631 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiqqer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://www.quiqqer.com/docs/schemas/2.x/locale.xsd">
+<locales>
+    <groups name="quiqqer/core" datatype="js,php">
+        <locale name="log.out.message">
+            <nl><![CDATA[Meld je af voordat je het beheerpaneel sluit. Anders kunnen gegevens verloren gaan. Wil je toch doorgaan?]]></nl>
+        </locale>
+        <locale name="user.panel.password">
+            <nl><![CDATA[Wachtwoord en beveiliging]]></nl>
+        </locale>
+        <locale name="user.panel.password.new">
+            <nl><![CDATA[Nieuw wachtwoord]]></nl>
+        </locale>
+        <locale name="user.panel.password.repeat">
+            <nl><![CDATA[Nieuw wachtwoord herhalen]]></nl>
+        </locale>
+        <locale name="user.panel.password.show">
+            <nl><![CDATA[Wachtwoorden tonen]]></nl>
+        </locale>
+        <locale name="user.panel.password.old">
+            <nl><![CDATA[Huidig wachtwoord]]></nl>
+        </locale>
+        <locale name="quiqqer.auth.login.show_password">
+            <nl><![CDATA[Wachtwoord tonen]]></nl>
+        </locale>
+        <locale name="user.panel.password.intro">
+            <nl><![CDATA[Voer uw huidige en uw nieuwe wachtwoord in.]]></nl>
+        </locale>
+        <locale name="message.set.new.password">
+            <nl><![CDATA[Wijzig uw wachtwoord om door te gaan.]]></nl>
+        </locale>
+        <locale name="exception.user.oldPassword.is.wrong">
+            <nl><![CDATA[Het huidige wachtwoord is onjuist.]]></nl>
+        </locale>
+        <locale name="exception.user.mail.not.verified">
+            <nl><![CDATA[Helaas is de e-mail nog niet geverifieerd.]]></nl>
+        </locale>
+        <locale name="user.settings.setNewPassword">
+            <nl><![CDATA[Wachtwoord vernieuwen]]></nl>
+        </locale>
+        <locale name="user.settings.setNewPassword.text">
+            <nl><![CDATA[Bij de volgende login moet de gebruiker een nieuw wachtwoord instellen.]]></nl>
+        </locale>
+        <locale name="quiqqer.auth.title">
+            <nl><![CDATA[QUIQQER Basisauthenticatie]]></nl>
+        </locale>
+        <locale name="quiqqer.auth.frontendTitle">
+            <nl><![CDATA[Gebruikersnaam en wachtwoord]]></nl>
+        </locale>
+        <locale name="quiqqer.auth.frontendTitle.email">
+            <nl><![CDATA[Gebruikersnaam / E-mail en wachtwoord]]></nl>
+        </locale>
+        <locale name="quiqqer.auth.description">
+            <nl><![CDATA[De standaard QUIQQER authenticatie op gebruikersnaam en wachtwoord.]]></nl>
+        </locale>
+        <locale name="quiqqer.window.enable.2fa.title">
+            <nl><![CDATA[Two-factor authenticatie vereist]]></nl>
+        </locale>
+        <locale name="quiqqer.window.enable.2fa.description" html="true">
+            <nl><![CDATA[<p>Voor een veiligere aanmelding moet je tweefactorauthenticatie inschakelen. Kies een methode en schakel deze in om verder te gaan.</p>]]></nl>
+        </locale>
+        <locale name="quiqqer.window.enable.2fa.backButton">
+            <nl><![CDATA[Terug naar de aanmeldingslijst]]></nl>
+        </locale>
+
+        <locale name="quiqqer.window.show.2fa.info.title">
+            <nl><![CDATA[Tweefactorauthenticatie instellen?]]></nl>
+        </locale>
+        <locale name="quiqqer.window.show.2fa.info.description" html="true">
+            <nl><![CDATA[<p>Voor een veiligere aanmelding kun je tweefactorauthenticatie inschakelen. Kies een methode en schakel deze in om verder te gaan.</p>]]></nl>
+        </locale>
+        <locale name="quiqqer.window.show.2fa.info.button.2fa">
+            <nl><![CDATA[Two-factor authenticatie instellen]]></nl>
+        </locale>
+        <locale name="quiqqer.window.show.2fa.info.button.not">
+            <nl><![CDATA[Niet nu.]]></nl>
+        </locale>
+
+        <locale name="quiqqer.mail2fa.settings.verify.title">
+            <nl><![CDATA[1. Controleer uw e-mailadres]]></nl>
+        </locale>
+        <locale name="quiqqer.mail2fa.settings.verify.description">
+            <nl><![CDATA[Bevestig eerst uw e-mailadres. Dit activeert geen tweefactorauthenticatie.]]></nl>
+        </locale>
+        <locale name="quiqqer.mail2fa.settings.verify.button">
+            <nl><![CDATA[E-mailadres verifiëren]]></nl>
+        </locale>
+        <locale name="quiqqer.mail2fa.settings.activate.title">
+            <nl><![CDATA[2. Activeer e-mail 2FA]]></nl>
+        </locale>
+        <locale name="quiqqer.mail2fa.settings.activate.description">
+            <nl><![CDATA[Uw e-mailadres is geverifieerd. U kunt nu tweefactorauthenticatie activeren.]]></nl>
+        </locale>
+        <locale name="quiqqer.mail2fa.title">
+            <nl><![CDATA[OTP-mailauthenticatie]]></nl>
+        </locale>
+        <locale name="quiqqer.mail2fa.description">
+            <nl><![CDATA[
+            De standaard QUIQQER One Time Password Mail authenticatie via geverifieerde e-mail.
+            Uitsluitend accounts met geverifieerde mail kunnen zichzelf authenticeren.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.mail2fa.frontend.title">
+            <nl><![CDATA[Aanmelden met een eenmalige code per e-mail]]></nl>
+        </locale>
+        <locale name="quiqqer.mail2fa.frontend.description">
+            <nl><![CDATA[
+            Met deze methode ontvangt u een eenmalige code via e-mail wanneer u inlogt.
+            Dit biedt extra bescherming voor uw account.Zelfs als iemand uw wachtwoord kent,
+             kan niemand inloggen zonder toegang tot uw geverifieerde e-mailadres.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.verified.mail2fa.control.description">
+            <nl><![CDATA[Wij hebben u een bevestigingscode per e-mail gestuurd. Voer hier de code in om verder te gaan.]]></nl>
+        </locale>
+        <locale name="quiqqer.verified.mail2fa.control.codeLabel">
+            <nl><![CDATA[Code invoeren:]]></nl>
+        </locale>
+        <locale name="quiqqer.verified.mail2fa.control.code.button">
+            <nl><![CDATA[Code versturen]]></nl>
+        </locale>
+        <locale name="quiqqer.verified.mail2fa.control.frontend.sendCodeButton">
+            <nl><![CDATA[Code aanvragen per e-mail]]></nl>
+        </locale>
+        <locale name="quiqqer.verified.mail2fa.control.frontend.description">
+            <nl><![CDATA[<h1>Aanmelden met een eenmalige code per e-mail inschakelen</h1><p>Bevestig je e-mailadres. Klik op de knop om een eenmalige bevestigingscode per e-mail te ontvangen. Voer de ontvangen code hieronder in om de verificatie af te ronden.</p>]]></nl>
+        </locale>
+
+        <locale name="quiqqer.verified.mail2fa.control.backend.noVerifiedMail" html="true">
+            <nl><![CDATA[
+            <p>Het e-mailadres is nog niet geverifieerd.</p>
+            <p>Om deze authenticatie te kunnen gebruiken, moet het e-mailadres eerst worden bevestigd.</p>
+            <p> Neem contact op met uw beheerder.</p>
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.verified.mail2fa.control.backend.verifiedMail" html="true">
+            <nl><![CDATA[
+            <p>Authenticatie is met succes ingesteld.Dit account is nu extra beveiligd.</p>
+            <p>Een tweede authenticatiefactor zal worden gevraagd voor toekomstige logins om de veiligheid verder te verhogen.</p>
+            <p>Neem contact op met uw beheerder.</p>
+            ]]></nl>
+        </locale>
+
+        <locale name="quiqqer.settings.auth.global">
+            <nl><![CDATA[Globale authenticatie]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.global.desc">
+            <nl><![CDATA[
+            Global Authenticators zijn authenticatiemethoden die de gebruiker aan het begin van zijn Authentication bieden.
+            Daarnaast kunt u het permissiebeheer voor elke groep of gebruiker doornemen en meer factor-authenticatie instellen.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.primary">
+            <nl><![CDATA[Primaire authenticatie]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.secondary">
+            <nl><![CDATA[Secundaire authenticatie]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.frontend">
+            <nl><![CDATA[Frontend]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.backend">
+            <nl><![CDATA[Backend]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.secondary.type.information">
+            <nl><![CDATA[Hier bepaal je of gebruikers naast de primaire aanmeldmethode ook een tweede factor (2FA) moeten gebruiken. Je kunt tweefactorauthenticatie apart verplicht stellen voor de frontend, het beheerpaneel of beide.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.secondary.type.0">
+            <nl><![CDATA[Gebruikers kunnen geen tweefactorauthenticatie instellen.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.secondary.type.1">
+            <nl><![CDATA[Gebruikers moeten tweefactorauthenticatie instellen.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.secondary.type.2">
+            <nl><![CDATA[Gebruikers ontvangen een melding en kunnen tweefactorauthenticatie instellen.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.secondary.frontend.available">
+            <nl><![CDATA[Twee methoden voor tweefactorauthenticatie beschikbaar in de frontend]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.secondary.backend.available">
+            <nl><![CDATA[Twee methoden voor tweefactorauthenticatie beschikbaar in het beheerpaneel]]></nl>
+        </locale>
+
+
+        <locale name="logout">
+            <nl><![CDATA[Afmelden]]></nl>
+        </locale>
+        <locale name="message.session.auth.memcached.notinstalled">
+            <nl><![CDATA[De Memcached extensie bestaat niet op deze server.]]></nl>
+        </locale>
+        <locale name="message.session.auth.memcached.missing.servers">
+            <nl><![CDATA[Er was geen memcached-server opgegeven. De test kon niet worden uitgevoerd.]]></nl>
+        </locale>
+        <locale name="message.session.auth.memcached.empty.server">
+            <nl><![CDATA[Een serveradres is leeg of niet opgegeven.]]></nl>
+        </locale>
+        <locale name="message.session.auth.memcached.empty.port">
+            <nl><![CDATA[Een serverpoortspecificatie is leeg of niet aangegeven.]]></nl>
+        </locale>
+        <locale name="message.session.auth.memcached.error">
+            <nl><![CDATA[Verbinding met server [server]:[port] mislukt.]]></nl>
+        </locale>
+        <locale name="message.session.auth.memcached.success">
+            <nl><![CDATA[Geen Memcached-fouten gevonden.<br /> Er is verbinding gemaakt met alle Memcached-servers.]]></nl>
+        </locale>
+        <locale name="login">
+            <nl><![CDATA[Aanmelden]]></nl>
+        </locale>
+        <locale name="controls.users.auth.quiqqerlogin.send_mail_success">
+            <nl><![CDATA[
+                Als er een gebruikersaccount is onder het door u opgegeven e-mailadres, ontvangt u een e-mail met een bevestigingslink om het proces te bevestigen. Als er binnen de komende 10 minuten geen e-mail wordt ontvangen, herhaal dan het proces.]]></nl>
+        </locale>
+        <locale name="controls.users.auth.quiqqerlogin.send_mail_error">
+            <nl><![CDATA[Het proces kon helaas niet worden uitgevoerd:<br><br>[error]]]></nl>
+        </locale>
+        <locale name="controls.users.auth.quiqqerLogin.already.logged.in" html="true">
+            <nl><![CDATA[U bent al ingelogd als <b>[username]</b>.]]></nl>
+        </locale>
+        <locale name="exception.user.wrong.passwords">
+            <nl><![CDATA[De wachtwoorden komen niet overeen. Voer de juiste wachtwoorden in.]]></nl>
+        </locale>
+        <locale name="loginBox.aside.title">
+            <nl><![CDATA[Welkom terug!]]></nl>
+        </locale>
+        <locale name="loginBox.aside.slogan">
+            <nl><![CDATA[
+            Eenvoudige administratie, individuele aanpassingsopties en modulaire flexibiliteit - uw sleutel tot digitaal succes.
+            ]]></nl>
+        </locale>
+        <locale name="loginBox.header.text">
+            <nl><![CDATA[Meld je aan om toegang te krijgen tot je QUIQQER-systeem.]]></nl>
+        </locale>
+        <locale name="loginBox.powered">
+            <nl><![CDATA[Mogelijk gemaakt door]]></nl>
+        </locale>
+        <locale name="loginBox.license">
+            <nl><![CDATA[Licentie]]></nl>
+        </locale>
+
+        <locale name="login.title">
+            <nl><![CDATA[Aanmelden]]></nl>
+        </locale>
+        <locale name="login.check.cookies">
+            <nl><![CDATA[Om je aan te melden heb je cookies nodig. Je browser kan ze op dit moment niet opslaan. Sta cookies voor deze website toe en controleer het opnieuw. Blijft het probleem bestaan? Wis de opgeslagen websitegegevens en laad de pagina opnieuw.]]></nl>
+        </locale>
+        <locale name="login.check.session">
+            <nl><![CDATA[De aanmeldsessie kon niet worden bevestigd. Laad de pagina opnieuw en probeer het nog eens. Blijft het probleem bestaan? Neem contact op met de beheerder van de website.]]></nl>
+        </locale>
+        <locale name="login.check.connection">
+            <nl><![CDATA[De verbinding voor het aanmelden kon niet worden gecontroleerd. Controleer je internetverbinding en probeer het opnieuw. Blijft het probleem bestaan? Neem contact op met de beheerder van de website.]]></nl>
+        </locale>
+        <locale name="login.check.retry">
+            <nl><![CDATA[Opnieuw controleren]]></nl>
+        </locale>
+        <locale name="window.logout.title">
+            <nl><![CDATA[Afmelden]]></nl>
+        </locale>
+        <locale name="window.logout.text">
+            <nl><![CDATA[Afmelden]]></nl>
+        </locale>
+        <locale name="window.logout.information">
+            <nl><![CDATA[Weet je zeker dat je je wilt afmelden?]]></nl>
+        </locale>
+        <locale name="window.logout.button.ok">
+            <nl><![CDATA[Afmelden]]></nl>
+        </locale>
+        <locale name="window.logout.button.cancel">
+            <nl><![CDATA[Annuleren]]></nl>
+        </locale>
+        <locale name="users.user.btn.password.save">
+            <nl><![CDATA[Wachtwoord opslaan]]></nl>
+        </locale>
+        <locale name="users.user.btn.password.generate">
+            <nl><![CDATA[wachtwoord aanmaken]]></nl>
+        </locale>
+        <locale name="users.user.btn.password.generateAndSend">
+            <nl><![CDATA[Maak een nieuw wachtwoord en verzend via e-mail]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.memcached.addServer">
+            <nl><![CDATA[Server toevoegen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.memcached.testServer">
+            <nl><![CDATA[Testserver]]></nl>
+        </locale>
+        <locale name="quiqqer.auth.login.password_reset">
+            <nl><![CDATA[Wachtwoord vergeten]]></nl>
+        </locale>
+        <locale name="quiqqer.auth.login.btn_text">
+            <nl><![CDATA[Aanmelden]]></nl>
+        </locale>
+        <locale name="quiqqer.auth.login.password.message">
+            <nl><![CDATA[
+            Als u uw wachtwoord bent vergeten, vul dan hier uw e-mailadres in en klik op 'Wachtwoord resetten'.
+            U ontvangt een e-mail met verdere instructies.
+        ]]></nl>
+        </locale>
+        <locale name="exception.user.auth.handler.verification_package_not_installed">
+            <nl><![CDATA[De bevestigingsmail om het wachtwoord opnieuw in te stellen kan niet worden verzonden omdat het pakket "quiqqer/verification" ontbreekt of de vereiste versie (^3) niet is geïnstalleerd.]]></nl>
+        </locale>
+        <locale name="exception.user.auth.handler.missing_user_email">
+            <nl><![CDATA[De bevestigingsmail om het wachtwoord opnieuw in te stellen kan niet worden verzonden omdat de gebruiker geen e-mailadres heeft.]]></nl>
+        </locale>
+        <locale name="exception.user.auth.send_password_reset_mail_error">
+            <nl><![CDATA[Het proces "Wachtwoord resetten" kwam een onverwachte fout tegen. Probeer het later nog eens.]]></nl>
+        </locale>
+        <locale name="quiqqer.auth.login.label.email">
+            <nl><![CDATA[E-mailadres]]></nl>
+        </locale>
+        <locale name="users.auth.passwordresetverification.success">
+            <nl><![CDATA[
+                Het resetten van uw wachtwoord is succesvol geverifieerd. U ontvangt een e-mail met een nieuw login-wachtwoord.]]></nl>
+        </locale>
+        <locale name="users.auth.passwordresetverification.error">
+            <nl><![CDATA[
+                Helaas werkte het resetten van uw wachtwoord niet. Probeer het opnieuw of probeer het later opnieuw.]]></nl>
+        </locale>
+        <locale name="watch.unknown_user">
+            <nl><![CDATA[Onbekende gebruiker]]></nl>
+        </locale>
+        <locale name="watch.authenticatorLoginError">
+            <nl><![CDATA[Aanmeldpoging mislukt: "[username]" (#[userId]) | Authenticatiemethode: "[authenticator]" | IP-adres: [ipAddress] | Useragent: "[userAgent]"]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth">
+            <nl><![CDATA[Aanmeldingscontrole]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.emaillogin">
+            <nl><![CDATA[Aanmelden via het e-mailadres toestaan]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.type">
+            <nl><![CDATA[Authenticatietype]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.type.standard">
+            <nl><![CDATA[standaard]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.session">
+            <nl><![CDATA[Directoraat]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.session.maxlife">
+            <nl><![CDATA[Maximale stationaire tijd van de gebruiker (max sessieduur)]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.session.multible">
+            <nl><![CDATA[Meerdere aanmelding toestaan bij dezelfde gebruiker]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.memcached">
+            <nl><![CDATA[Memcached-server]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.memcached.text">
+            <nl><![CDATA[
+                Voer een memcached server in om ervoor te zorgen dat de sessiegegevens worden beheerd via een memcached server]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.memcached.host">
+            <nl><![CDATA[Host]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.memcached.port">
+            <nl><![CDATA[Poort]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.memcache">
+            <nl><![CDATA[Memcache-server]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.memcache.text">
+            <nl><![CDATA[
+                Voer een memcache-server in om ervoor te zorgen dat de sessiegegevens worden beheerd via een memcache-server]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.memcache.host">
+            <nl><![CDATA[Host]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.memcache.port">
+            <nl><![CDATA[Poort]]></nl>
+        </locale>
+        <locale name="message.password.save.success">
+            <nl><![CDATA[Het wachtwoord is met succes opgeslagen.]]></nl>
+        </locale>
+        <locale name="exception.lib.user.register.specify.password">
+            <nl><![CDATA[Deze gebruikersnaam bestaat al, gebruik een andere gebruikersnaam]]></nl>
+        </locale>
+        <locale name="exception.lib.user.empty.password">
+            <nl><![CDATA[Het wachtwoord kan niet leeg zijn. Geef een juist wachtwoord op]]></nl>
+        </locale>
+        <locale name="exception.lib.user.wrong.passwords">
+            <nl><![CDATA[De wachtwoorden komen niet overeen. Voer de juiste wachtwoorden in.]]></nl>
+        </locale>
+        <locale name="exception.lib.user.activation.wrong.code">
+            <nl><![CDATA[De code voor de activering is niet correct.]]></nl>
+        </locale>
+        <locale name="exception.lib.user.activation.no.groups">
+            <nl><![CDATA[
+                Het is geen groep toegewezen aan de gebruiker. Een gebruiker moet ten minste één groep toegewezen hebben.]]></nl>
+        </locale>
+        <locale name="exception.lib.user.activation.no.password">
+            <nl><![CDATA[
+                Er is geen wachtwoord voor deze gebruiker ingesteld. Alleen met een wachtwoord kan een gebruiker worden geactiveerd.]]></nl>
+        </locale>
+        <locale name="exception.login.expire">
+            <nl><![CDATA[Aanmelden mislukt. Uw gebruikersaccount is verlopen. [expire]]]></nl>
+        </locale>
+        <locale name="exception.login.fail">
+            <nl><![CDATA[Aanmelden mislukt. Controleer de gebruikersnaam en het wachtwoord.]]></nl>
+        </locale>
+        <locale name="exception.login.fail.no.password">
+            <nl><![CDATA[Aanmelden mislukt. Controleer het wachtwoord.]]></nl>
+        </locale>
+        <locale name="exception.login.fail.wrong.password.input">
+            <nl><![CDATA[Aanmelden mislukt. Voer een juist wachtwoord in.]]></nl>
+        </locale>
+        <locale name="exception.login.fail.wrong.username.input">
+            <nl><![CDATA[Aanmelden mislukt. Voer een correcte gebruikersnaam in.]]></nl>
+        </locale>
+        <locale name="exception.login.fail.user.not.found">
+            <nl><![CDATA[Aanmelden mislukt. Gebruiker niet gevonden.]]></nl>
+        </locale>
+        <locale name="exception.login.fail.user_not_active">
+            <nl><![CDATA[Aanmelden mislukt. Gebruiker is niet actief.]]></nl>
+        </locale>
+        <locale name="exception.login.fail.user_deleted">
+            <nl><![CDATA[Aanmelden mislukt. Gebruiker wordt gemarkeerd als verwijderd.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.loginIpLimit">
+            <nl><![CDATA[Aanmeldpogingen per IP-adres (15 minuten)]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.loginIpLimit.description">
+            <nl><![CDATA[Gedeelde limiet voor alle aanmeldpogingen voor frontend en backend, inclusief onbekende gebruikersnamen en nieuwe sessies. Gebruikers die een IP-adres delen delen deze limiet. Standaard: 60.]]></nl>
+        </locale>
+        <locale name="exception.login.fail.ip_throttled">
+            <nl><![CDATA[Te veel aanmeldpogingen vanaf dit IP-adres. Probeer het opnieuw in 15 minuten.]]></nl>
+        </locale>
+        <locale name="exception.login.fail.login_locked">
+            <nl><![CDATA[Aanmelden is mislukt. Aanmelden voor deze gebruiker is momenteel vergrendeld. Probeer het later opnieuw.]]></nl>
+        </locale>
+        <locale name="exception.session.expired.from.other">
+            <nl><![CDATA[
+                            Iemand is ingelogd vanaf een andere pc met uw gebruikersnaam. Om die reden is uw sessie afgelopen. Gelieve opnieuw in te loggen.            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.session.type">
+            <nl><![CDATA[Opslag van sessiegegevens]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.sessionType.filesystem">
+            <nl><![CDATA[Op het bestandssysteem]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.sessionType.database">
+            <nl><![CDATA[Via de QUIQQER-databank]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.sessionType.memcached">
+            <nl><![CDATA[Via de Memcached-server]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.sessionType.redis">
+            <nl><![CDATA[Via de Redis-server]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.sessionType.mongodb">
+            <nl><![CDATA[Via MongoDB]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.standard">
+            <nl><![CDATA[Authentifizierung over QUIQQER (standaard)]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.memcached.header">
+            <nl><![CDATA[Memcached-server]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.memcached.header.port">
+            <nl><![CDATA[Poort]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.redis.header">
+            <nl><![CDATA[Redis]]></nl>
+        </locale>
+        <locale name="exception.lib.user.activasion.user.is.activated">
+            <nl><![CDATA[De gebruiker kon niet geactiveerd worden omdat hij al geactiveerd is.]]></nl>
+        </locale>
+        <locale name="controls.users.auth.login.or">
+            <nl><![CDATA[of]]></nl>
+        </locale>
+        <locale name="controls.users.auth.login.password_reset">
+            <nl><![CDATA[of]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="php">
+
+        <locale name="message.ajax.user.setAndSendPassword.no_mail_sent">
+            <nl><![CDATA[
+                Het wachtwoord voor gebruiker [user] werd gereset, maar kon niet per e-mail worden verzonden omdat er geen e-mailadres is opgeslagen in de gebruikersgegevens.]]></nl>
+        </locale>
+        <locale name="message.ajax.user.setAndSendPassword.success">
+            <nl><![CDATA[Het wachtwoord voor gebruiker [user] werd gereset en verzonden via e-mail.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.showResetPasswordBackend">
+            <nl><![CDATA[‘Wachtwoord vergeten’ tonen bij aanmelding in het beheerpaneel]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.showResetPasswordFrontend">
+            <nl><![CDATA[‘Wachtwoord vergeten’ tonen bij aanmelding in de frontend]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.forceNewPasswordOnReset">
+            <nl><![CDATA[Nieuw wachtwoord forceren]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.showResetPasswordBackend.description" html="true">
+            <nl><![CDATA[Toon de optie ‘Wachtwoord vergeten’ bij het aanmelden in het beheerpaneel. Hiervoor is de module <b>quiqqer/verification</b> vereist.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.showResetPasswordFrontend.description" html="true">
+            <nl><![CDATA[Toon de optie ‘Wachtwoord vergeten’ bij het aanmelden in de frontend. Hiervoor is de module <b>quiqqer/verification</b> vereist.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.forceNewPasswordOnReset.description">
+            <nl><![CDATA[Gebruikers die hun wachtwoord via ‘Wachtwoord vergeten’ opnieuw instellen, moeten het wachtwoord na de eerste aanmelding wijzigen.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.passwordResetLinkValidTime">
+            <nl><![CDATA[Geldigheidsduur van de link om het wachtwoord opnieuw in te stellen]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.auth.passwordResetLinkValidTime.description" html="true">
+            <nl><![CDATA[Gevalsperiode in <b>minuten</b> voor de link om het wachtwoord opnieuw in te stellen.]]></nl>
+        </locale>
+
+        <locale name="controls.users.auth.quiqqerlogin.btn.password_reset">
+            <nl><![CDATA[Wachtwoord resetten]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="js">
+        <locale name="controls.SendPassword.title">
+            <nl><![CDATA[Maak een nieuw gebruikerswachtwoord en verzend via e-mail]]></nl>
+        </locale>
+        <locale name="controls.SendPassword.submit">
+            <nl><![CDATA[Wachtwoord opslaan en e-mail versturen]]></nl>
+        </locale>
+        <locale name="controls.SendPassword.passwords_not_equal">
+            <nl><![CDATA[De wachtwoorden komen niet overeen.]]></nl>
+        </locale>
+
+        <locale name="message.user.has.no.password">
+            <nl><![CDATA[De gebruiker heeft geen wachtwoord]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="js,php">
+        <locale name="quiqqer.webauthn.title">
+            <nl><![CDATA[Wachtwoord / WebAuthn]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.description">
+            <nl><![CDATA[Authenticatie met wachtwoorden en WebAuthn.]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.frontend.title">
+            <nl><![CDATA[Wachtwoord]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.frontend.description">
+            <nl><![CDATA[Meld je aan met een sleutel, vingerafdruk, gezichtsherkenning of veiligheidssleutel.]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.login.button">
+            <nl><![CDATA[Aanmelden met wachtwoord]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.settings.title">
+            <nl><![CDATA[Wachtwoorden beheren]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.settings.description">
+            <nl><![CDATA[Maak en beheer wachtwoorden voor deze gebruiker.]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.settings.name.label">
+            <nl><![CDATA[Wachtwoordnaam]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.settings.name.placeholder">
+            <nl><![CDATA[Bijvoorbeeld MacBook, iPhone, of YubiKey]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.settings.create.button">
+            <nl><![CDATA[Wachtwoord aanmaken]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.settings.list.title">
+            <nl><![CDATA[Geregistreerde wachtwoorden]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.settings.unnamed">
+            <nl><![CDATA[Wachtwoord zonder naam]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.settings.created">
+            <nl><![CDATA[Aangemaakt]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.settings.empty">
+            <nl><![CDATA[Er is nog geen wachtwoord voor deze gebruiker ingesteld.]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.settings.delete.hint">
+            <nl><![CDATA[De wachtwoordsleutel is uit QUIQQER verwijderd. Verwijder deze indien nodig ook uit de wachtwoordbeheerder of het apparaat waar het is opgeslagen.]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.settings.activated_existing.hint">
+            <nl><![CDATA[Een bestaand wachtwoord is gevonden. Wachtwoord is ingeschakeld.]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.registrar.title">
+            <nl><![CDATA[Registratie met passleutel]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.registrar.description">
+            <nl><![CDATA[Een gebruikersaccount aanmaken en direct een wachtwoord instellen.]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.registration.username.label">
+            <nl><![CDATA[Gebruikersnaam of e-mail]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.registration.button">
+            <nl><![CDATA[Registreren met wachtwoord]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.error.unsupported">
+            <nl><![CDATA[Deze browser ondersteunt geen wachtwoorden/WebAuthn.]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.error.already_registered_on_device">
+            <nl><![CDATA[Er is al een passleutel ingesteld voor deze gebruiker op dit apparaat of in dit wachtwoordbeheer. Gebruik de bestaande passleutel of sla een nieuwe passleutel op een ander apparaat op.]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.error.cancelled">
+            <nl><![CDATA[Het wachtwoord verzoek werd geannuleerd.]]></nl>
+        </locale>
+        <locale name="quiqqer.webauthn.error.failed">
+            <nl><![CDATA[Het wachtwoord kon niet worden ingevuld.]]></nl>
+        </locale>
+        <locale name="exception.webauthn.credential_already_exists">
+            <nl><![CDATA[Deze sleutel is al geregistreerd.]]></nl>
+        </locale>
+        <locale name="exception.auth.require_own_second_factor">
+            <nl><![CDATA[Voordat u 2FA verplicht maakt, stelt u een van de geselecteerde methoden voor uw eigen account in en meld u zich er opnieuw bij aan. Houd de instelling tot dan optioneel.]]></nl>
+        </locale>
+        <locale name="exception.webauthn.enrollment_expired">
+            <nl><![CDATA[Passkey-opstellingsmachtiging ontbreekt of is verlopen. Meld u opnieuw aan en herstart de instellingen.]]></nl>
+        </locale>
+        <locale name="exception.webauthn.challenge_missing">
+            <nl><![CDATA[Het wachtwoord is verlopen. Probeer het opnieuw.]]></nl>
+        </locale>
+        <locale name="exception.webauthn.challenge_invalid_user">
+            <nl><![CDATA[Het wachtwoord verzoek komt niet overeen met de gebruiker.]]></nl>
+        </locale>
+        <locale name="exception.webauthn.credential_not_found">
+            <nl><![CDATA[De sleutel is niet gevonden.]]></nl>
+        </locale>
+        <locale name="exception.webauthn.assertion_missing">
+            <nl><![CDATA[De wachtwoordaanmeldingsgegevens ontbreken.]]></nl>
+        </locale>
+        <locale name="exception.webauthn.attestation_missing">
+            <nl><![CDATA[De wachtwoord registratie gegevens ontbreken.]]></nl>
+        </locale>
+        <locale name="exception.webauthn.username_missing">
+            <nl><![CDATA[Voer een gebruikersnaam of e-mailadres in.]]></nl>
+        </locale>
+        <locale name="exception.webauthn.username_exists">
+            <nl><![CDATA[Deze gebruikersnaam bestaat al.]]></nl>
+        </locale>
+    </groups>
+</locales>
+</quiqqer>

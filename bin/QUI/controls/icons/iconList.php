@@ -14,6 +14,7 @@ require $dir . '/header.php';
 $Icons = new QUI\Icons\Handler();
 
 QUI::getEvents()->fireEvent('onIconListLoading', [$Icons]);
+QUI::getEvents()->dispatch(new \QUI\Events\Icons\IconListLoadingEvent($Icons));
 
 $icons    = $Icons->toArray();
 $iconData = $Icons->getIconData();

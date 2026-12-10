@@ -433,6 +433,7 @@ class QUI
         }
 
         QUI::getEvents()->fireEvent('quiqqerInit');
+        QUI::getEvents()->dispatch(new \QUI\Events\System\QuiqqerInitEvent());
     }
 
     /**

@@ -4,8 +4,13 @@
 
     <groups name="quiqqer/controls" datatype="js">
         <locale name="messages.close">
-            <de><![CDATA[Mittleilung schließen]]></de>
+            <de><![CDATA[Mitteilung schließen]]></de>
             <en><![CDATA[Close message]]></en>
+            <es><![CDATA[Cerrar mensaje]]></es>
+            <fr><![CDATA[Fermer le message]]></fr>
+            <it><![CDATA[Chiudi messaggio]]></it>
+            <pl><![CDATA[Zamknij komunikat]]></pl>
+            <pt><![CDATA[Fechar mensagem]]></pt>
         </locale>
     </groups>
 

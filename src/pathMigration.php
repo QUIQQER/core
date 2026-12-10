@@ -15,7 +15,7 @@ if (!in_array($scriptName, $validScripts, true)) {
 echo 'Download newest version of QUIQQER path migration script ...' . PHP_EOL;
 
 $pathMigration = file_get_contents(
-    'https://dev.quiqqer.com/quiqqerscripts/PathMigration/-/raw/master/pathmigration.php?ref_type=heads'
+    'https://dev.quiqqer.com/quiqqer/ecosystem/PathMigration/-/raw/master/pathmigration.php?ref_type=heads'
 );
 
 $file = getcwd() . '/pathMigration.php';

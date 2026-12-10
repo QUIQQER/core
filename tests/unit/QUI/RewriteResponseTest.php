@@ -172,6 +172,53 @@ class RewriteResponseTest extends TestCase
         }
     }
 
+    public function testA404HandlerCanResolveTheRequestWithASite(): void
+    {
+        $Rewrite = new Rewrite();
+        $Site = $this->createMock(QUI\Interfaces\Projects\Site::class);
+
+        QUI::$Events->method('fireEvent')->willReturnCallback(
+            static function (string $event, array $arguments) use ($Rewrite, $Site): array {
+                if ($event === 'errorHeaderShowBefore' && $arguments[0] === 404) {
+                    $Rewrite->setSite($Site);
+                }
+
+                return [];
+            }
+        );
+
+        self::assertTrue($Rewrite->showErrorHeader(404));
+        self::assertSame($Site, $Rewrite->getSite());
+        self::assertSame(200, $Rewrite->getHeaderCode());
+        self::assertSame(200, QUI::getGlobalResponse()->getStatusCode());
+    }
+
+    public function testAHandlerSiteDoesNotSuppressOtherStatusCodes(): void
+    {
+        $Rewrite = new Rewrite();
+        $Site = $this->createMock(QUI\Interfaces\Projects\Site::class);
+
+        QUI::$Events->method('fireEvent')->willReturnCallback(
+            static function (string $event) use ($Rewrite, $Site): array {
+                if ($event === 'errorHeaderShowBefore') {
+                    $Rewrite->setSite($Site);
+                }
+
+                return [];
+            }
+        );
+
+        ob_start();
+
+        try {
+            self::assertTrue($Rewrite->showErrorHeader(503));
+            self::assertSame(503, $Rewrite->getHeaderCode());
+            self::assertSame(503, QUI::getGlobalResponse()->getStatusCode());
+        } finally {
+            ob_end_clean();
+        }
+    }
+
     /**
      * @return iterable<string, array{int, string}>
      */

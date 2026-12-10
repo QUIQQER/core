@@ -6,10 +6,14 @@
         <input type="text" value="" name="username" data-name="username" autocomplete="username" required/>
     </label>
 
-    <label>
+    <label for="{$passwordId|escape:'html'}" class="quiqqer-auth-login__password-label">
         <span>{$passwordText|escape:'html'}</span>
-        <input type="password" value="" name="password" data-name="password" autocomplete="current-password" required/>
     </label>
+    <div class="quiqqer-auth-login__password-field quiqqer-password-field">
+        <input id="{$passwordId|escape:'html'}" type="password" value="" name="password"
+               data-name="password" autocomplete="current-password" required/>
+        {include file="`$smarty.const.LIB_DIR`templates/passwordVisibilityToggle.html"}
+    </div>
 
     <input type="hidden" value="1" name="login"/>
     <button type="submit" value="Login" class="login btn btn-primary">

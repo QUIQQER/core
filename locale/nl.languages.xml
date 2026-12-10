@@ -1,0 +1,1879 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiqqer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://www.quiqqer.com/docs/schemas/2.x/locale.xsd">
+<locales>
+    <groups name="quiqqer/core" datatype="js,php">
+        <locale name="language.code">
+            <nl><![CDATA[Taalcode]]></nl>
+        </locale>
+        <locale name="language.aa">
+            <nl><![CDATA[Afar]]></nl>
+        </locale>
+        <locale name="language.ab">
+            <nl><![CDATA[Abchazisch]]></nl>
+        </locale>
+        <locale name="language.ace">
+            <nl><![CDATA[Atjehs]]></nl>
+        </locale>
+        <locale name="language.ach">
+            <nl><![CDATA[Akoli]]></nl>
+        </locale>
+        <locale name="language.ad">
+            <nl><![CDATA[Andorra]]></nl>
+        </locale>
+        <locale name="language.ada">
+            <nl><![CDATA[Adangme]]></nl>
+        </locale>
+        <locale name="language.ady">
+            <nl><![CDATA[Adygees]]></nl>
+        </locale>
+        <locale name="language.ae">
+            <nl><![CDATA[Avestisch]]></nl>
+        </locale>
+        <locale name="language.aeb">
+            <nl><![CDATA[Tunesisch Arabisch]]></nl>
+        </locale>
+        <locale name="language.af">
+            <nl><![CDATA[Afrikaans]]></nl>
+        </locale>
+        <locale name="language.afh">
+            <nl><![CDATA[Afrihili]]></nl>
+        </locale>
+        <locale name="language.agq">
+            <nl><![CDATA[Aghem]]></nl>
+        </locale>
+        <locale name="language.ain">
+            <nl><![CDATA[Aino]]></nl>
+        </locale>
+        <locale name="language.ak">
+            <nl><![CDATA[Akan]]></nl>
+        </locale>
+        <locale name="language.akk">
+            <nl><![CDATA[Akkadisch]]></nl>
+        </locale>
+        <locale name="language.akz">
+            <nl><![CDATA[Alabama]]></nl>
+        </locale>
+        <locale name="language.ale">
+            <nl><![CDATA[Aleoetisch]]></nl>
+        </locale>
+        <locale name="language.aln">
+            <nl><![CDATA[Gegisch]]></nl>
+        </locale>
+        <locale name="language.alt">
+            <nl><![CDATA[Zuid-Altaïsch]]></nl>
+        </locale>
+        <locale name="language.am">
+            <nl><![CDATA[Amhaars]]></nl>
+        </locale>
+        <locale name="language.an">
+            <nl><![CDATA[Aragonees]]></nl>
+        </locale>
+        <locale name="language.ang">
+            <nl><![CDATA[Oudengels]]></nl>
+        </locale>
+        <locale name="language.anp">
+            <nl><![CDATA[Angika]]></nl>
+        </locale>
+        <locale name="language.ar">
+            <nl><![CDATA[Arabisch]]></nl>
+        </locale>
+        <locale name="language.ar-001">
+            <nl><![CDATA[modern standaard Arabisch]]></nl>
+        </locale>
+        <locale name="language.arc">
+            <nl><![CDATA[Aramees]]></nl>
+        </locale>
+        <locale name="language.arn">
+            <nl><![CDATA[Mapudungun]]></nl>
+        </locale>
+        <locale name="language.aro">
+            <nl><![CDATA[Araona]]></nl>
+        </locale>
+        <locale name="language.arp">
+            <nl><![CDATA[Arapaho]]></nl>
+        </locale>
+        <locale name="language.arq">
+            <nl><![CDATA[Algerijns Arabisch]]></nl>
+        </locale>
+        <locale name="language.arw">
+            <nl><![CDATA[Arawak]]></nl>
+        </locale>
+        <locale name="language.ary">
+            <nl><![CDATA[Marokkaans Arabisch]]></nl>
+        </locale>
+        <locale name="language.arz">
+            <nl><![CDATA[Egyptisch Arabisch]]></nl>
+        </locale>
+        <locale name="language.as">
+            <nl><![CDATA[Assamees]]></nl>
+        </locale>
+        <locale name="language.asa">
+            <nl><![CDATA[Asu]]></nl>
+        </locale>
+        <locale name="language.ase">
+            <nl><![CDATA[Amerikaanse Gebarentaal]]></nl>
+        </locale>
+        <locale name="language.ast">
+            <nl><![CDATA[Asturisch]]></nl>
+        </locale>
+        <locale name="language.av">
+            <nl><![CDATA[Avarisch]]></nl>
+        </locale>
+        <locale name="language.avk">
+            <nl><![CDATA[Kotava]]></nl>
+        </locale>
+        <locale name="language.awa">
+            <nl><![CDATA[Awadhi]]></nl>
+        </locale>
+        <locale name="language.ay">
+            <nl><![CDATA[Aymara]]></nl>
+        </locale>
+        <locale name="language.az">
+            <nl><![CDATA[Azerbeidzjaans]]></nl>
+        </locale>
+        <locale name="language.az-alt-short">
+            <nl><![CDATA[Azeri]]></nl>
+        </locale>
+        <locale name="language.ba">
+            <nl><![CDATA[Basjkiers]]></nl>
+        </locale>
+        <locale name="language.bal">
+            <nl><![CDATA[Beloetsji]]></nl>
+        </locale>
+        <locale name="language.ban">
+            <nl><![CDATA[Balinees]]></nl>
+        </locale>
+        <locale name="language.bar">
+            <nl><![CDATA[Beiers]]></nl>
+        </locale>
+        <locale name="language.bas">
+            <nl><![CDATA[Basa]]></nl>
+        </locale>
+        <locale name="language.bax">
+            <nl><![CDATA[Bamoun]]></nl>
+        </locale>
+        <locale name="language.bbc">
+            <nl><![CDATA[Batak Toba]]></nl>
+        </locale>
+        <locale name="language.bbj">
+            <nl><![CDATA[Ghomala’]]></nl>
+        </locale>
+        <locale name="language.be">
+            <nl><![CDATA[Belarussisch]]></nl>
+        </locale>
+        <locale name="language.bej">
+            <nl><![CDATA[Beja]]></nl>
+        </locale>
+        <locale name="language.bem">
+            <nl><![CDATA[Bemba]]></nl>
+        </locale>
+        <locale name="language.bew">
+            <nl><![CDATA[Betawi]]></nl>
+        </locale>
+        <locale name="language.bez">
+            <nl><![CDATA[Bena]]></nl>
+        </locale>
+        <locale name="language.bfd">
+            <nl><![CDATA[Bafut]]></nl>
+        </locale>
+        <locale name="language.bfq">
+            <nl><![CDATA[Badaga]]></nl>
+        </locale>
+        <locale name="language.bg">
+            <nl><![CDATA[Bulgaars]]></nl>
+        </locale>
+        <locale name="language.bgn">
+            <nl><![CDATA[Westers Beloetsji]]></nl>
+        </locale>
+        <locale name="language.bho">
+            <nl><![CDATA[Bhojpuri]]></nl>
+        </locale>
+        <locale name="language.bi">
+            <nl><![CDATA[Bislama]]></nl>
+        </locale>
+        <locale name="language.bik">
+            <nl><![CDATA[Bikol]]></nl>
+        </locale>
+        <locale name="language.bin">
+            <nl><![CDATA[Bini]]></nl>
+        </locale>
+        <locale name="language.bjn">
+            <nl><![CDATA[Banjar]]></nl>
+        </locale>
+        <locale name="language.bkm">
+            <nl><![CDATA[Kom]]></nl>
+        </locale>
+        <locale name="language.bla">
+            <nl><![CDATA[Siksika]]></nl>
+        </locale>
+        <locale name="language.bm">
+            <nl><![CDATA[Bambara]]></nl>
+        </locale>
+        <locale name="language.bn">
+            <nl><![CDATA[Bengaals]]></nl>
+        </locale>
+        <locale name="language.bo">
+            <nl><![CDATA[Tibetaans]]></nl>
+        </locale>
+        <locale name="language.bpy">
+            <nl><![CDATA[Bishnupriya]]></nl>
+        </locale>
+        <locale name="language.bqi">
+            <nl><![CDATA[Bakhtiari]]></nl>
+        </locale>
+        <locale name="language.br">
+            <nl><![CDATA[Bretons]]></nl>
+        </locale>
+        <locale name="language.bra">
+            <nl><![CDATA[Braj]]></nl>
+        </locale>
+        <locale name="language.brh">
+            <nl><![CDATA[Brahui]]></nl>
+        </locale>
+        <locale name="language.brx">
+            <nl><![CDATA[Bodo]]></nl>
+        </locale>
+        <locale name="language.bs">
+            <nl><![CDATA[Bosnisch]]></nl>
+        </locale>
+        <locale name="language.bss">
+            <nl><![CDATA[Akoose]]></nl>
+        </locale>
+        <locale name="language.bua">
+            <nl><![CDATA[Boerjatisch]]></nl>
+        </locale>
+        <locale name="language.bug">
+            <nl><![CDATA[Buginees]]></nl>
+        </locale>
+        <locale name="language.bum">
+            <nl><![CDATA[Bulu]]></nl>
+        </locale>
+        <locale name="language.byn">
+            <nl><![CDATA[Blin]]></nl>
+        </locale>
+        <locale name="language.byv">
+            <nl><![CDATA[Medumba]]></nl>
+        </locale>
+        <locale name="language.ca">
+            <nl><![CDATA[Catalaans]]></nl>
+        </locale>
+        <locale name="language.cad">
+            <nl><![CDATA[Caddo]]></nl>
+        </locale>
+        <locale name="language.car">
+            <nl><![CDATA[Caribisch]]></nl>
+        </locale>
+        <locale name="language.cay">
+            <nl><![CDATA[Cayuga]]></nl>
+        </locale>
+        <locale name="language.cch">
+            <nl><![CDATA[Atsam]]></nl>
+        </locale>
+        <locale name="language.ce">
+            <nl><![CDATA[Tsjetsjeens]]></nl>
+        </locale>
+        <locale name="language.ceb">
+            <nl><![CDATA[Cebuano]]></nl>
+        </locale>
+        <locale name="language.cgg">
+            <nl><![CDATA[Chiga]]></nl>
+        </locale>
+        <locale name="language.ch">
+            <nl><![CDATA[Chamorro]]></nl>
+        </locale>
+        <locale name="language.chb">
+            <nl><![CDATA[Chibcha]]></nl>
+        </locale>
+        <locale name="language.chg">
+            <nl><![CDATA[Chagatai]]></nl>
+        </locale>
+        <locale name="language.chk">
+            <nl><![CDATA[Chuukees]]></nl>
+        </locale>
+        <locale name="language.chm">
+            <nl><![CDATA[Mari]]></nl>
+        </locale>
+        <locale name="language.chn">
+            <nl><![CDATA[Chinook Jargon]]></nl>
+        </locale>
+        <locale name="language.cho">
+            <nl><![CDATA[Choctaw]]></nl>
+        </locale>
+        <locale name="language.chp">
+            <nl><![CDATA[Chipewyan]]></nl>
+        </locale>
+        <locale name="language.chr">
+            <nl><![CDATA[Cherokee]]></nl>
+        </locale>
+        <locale name="language.chy">
+            <nl><![CDATA[Cheyenne]]></nl>
+        </locale>
+        <locale name="language.ckb">
+            <nl><![CDATA[Soranî]]></nl>
+        </locale>
+        <locale name="language.co">
+            <nl><![CDATA[Corsicaans]]></nl>
+        </locale>
+        <locale name="language.cop">
+            <nl><![CDATA[Koptisch]]></nl>
+        </locale>
+        <locale name="language.cps">
+            <nl><![CDATA[Capiznon]]></nl>
+        </locale>
+        <locale name="language.cr">
+            <nl><![CDATA[Cree]]></nl>
+        </locale>
+        <locale name="language.crh">
+            <nl><![CDATA[Krim-Tataars]]></nl>
+        </locale>
+        <locale name="language.cs">
+            <nl><![CDATA[Tsjechisch]]></nl>
+        </locale>
+        <locale name="language.csb">
+            <nl><![CDATA[Kasjoebisch]]></nl>
+        </locale>
+        <locale name="language.cu">
+            <nl><![CDATA[Kerkslavisch]]></nl>
+        </locale>
+        <locale name="language.cv">
+            <nl><![CDATA[Tsjoevasjisch]]></nl>
+        </locale>
+        <locale name="language.cy">
+            <nl><![CDATA[Welsh]]></nl>
+        </locale>
+        <locale name="language.da">
+            <nl><![CDATA[Deens]]></nl>
+        </locale>
+        <locale name="language.dak">
+            <nl><![CDATA[Dakota]]></nl>
+        </locale>
+        <locale name="language.dar">
+            <nl><![CDATA[Dargwa]]></nl>
+        </locale>
+        <locale name="language.dav">
+            <nl><![CDATA[Taita]]></nl>
+        </locale>
+        <locale name="language.de">
+            <nl><![CDATA[Duits]]></nl>
+        </locale>
+        <locale name="language.de-AT">
+            <nl><![CDATA[Duits (Oostenrijk)]]></nl>
+        </locale>
+        <locale name="language.de-CH">
+            <nl><![CDATA[Duits (Zwitserland)]]></nl>
+        </locale>
+        <locale name="language.del">
+            <nl><![CDATA[Delaware]]></nl>
+        </locale>
+        <locale name="language.den">
+            <nl><![CDATA[Slavey]]></nl>
+        </locale>
+        <locale name="language.dgr">
+            <nl><![CDATA[Dogrib]]></nl>
+        </locale>
+        <locale name="language.din">
+            <nl><![CDATA[Dinka]]></nl>
+        </locale>
+        <locale name="language.dje">
+            <nl><![CDATA[Zarma]]></nl>
+        </locale>
+        <locale name="language.doi">
+            <nl><![CDATA[Dogri]]></nl>
+        </locale>
+        <locale name="language.dsb">
+            <nl><![CDATA[Nedersorbisch]]></nl>
+        </locale>
+        <locale name="language.dtp">
+            <nl><![CDATA[Dusun]]></nl>
+        </locale>
+        <locale name="language.dua">
+            <nl><![CDATA[Duala]]></nl>
+        </locale>
+        <locale name="language.dum">
+            <nl><![CDATA[Middelnederlands]]></nl>
+        </locale>
+        <locale name="language.dv">
+            <nl><![CDATA[Divehi]]></nl>
+        </locale>
+        <locale name="language.dyo">
+            <nl><![CDATA[Jola-Fonyi]]></nl>
+        </locale>
+        <locale name="language.dyu">
+            <nl><![CDATA[Dyula]]></nl>
+        </locale>
+        <locale name="language.dz">
+            <nl><![CDATA[Dzongkha]]></nl>
+        </locale>
+        <locale name="language.dzg">
+            <nl><![CDATA[Dazaga]]></nl>
+        </locale>
+        <locale name="language.ebu">
+            <nl><![CDATA[Embu]]></nl>
+        </locale>
+        <locale name="language.ee">
+            <nl><![CDATA[Ewe]]></nl>
+        </locale>
+        <locale name="language.efi">
+            <nl><![CDATA[Efik]]></nl>
+        </locale>
+        <locale name="language.egl">
+            <nl><![CDATA[Emiliano]]></nl>
+        </locale>
+        <locale name="language.egy">
+            <nl><![CDATA[Oudegyptisch]]></nl>
+        </locale>
+        <locale name="language.eka">
+            <nl><![CDATA[Ekajuk]]></nl>
+        </locale>
+        <locale name="language.el">
+            <nl><![CDATA[Grieks]]></nl>
+        </locale>
+        <locale name="language.elx">
+            <nl><![CDATA[Elamitisch]]></nl>
+        </locale>
+        <locale name="language.en">
+            <nl><![CDATA[Engels]]></nl>
+        </locale>
+        <locale name="language.en-AU">
+            <nl><![CDATA[Engels (Australië)]]></nl>
+        </locale>
+        <locale name="language.en-CA">
+            <nl><![CDATA[Engels (Canada)]]></nl>
+        </locale>
+        <locale name="language.en-GB">
+            <nl><![CDATA[Engels (Verenigd Koninkrijk)]]></nl>
+        </locale>
+        <locale name="language.en-GB-alt-short">
+            <nl><![CDATA[Brits-Engels]]></nl>
+        </locale>
+        <locale name="language.en-US">
+            <nl><![CDATA[Engels (Verenigde Staten)]]></nl>
+        </locale>
+        <locale name="language.en-US-alt-short">
+            <nl><![CDATA[Amerikaans-Engels]]></nl>
+        </locale>
+        <locale name="language.enm">
+            <nl><![CDATA[Middelengels]]></nl>
+        </locale>
+        <locale name="language.eo">
+            <nl><![CDATA[Esperanto]]></nl>
+        </locale>
+        <locale name="language.es">
+            <nl><![CDATA[Spaans]]></nl>
+        </locale>
+        <locale name="language.es-419">
+            <nl><![CDATA[Spaans (Latijns-Amerika)]]></nl>
+        </locale>
+        <locale name="language.es-ES">
+            <nl><![CDATA[Spaans (Spanje)]]></nl>
+        </locale>
+        <locale name="language.es-MX">
+            <nl><![CDATA[Spaans (Mexico)]]></nl>
+        </locale>
+        <locale name="language.esu">
+            <nl><![CDATA[Yupik]]></nl>
+        </locale>
+        <locale name="language.et">
+            <nl><![CDATA[Estisch]]></nl>
+        </locale>
+        <locale name="language.eu">
+            <nl><![CDATA[Baskisch]]></nl>
+        </locale>
+        <locale name="language.ewo">
+            <nl><![CDATA[Ewondo]]></nl>
+        </locale>
+        <locale name="language.ext">
+            <nl><![CDATA[Extremeens]]></nl>
+        </locale>
+        <locale name="language.fa">
+            <nl><![CDATA[Perzisch]]></nl>
+        </locale>
+        <locale name="language.fa-AF">
+            <nl><![CDATA[Dari]]></nl>
+        </locale>
+        <locale name="language.fan">
+            <nl><![CDATA[Fang]]></nl>
+        </locale>
+        <locale name="language.fat">
+            <nl><![CDATA[Fanti]]></nl>
+        </locale>
+        <locale name="language.ff">
+            <nl><![CDATA[Fulah]]></nl>
+        </locale>
+        <locale name="language.fi">
+            <nl><![CDATA[Fins]]></nl>
+        </locale>
+        <locale name="language.fil">
+            <nl><![CDATA[Filipijns]]></nl>
+        </locale>
+        <locale name="language.fit">
+            <nl><![CDATA[Tornedal-Fins]]></nl>
+        </locale>
+        <locale name="language.fj">
+            <nl><![CDATA[Fijisch]]></nl>
+        </locale>
+        <locale name="language.fo">
+            <nl><![CDATA[Faeröers]]></nl>
+        </locale>
+        <locale name="language.fon">
+            <nl><![CDATA[Fon]]></nl>
+        </locale>
+        <locale name="language.fr">
+            <nl><![CDATA[Frans]]></nl>
+        </locale>
+        <locale name="language.fr-CA">
+            <nl><![CDATA[Frans (Canada)]]></nl>
+        </locale>
+        <locale name="language.fr-CH">
+            <nl><![CDATA[Frans (Zwitserland)]]></nl>
+        </locale>
+        <locale name="language.frc">
+            <nl><![CDATA[Cajun-Frans]]></nl>
+        </locale>
+        <locale name="language.frm">
+            <nl><![CDATA[Middelfrans]]></nl>
+        </locale>
+        <locale name="language.fro">
+            <nl><![CDATA[Oudfrans]]></nl>
+        </locale>
+        <locale name="language.frp">
+            <nl><![CDATA[Arpitaans]]></nl>
+        </locale>
+        <locale name="language.frr">
+            <nl><![CDATA[Noord-Fries]]></nl>
+        </locale>
+        <locale name="language.frs">
+            <nl><![CDATA[Oost-Fries]]></nl>
+        </locale>
+        <locale name="language.fur">
+            <nl><![CDATA[Friulisch]]></nl>
+        </locale>
+        <locale name="language.fy">
+            <nl><![CDATA[Fries]]></nl>
+        </locale>
+        <locale name="language.ga">
+            <nl><![CDATA[Iers]]></nl>
+        </locale>
+        <locale name="language.gaa">
+            <nl><![CDATA[Ga]]></nl>
+        </locale>
+        <locale name="language.gag">
+            <nl><![CDATA[Gagaoezisch]]></nl>
+        </locale>
+        <locale name="language.gan">
+            <nl><![CDATA[Ganyu]]></nl>
+        </locale>
+        <locale name="language.gay">
+            <nl><![CDATA[Gayo]]></nl>
+        </locale>
+        <locale name="language.gba">
+            <nl><![CDATA[Gbaya]]></nl>
+        </locale>
+        <locale name="language.gbz">
+            <nl><![CDATA[Zoroastrisch Dari]]></nl>
+        </locale>
+        <locale name="language.gd">
+            <nl><![CDATA[Schots-Gaelisch]]></nl>
+        </locale>
+        <locale name="language.gez">
+            <nl><![CDATA[Ge’ez]]></nl>
+        </locale>
+        <locale name="language.gil">
+            <nl><![CDATA[Gilbertees]]></nl>
+        </locale>
+        <locale name="language.gl">
+            <nl><![CDATA[Galicisch]]></nl>
+        </locale>
+        <locale name="language.glk">
+            <nl><![CDATA[Gilaki]]></nl>
+        </locale>
+        <locale name="language.gmh">
+            <nl><![CDATA[Middelhoogduits]]></nl>
+        </locale>
+        <locale name="language.gn">
+            <nl><![CDATA[Guaraní]]></nl>
+        </locale>
+        <locale name="language.goh">
+            <nl><![CDATA[Oudhoogduits]]></nl>
+        </locale>
+        <locale name="language.gom">
+            <nl><![CDATA[Goa Konkani]]></nl>
+        </locale>
+        <locale name="language.gon">
+            <nl><![CDATA[Gondi]]></nl>
+        </locale>
+        <locale name="language.gor">
+            <nl><![CDATA[Gorontalo]]></nl>
+        </locale>
+        <locale name="language.got">
+            <nl><![CDATA[Gothisch]]></nl>
+        </locale>
+        <locale name="language.grb">
+            <nl><![CDATA[Grebo]]></nl>
+        </locale>
+        <locale name="language.grc">
+            <nl><![CDATA[Oudgrieks]]></nl>
+        </locale>
+        <locale name="language.gsw">
+            <nl><![CDATA[Zwitserduits]]></nl>
+        </locale>
+        <locale name="language.gu">
+            <nl><![CDATA[Gujarati]]></nl>
+        </locale>
+        <locale name="language.guc">
+            <nl><![CDATA[Wayuu]]></nl>
+        </locale>
+        <locale name="language.gur">
+            <nl><![CDATA[Gurune]]></nl>
+        </locale>
+        <locale name="language.guz">
+            <nl><![CDATA[Gusii]]></nl>
+        </locale>
+        <locale name="language.gv">
+            <nl><![CDATA[Manx]]></nl>
+        </locale>
+        <locale name="language.gwi">
+            <nl><![CDATA[Gwichʼin]]></nl>
+        </locale>
+        <locale name="language.ha">
+            <nl><![CDATA[Hausa]]></nl>
+        </locale>
+        <locale name="language.hai">
+            <nl><![CDATA[Haida]]></nl>
+        </locale>
+        <locale name="language.hak">
+            <nl><![CDATA[Hakka]]></nl>
+        </locale>
+        <locale name="language.haw">
+            <nl><![CDATA[Hawaïaans]]></nl>
+        </locale>
+        <locale name="language.he">
+            <nl><![CDATA[Hebreeuws]]></nl>
+        </locale>
+        <locale name="language.hi">
+            <nl><![CDATA[Hindi]]></nl>
+        </locale>
+        <locale name="language.hif">
+            <nl><![CDATA[Fijisch Hindi]]></nl>
+        </locale>
+        <locale name="language.hil">
+            <nl><![CDATA[Hiligaynon]]></nl>
+        </locale>
+        <locale name="language.hit">
+            <nl><![CDATA[Hettitisch]]></nl>
+        </locale>
+        <locale name="language.hmn">
+            <nl><![CDATA[Hmong]]></nl>
+        </locale>
+        <locale name="language.ho">
+            <nl><![CDATA[Hiri Motu]]></nl>
+        </locale>
+        <locale name="language.hr">
+            <nl><![CDATA[Kroatisch]]></nl>
+        </locale>
+        <locale name="language.hsb">
+            <nl><![CDATA[Oppersorbisch]]></nl>
+        </locale>
+        <locale name="language.hsn">
+            <nl><![CDATA[Xiangyu]]></nl>
+        </locale>
+        <locale name="language.ht">
+            <nl><![CDATA[Haïtiaans Creools]]></nl>
+        </locale>
+        <locale name="language.hu">
+            <nl><![CDATA[Hongaars]]></nl>
+        </locale>
+        <locale name="language.hup">
+            <nl><![CDATA[Hupa]]></nl>
+        </locale>
+        <locale name="language.hy">
+            <nl><![CDATA[Armeens]]></nl>
+        </locale>
+        <locale name="language.hz">
+            <nl><![CDATA[Herero]]></nl>
+        </locale>
+        <locale name="language.ia">
+            <nl><![CDATA[Interlingua]]></nl>
+        </locale>
+        <locale name="language.iba">
+            <nl><![CDATA[Iban]]></nl>
+        </locale>
+        <locale name="language.ibb">
+            <nl><![CDATA[Ibibio]]></nl>
+        </locale>
+        <locale name="language.id">
+            <nl><![CDATA[Indonesisch]]></nl>
+        </locale>
+        <locale name="language.ie">
+            <nl><![CDATA[Interlingue]]></nl>
+        </locale>
+        <locale name="language.ig">
+            <nl><![CDATA[Igbo]]></nl>
+        </locale>
+        <locale name="language.ii">
+            <nl><![CDATA[Yi]]></nl>
+        </locale>
+        <locale name="language.ik">
+            <nl><![CDATA[Inupiaq]]></nl>
+        </locale>
+        <locale name="language.ilo">
+            <nl><![CDATA[Iloko]]></nl>
+        </locale>
+        <locale name="language.inh">
+            <nl><![CDATA[Ingoesjetisch]]></nl>
+        </locale>
+        <locale name="language.io">
+            <nl><![CDATA[Ido]]></nl>
+        </locale>
+        <locale name="language.is">
+            <nl><![CDATA[IJslands]]></nl>
+        </locale>
+        <locale name="language.it">
+            <nl><![CDATA[Italiaans]]></nl>
+        </locale>
+        <locale name="language.iu">
+            <nl><![CDATA[Inuktitut]]></nl>
+        </locale>
+        <locale name="language.izh">
+            <nl><![CDATA[Ingrisch]]></nl>
+        </locale>
+        <locale name="language.ja">
+            <nl><![CDATA[Japans]]></nl>
+        </locale>
+        <locale name="language.jam">
+            <nl><![CDATA[Jamaicaans Creools]]></nl>
+        </locale>
+        <locale name="language.jbo">
+            <nl><![CDATA[Lojban]]></nl>
+        </locale>
+        <locale name="language.jgo">
+            <nl><![CDATA[Ngomba]]></nl>
+        </locale>
+        <locale name="language.jmc">
+            <nl><![CDATA[Machame]]></nl>
+        </locale>
+        <locale name="language.jpr">
+            <nl><![CDATA[Judeo-Perzisch]]></nl>
+        </locale>
+        <locale name="language.jrb">
+            <nl><![CDATA[Judeo-Arabisch]]></nl>
+        </locale>
+        <locale name="language.jut">
+            <nl><![CDATA[Jutlands]]></nl>
+        </locale>
+        <locale name="language.jv">
+            <nl><![CDATA[Javaans]]></nl>
+        </locale>
+        <locale name="language.ka">
+            <nl><![CDATA[Georgisch]]></nl>
+        </locale>
+        <locale name="language.kaa">
+            <nl><![CDATA[Karakalpaks]]></nl>
+        </locale>
+        <locale name="language.kab">
+            <nl><![CDATA[Kabylisch]]></nl>
+        </locale>
+        <locale name="language.kac">
+            <nl><![CDATA[Kachin]]></nl>
+        </locale>
+        <locale name="language.kaj">
+            <nl><![CDATA[Jju]]></nl>
+        </locale>
+        <locale name="language.kam">
+            <nl><![CDATA[Kamba]]></nl>
+        </locale>
+        <locale name="language.kaw">
+            <nl><![CDATA[Kawi]]></nl>
+        </locale>
+        <locale name="language.kbd">
+            <nl><![CDATA[Kabardisch]]></nl>
+        </locale>
+        <locale name="language.kbl">
+            <nl><![CDATA[Kanembu]]></nl>
+        </locale>
+        <locale name="language.kcg">
+            <nl><![CDATA[Tyap]]></nl>
+        </locale>
+        <locale name="language.kde">
+            <nl><![CDATA[Makonde]]></nl>
+        </locale>
+        <locale name="language.kea">
+            <nl><![CDATA[Kaapverdisch Creools]]></nl>
+        </locale>
+        <locale name="language.ken">
+            <nl><![CDATA[Kenyang]]></nl>
+        </locale>
+        <locale name="language.kfo">
+            <nl><![CDATA[Koro]]></nl>
+        </locale>
+        <locale name="language.kg">
+            <nl><![CDATA[Kongo]]></nl>
+        </locale>
+        <locale name="language.kgp">
+            <nl><![CDATA[Kaingang]]></nl>
+        </locale>
+        <locale name="language.kha">
+            <nl><![CDATA[Khasi]]></nl>
+        </locale>
+        <locale name="language.kho">
+            <nl><![CDATA[Khotanees]]></nl>
+        </locale>
+        <locale name="language.khq">
+            <nl><![CDATA[Koyra Chiini]]></nl>
+        </locale>
+        <locale name="language.khw">
+            <nl><![CDATA[Khowar]]></nl>
+        </locale>
+        <locale name="language.ki">
+            <nl><![CDATA[Gikuyu]]></nl>
+        </locale>
+        <locale name="language.kiu">
+            <nl><![CDATA[Kirmanckî]]></nl>
+        </locale>
+        <locale name="language.kj">
+            <nl><![CDATA[Kuanyama]]></nl>
+        </locale>
+        <locale name="language.kk">
+            <nl><![CDATA[Kazachs]]></nl>
+        </locale>
+        <locale name="language.kkj">
+            <nl><![CDATA[Kako]]></nl>
+        </locale>
+        <locale name="language.kl">
+            <nl><![CDATA[Groenlands]]></nl>
+        </locale>
+        <locale name="language.kln">
+            <nl><![CDATA[Kalenjin]]></nl>
+        </locale>
+        <locale name="language.km">
+            <nl><![CDATA[Khmer]]></nl>
+        </locale>
+        <locale name="language.kmb">
+            <nl><![CDATA[Kimbundu]]></nl>
+        </locale>
+        <locale name="language.kn">
+            <nl><![CDATA[Kannada]]></nl>
+        </locale>
+        <locale name="language.ko">
+            <nl><![CDATA[Koreaans]]></nl>
+        </locale>
+        <locale name="language.koi">
+            <nl><![CDATA[Komi-Permjaaks]]></nl>
+        </locale>
+        <locale name="language.kok">
+            <nl><![CDATA[Konkani]]></nl>
+        </locale>
+        <locale name="language.kos">
+            <nl><![CDATA[Kosraeaans]]></nl>
+        </locale>
+        <locale name="language.kpe">
+            <nl><![CDATA[Kpelle]]></nl>
+        </locale>
+        <locale name="language.kr">
+            <nl><![CDATA[Kanuri]]></nl>
+        </locale>
+        <locale name="language.krc">
+            <nl><![CDATA[Karatsjaj-Balkarisch]]></nl>
+        </locale>
+        <locale name="language.kri">
+            <nl><![CDATA[Krio]]></nl>
+        </locale>
+        <locale name="language.krj">
+            <nl><![CDATA[Kinaray-a]]></nl>
+        </locale>
+        <locale name="language.krl">
+            <nl><![CDATA[Karelisch]]></nl>
+        </locale>
+        <locale name="language.kru">
+            <nl><![CDATA[Kurukh]]></nl>
+        </locale>
+        <locale name="language.ks">
+            <nl><![CDATA[Kasjmiri]]></nl>
+        </locale>
+        <locale name="language.ksb">
+            <nl><![CDATA[Shambala]]></nl>
+        </locale>
+        <locale name="language.ksf">
+            <nl><![CDATA[Bafia]]></nl>
+        </locale>
+        <locale name="language.ksh">
+            <nl><![CDATA[Kölsch]]></nl>
+        </locale>
+        <locale name="language.ku">
+            <nl><![CDATA[Koerdisch]]></nl>
+        </locale>
+        <locale name="language.kum">
+            <nl><![CDATA[Koemuks]]></nl>
+        </locale>
+        <locale name="language.kut">
+            <nl><![CDATA[Kutenai]]></nl>
+        </locale>
+        <locale name="language.kv">
+            <nl><![CDATA[Komi]]></nl>
+        </locale>
+        <locale name="language.kw">
+            <nl><![CDATA[Cornish]]></nl>
+        </locale>
+        <locale name="language.ky">
+            <nl><![CDATA[Kirgizisch]]></nl>
+        </locale>
+        <locale name="language.ky-alt-variant">
+            <nl><![CDATA[Kirgizisch]]></nl>
+        </locale>
+        <locale name="language.la">
+            <nl><![CDATA[Latijn]]></nl>
+        </locale>
+        <locale name="language.lad">
+            <nl><![CDATA[Ladino]]></nl>
+        </locale>
+        <locale name="language.lag">
+            <nl><![CDATA[Langi]]></nl>
+        </locale>
+        <locale name="language.lah">
+            <nl><![CDATA[Lahnda]]></nl>
+        </locale>
+        <locale name="language.lam">
+            <nl><![CDATA[Lamba]]></nl>
+        </locale>
+        <locale name="language.lb">
+            <nl><![CDATA[Luxemburgs]]></nl>
+        </locale>
+        <locale name="language.lez">
+            <nl><![CDATA[Lezgisch]]></nl>
+        </locale>
+        <locale name="language.lfn">
+            <nl><![CDATA[Lingua Franca Nova]]></nl>
+        </locale>
+        <locale name="language.lg">
+            <nl><![CDATA[Luganda]]></nl>
+        </locale>
+        <locale name="language.li">
+            <nl><![CDATA[Limburgs]]></nl>
+        </locale>
+        <locale name="language.lij">
+            <nl><![CDATA[Ligurisch]]></nl>
+        </locale>
+        <locale name="language.liv">
+            <nl><![CDATA[Lijfs]]></nl>
+        </locale>
+        <locale name="language.lkt">
+            <nl><![CDATA[Lakota]]></nl>
+        </locale>
+        <locale name="language.lmo">
+            <nl><![CDATA[Lombardisch]]></nl>
+        </locale>
+        <locale name="language.ln">
+            <nl><![CDATA[Lingala]]></nl>
+        </locale>
+        <locale name="language.lo">
+            <nl><![CDATA[Laotiaans]]></nl>
+        </locale>
+        <locale name="language.lol">
+            <nl><![CDATA[Mongo]]></nl>
+        </locale>
+        <locale name="language.loz">
+            <nl><![CDATA[Lozi]]></nl>
+        </locale>
+        <locale name="language.lrc">
+            <nl><![CDATA[Noordelijk Luri]]></nl>
+        </locale>
+        <locale name="language.lt">
+            <nl><![CDATA[Litouws]]></nl>
+        </locale>
+        <locale name="language.ltg">
+            <nl><![CDATA[Letgaals]]></nl>
+        </locale>
+        <locale name="language.lu">
+            <nl><![CDATA[Luba-Katanga]]></nl>
+        </locale>
+        <locale name="language.lua">
+            <nl><![CDATA[Luba-Lulua]]></nl>
+        </locale>
+        <locale name="language.lui">
+            <nl><![CDATA[Luiseno]]></nl>
+        </locale>
+        <locale name="language.lun">
+            <nl><![CDATA[Lunda]]></nl>
+        </locale>
+        <locale name="language.luo">
+            <nl><![CDATA[Luo]]></nl>
+        </locale>
+        <locale name="language.lus">
+            <nl><![CDATA[Mizo]]></nl>
+        </locale>
+        <locale name="language.luy">
+            <nl><![CDATA[Luyia]]></nl>
+        </locale>
+        <locale name="language.lv">
+            <nl><![CDATA[Lets]]></nl>
+        </locale>
+        <locale name="language.lzh">
+            <nl><![CDATA[Klassiek Chinees]]></nl>
+        </locale>
+        <locale name="language.lzz">
+            <nl><![CDATA[Lazisch]]></nl>
+        </locale>
+        <locale name="language.mad">
+            <nl><![CDATA[Madoerees]]></nl>
+        </locale>
+        <locale name="language.maf">
+            <nl><![CDATA[Mafa]]></nl>
+        </locale>
+        <locale name="language.mag">
+            <nl><![CDATA[Magahi]]></nl>
+        </locale>
+        <locale name="language.mai">
+            <nl><![CDATA[Maithili]]></nl>
+        </locale>
+        <locale name="language.mak">
+            <nl><![CDATA[Makassaars]]></nl>
+        </locale>
+        <locale name="language.man">
+            <nl><![CDATA[Mandingo]]></nl>
+        </locale>
+        <locale name="language.mas">
+            <nl><![CDATA[Maa]]></nl>
+        </locale>
+        <locale name="language.mde">
+            <nl><![CDATA[Maba]]></nl>
+        </locale>
+        <locale name="language.mdf">
+            <nl><![CDATA[Moksja]]></nl>
+        </locale>
+        <locale name="language.mdh">
+            <nl><![CDATA[Maguindanao]]></nl>
+        </locale>
+        <locale name="language.mdr">
+            <nl><![CDATA[Mandar]]></nl>
+        </locale>
+        <locale name="language.men">
+            <nl><![CDATA[Mende]]></nl>
+        </locale>
+        <locale name="language.mer">
+            <nl><![CDATA[Meru]]></nl>
+        </locale>
+        <locale name="language.mfe">
+            <nl><![CDATA[Morisyen]]></nl>
+        </locale>
+        <locale name="language.mg">
+            <nl><![CDATA[Malagassisch]]></nl>
+        </locale>
+        <locale name="language.mga">
+            <nl><![CDATA[Middeliers]]></nl>
+        </locale>
+        <locale name="language.mgh">
+            <nl><![CDATA[Makhuwa-Meetto]]></nl>
+        </locale>
+        <locale name="language.mgo">
+            <nl><![CDATA[Meta’]]></nl>
+        </locale>
+        <locale name="language.mh">
+            <nl><![CDATA[Marshallees]]></nl>
+        </locale>
+        <locale name="language.mi">
+            <nl><![CDATA[Maori]]></nl>
+        </locale>
+        <locale name="language.mic">
+            <nl><![CDATA[Mi’kmaq]]></nl>
+        </locale>
+        <locale name="language.min">
+            <nl><![CDATA[Minangkabau]]></nl>
+        </locale>
+        <locale name="language.mis">
+            <nl><![CDATA[Niet-gecodeerde talen]]></nl>
+        </locale>
+        <locale name="language.mk">
+            <nl><![CDATA[Macedonisch]]></nl>
+        </locale>
+        <locale name="language.ml">
+            <nl><![CDATA[Malayalam]]></nl>
+        </locale>
+        <locale name="language.mn">
+            <nl><![CDATA[Mongools]]></nl>
+        </locale>
+        <locale name="language.mnc">
+            <nl><![CDATA[Mantsjoe]]></nl>
+        </locale>
+        <locale name="language.mni">
+            <nl><![CDATA[Meitei]]></nl>
+        </locale>
+        <locale name="language.moh">
+            <nl><![CDATA[Mohawk]]></nl>
+        </locale>
+        <locale name="language.mos">
+            <nl><![CDATA[Mossi]]></nl>
+        </locale>
+        <locale name="language.mr">
+            <nl><![CDATA[Marathi]]></nl>
+        </locale>
+        <locale name="language.mrj">
+            <nl><![CDATA[West-Mari]]></nl>
+        </locale>
+        <locale name="language.ms">
+            <nl><![CDATA[Maleis]]></nl>
+        </locale>
+        <locale name="language.mt">
+            <nl><![CDATA[Maltees]]></nl>
+        </locale>
+        <locale name="language.mua">
+            <nl><![CDATA[Mundang]]></nl>
+        </locale>
+        <locale name="language.mul">
+            <nl><![CDATA[meerdere talen]]></nl>
+        </locale>
+        <locale name="language.mus">
+            <nl><![CDATA[Creek]]></nl>
+        </locale>
+        <locale name="language.mwl">
+            <nl><![CDATA[Mirandees]]></nl>
+        </locale>
+        <locale name="language.mwr">
+            <nl><![CDATA[Marwari]]></nl>
+        </locale>
+        <locale name="language.mwv">
+            <nl><![CDATA[Mentawai]]></nl>
+        </locale>
+        <locale name="language.my">
+            <nl><![CDATA[Birmaans]]></nl>
+        </locale>
+        <locale name="language.my-alt-variant">
+            <nl><![CDATA[Myanmarees]]></nl>
+        </locale>
+        <locale name="language.mye">
+            <nl><![CDATA[Myene]]></nl>
+        </locale>
+        <locale name="language.myv">
+            <nl><![CDATA[Erzja]]></nl>
+        </locale>
+        <locale name="language.mzn">
+            <nl><![CDATA[Mazanderani]]></nl>
+        </locale>
+        <locale name="language.na">
+            <nl><![CDATA[Nauruaans]]></nl>
+        </locale>
+        <locale name="language.nan">
+            <nl><![CDATA[Minnanyu]]></nl>
+        </locale>
+        <locale name="language.nap">
+            <nl><![CDATA[Napolitaans]]></nl>
+        </locale>
+        <locale name="language.naq">
+            <nl><![CDATA[Nama]]></nl>
+        </locale>
+        <locale name="language.nb">
+            <nl><![CDATA[Noors - Bokmål]]></nl>
+        </locale>
+        <locale name="language.nd">
+            <nl><![CDATA[Noord-Ndebele]]></nl>
+        </locale>
+        <locale name="language.nds">
+            <nl><![CDATA[Nedersaksisch]]></nl>
+        </locale>
+        <locale name="language.nds-NL">
+            <nl><![CDATA[Nederduits]]></nl>
+        </locale>
+        <locale name="language.ne">
+            <nl><![CDATA[Nepalees]]></nl>
+        </locale>
+        <locale name="language.new">
+            <nl><![CDATA[Newari]]></nl>
+        </locale>
+        <locale name="language.ng">
+            <nl><![CDATA[Ndonga]]></nl>
+        </locale>
+        <locale name="language.nia">
+            <nl><![CDATA[Nias]]></nl>
+        </locale>
+        <locale name="language.niu">
+            <nl><![CDATA[Niueaans]]></nl>
+        </locale>
+        <locale name="language.njo">
+            <nl><![CDATA[Ao Naga]]></nl>
+        </locale>
+        <locale name="language.nl">
+            <nl><![CDATA[Nederlands]]></nl>
+        </locale>
+        <locale name="language.nl-BE">
+            <nl><![CDATA[Vlaams]]></nl>
+        </locale>
+        <locale name="language.nmg">
+            <nl><![CDATA[Ngumba]]></nl>
+        </locale>
+        <locale name="language.nn">
+            <nl><![CDATA[Noors - Nynorsk]]></nl>
+        </locale>
+        <locale name="language.nnh">
+            <nl><![CDATA[Ngiemboon]]></nl>
+        </locale>
+        <locale name="language.no">
+            <nl><![CDATA[Noors]]></nl>
+        </locale>
+        <locale name="language.nog">
+            <nl><![CDATA[Nogai]]></nl>
+        </locale>
+        <locale name="language.non">
+            <nl><![CDATA[Oudnoors]]></nl>
+        </locale>
+        <locale name="language.nov">
+            <nl><![CDATA[Novial]]></nl>
+        </locale>
+        <locale name="language.nqo">
+            <nl><![CDATA[N’Ko]]></nl>
+        </locale>
+        <locale name="language.nr">
+            <nl><![CDATA[Zuid-Ndbele]]></nl>
+        </locale>
+        <locale name="language.nso">
+            <nl><![CDATA[Noord-Sotho]]></nl>
+        </locale>
+        <locale name="language.nus">
+            <nl><![CDATA[Nuer]]></nl>
+        </locale>
+        <locale name="language.nv">
+            <nl><![CDATA[Navajo]]></nl>
+        </locale>
+        <locale name="language.nwc">
+            <nl><![CDATA[Klassiek Nepalbhasa]]></nl>
+        </locale>
+        <locale name="language.ny">
+            <nl><![CDATA[Nyanja]]></nl>
+        </locale>
+        <locale name="language.nym">
+            <nl><![CDATA[Nyamwezi]]></nl>
+        </locale>
+        <locale name="language.nyn">
+            <nl><![CDATA[Nyankole]]></nl>
+        </locale>
+        <locale name="language.nyo">
+            <nl><![CDATA[Nyoro]]></nl>
+        </locale>
+        <locale name="language.nzi">
+            <nl><![CDATA[Nzima]]></nl>
+        </locale>
+        <locale name="language.oc">
+            <nl><![CDATA[Occitaans]]></nl>
+        </locale>
+        <locale name="language.oj">
+            <nl><![CDATA[Ojibwa]]></nl>
+        </locale>
+        <locale name="language.om">
+            <nl><![CDATA[Afaan Oromo]]></nl>
+        </locale>
+        <locale name="language.or">
+            <nl><![CDATA[Odia]]></nl>
+        </locale>
+        <locale name="language.os">
+            <nl><![CDATA[Ossetisch]]></nl>
+        </locale>
+        <locale name="language.osa">
+            <nl><![CDATA[Osage]]></nl>
+        </locale>
+        <locale name="language.ota">
+            <nl><![CDATA[Ottomaans-Turks]]></nl>
+        </locale>
+        <locale name="language.pa">
+            <nl><![CDATA[Punjabi]]></nl>
+        </locale>
+        <locale name="language.pag">
+            <nl><![CDATA[Pangasinan]]></nl>
+        </locale>
+        <locale name="language.pal">
+            <nl><![CDATA[Pahlavi]]></nl>
+        </locale>
+        <locale name="language.pam">
+            <nl><![CDATA[Pampanga]]></nl>
+        </locale>
+        <locale name="language.pap">
+            <nl><![CDATA[Papiaments]]></nl>
+        </locale>
+        <locale name="language.pau">
+            <nl><![CDATA[Palaus]]></nl>
+        </locale>
+        <locale name="language.pcd">
+            <nl><![CDATA[Picardisch]]></nl>
+        </locale>
+        <locale name="language.pdc">
+            <nl><![CDATA[Pennsylvania-Duits]]></nl>
+        </locale>
+        <locale name="language.pdt">
+            <nl><![CDATA[Plautdietsch]]></nl>
+        </locale>
+        <locale name="language.peo">
+            <nl><![CDATA[Oudperzisch]]></nl>
+        </locale>
+        <locale name="language.pfl">
+            <nl><![CDATA[Paltsisch]]></nl>
+        </locale>
+        <locale name="language.phn">
+            <nl><![CDATA[Foenicisch]]></nl>
+        </locale>
+        <locale name="language.pi">
+            <nl><![CDATA[Pali]]></nl>
+        </locale>
+        <locale name="language.pl">
+            <nl><![CDATA[Pools]]></nl>
+        </locale>
+        <locale name="language.pms">
+            <nl><![CDATA[Piëmontees]]></nl>
+        </locale>
+        <locale name="language.pnt">
+            <nl><![CDATA[Pontisch]]></nl>
+        </locale>
+        <locale name="language.pon">
+            <nl><![CDATA[Pohnpeiaans]]></nl>
+        </locale>
+        <locale name="language.prg">
+            <nl><![CDATA[Oudpruisisch]]></nl>
+        </locale>
+        <locale name="language.pro">
+            <nl><![CDATA[Oudprovençaals]]></nl>
+        </locale>
+        <locale name="language.ps">
+            <nl><![CDATA[Pasjtoe]]></nl>
+        </locale>
+        <locale name="language.ps-alt-variant">
+            <nl><![CDATA[Pasjtoe]]></nl>
+        </locale>
+        <locale name="language.pt">
+            <nl><![CDATA[Portugees]]></nl>
+        </locale>
+        <locale name="language.pt-BR">
+            <nl><![CDATA[Portugees (Brazilië)]]></nl>
+        </locale>
+        <locale name="language.pt-PT">
+            <nl><![CDATA[Portugees (Portugal)]]></nl>
+        </locale>
+        <locale name="language.qu">
+            <nl><![CDATA[Quechua]]></nl>
+        </locale>
+        <locale name="language.quc">
+            <nl><![CDATA[K’iche’]]></nl>
+        </locale>
+        <locale name="language.qug">
+            <nl><![CDATA[Kichwa]]></nl>
+        </locale>
+        <locale name="language.raj">
+            <nl><![CDATA[Rajasthani]]></nl>
+        </locale>
+        <locale name="language.rap">
+            <nl><![CDATA[Rapanui]]></nl>
+        </locale>
+        <locale name="language.rar">
+            <nl><![CDATA[Rarotongan]]></nl>
+        </locale>
+        <locale name="language.rgn">
+            <nl><![CDATA[Romagnol]]></nl>
+        </locale>
+        <locale name="language.rif">
+            <nl><![CDATA[Riffijns]]></nl>
+        </locale>
+        <locale name="language.rm">
+            <nl><![CDATA[Reto-Romaans]]></nl>
+        </locale>
+        <locale name="language.rn">
+            <nl><![CDATA[Kirundi]]></nl>
+        </locale>
+        <locale name="language.ro">
+            <nl><![CDATA[Roemeens]]></nl>
+        </locale>
+        <locale name="language.ro-MD">
+            <nl><![CDATA[Roemeens (Moldavië)]]></nl>
+        </locale>
+        <locale name="language.rof">
+            <nl><![CDATA[Rombo]]></nl>
+        </locale>
+        <locale name="language.rom">
+            <nl><![CDATA[Romani]]></nl>
+        </locale>
+        <locale name="language.root">
+            <nl><![CDATA[Root]]></nl>
+        </locale>
+        <locale name="language.rtm">
+            <nl><![CDATA[Rotumaans]]></nl>
+        </locale>
+        <locale name="language.ru">
+            <nl><![CDATA[Russisch]]></nl>
+        </locale>
+        <locale name="language.rue">
+            <nl><![CDATA[Roetheens]]></nl>
+        </locale>
+        <locale name="language.rug">
+            <nl><![CDATA[Roviana]]></nl>
+        </locale>
+        <locale name="language.rup">
+            <nl><![CDATA[Aroemeens]]></nl>
+        </locale>
+        <locale name="language.rw">
+            <nl><![CDATA[Kinyarwanda]]></nl>
+        </locale>
+        <locale name="language.rwk">
+            <nl><![CDATA[Rwa]]></nl>
+        </locale>
+        <locale name="language.sa">
+            <nl><![CDATA[Sanskriet]]></nl>
+        </locale>
+        <locale name="language.sad">
+            <nl><![CDATA[Sandawe]]></nl>
+        </locale>
+        <locale name="language.sah">
+            <nl><![CDATA[Jakoets]]></nl>
+        </locale>
+        <locale name="language.sam">
+            <nl><![CDATA[Samaritaans-Aramees]]></nl>
+        </locale>
+        <locale name="language.saq">
+            <nl><![CDATA[Samburu]]></nl>
+        </locale>
+        <locale name="language.sas">
+            <nl><![CDATA[Sasak]]></nl>
+        </locale>
+        <locale name="language.sat">
+            <nl><![CDATA[Santali]]></nl>
+        </locale>
+        <locale name="language.saz">
+            <nl><![CDATA[Saurashtra]]></nl>
+        </locale>
+        <locale name="language.sba">
+            <nl><![CDATA[Ngambay]]></nl>
+        </locale>
+        <locale name="language.sbp">
+            <nl><![CDATA[Sangu]]></nl>
+        </locale>
+        <locale name="language.sc">
+            <nl><![CDATA[Sardijns]]></nl>
+        </locale>
+        <locale name="language.scn">
+            <nl><![CDATA[Siciliaans]]></nl>
+        </locale>
+        <locale name="language.sco">
+            <nl><![CDATA[Schots]]></nl>
+        </locale>
+        <locale name="language.sd">
+            <nl><![CDATA[Sindhi]]></nl>
+        </locale>
+        <locale name="language.sdc">
+            <nl><![CDATA[Sassarees]]></nl>
+        </locale>
+        <locale name="language.sdh">
+            <nl><![CDATA[Pahlavani]]></nl>
+        </locale>
+        <locale name="language.se">
+            <nl><![CDATA[Noord-Samisch]]></nl>
+        </locale>
+        <locale name="language.see">
+            <nl><![CDATA[Seneca]]></nl>
+        </locale>
+        <locale name="language.seh">
+            <nl><![CDATA[Sena]]></nl>
+        </locale>
+        <locale name="language.sei">
+            <nl><![CDATA[Seri]]></nl>
+        </locale>
+        <locale name="language.sel">
+            <nl><![CDATA[Selkoeps]]></nl>
+        </locale>
+        <locale name="language.ses">
+            <nl><![CDATA[Koyraboro Senni]]></nl>
+        </locale>
+        <locale name="language.sg">
+            <nl><![CDATA[Sango]]></nl>
+        </locale>
+        <locale name="language.sga">
+            <nl><![CDATA[Oudiers]]></nl>
+        </locale>
+        <locale name="language.sgs">
+            <nl><![CDATA[Samogitisch]]></nl>
+        </locale>
+        <locale name="language.sh">
+            <nl><![CDATA[Servo-Kroatisch]]></nl>
+        </locale>
+        <locale name="language.shi">
+            <nl><![CDATA[Tashelhiyt]]></nl>
+        </locale>
+        <locale name="language.shn">
+            <nl><![CDATA[Shan]]></nl>
+        </locale>
+        <locale name="language.shu">
+            <nl><![CDATA[Tsjadisch Arabisch]]></nl>
+        </locale>
+        <locale name="language.si">
+            <nl><![CDATA[Singalees]]></nl>
+        </locale>
+        <locale name="language.sid">
+            <nl><![CDATA[Sidamo]]></nl>
+        </locale>
+        <locale name="language.sk">
+            <nl><![CDATA[Slowaaks]]></nl>
+        </locale>
+        <locale name="language.sl">
+            <nl><![CDATA[Sloveens]]></nl>
+        </locale>
+        <locale name="language.sli">
+            <nl><![CDATA[Silezisch Duits]]></nl>
+        </locale>
+        <locale name="language.sly">
+            <nl><![CDATA[Selayar]]></nl>
+        </locale>
+        <locale name="language.sm">
+            <nl><![CDATA[Samoaans]]></nl>
+        </locale>
+        <locale name="language.sma">
+            <nl><![CDATA[Zuid-Samisch]]></nl>
+        </locale>
+        <locale name="language.smj">
+            <nl><![CDATA[Lule-Samisch]]></nl>
+        </locale>
+        <locale name="language.smn">
+            <nl><![CDATA[Inari-Samisch]]></nl>
+        </locale>
+        <locale name="language.sms">
+            <nl><![CDATA[Skolt-Samisch]]></nl>
+        </locale>
+        <locale name="language.sn">
+            <nl><![CDATA[Shona]]></nl>
+        </locale>
+        <locale name="language.snk">
+            <nl><![CDATA[Soninke]]></nl>
+        </locale>
+        <locale name="language.so">
+            <nl><![CDATA[Somalisch]]></nl>
+        </locale>
+        <locale name="language.sog">
+            <nl><![CDATA[Sogdisch]]></nl>
+        </locale>
+        <locale name="language.sq">
+            <nl><![CDATA[Albanees]]></nl>
+        </locale>
+        <locale name="language.sr">
+            <nl><![CDATA[Servisch]]></nl>
+        </locale>
+        <locale name="language.srn">
+            <nl><![CDATA[Sranantongo]]></nl>
+        </locale>
+        <locale name="language.srr">
+            <nl><![CDATA[Serer]]></nl>
+        </locale>
+        <locale name="language.ss">
+            <nl><![CDATA[Swazi]]></nl>
+        </locale>
+        <locale name="language.ssy">
+            <nl><![CDATA[Saho]]></nl>
+        </locale>
+        <locale name="language.st">
+            <nl><![CDATA[Zuid-Sotho]]></nl>
+        </locale>
+        <locale name="language.stq">
+            <nl><![CDATA[Saterfries]]></nl>
+        </locale>
+        <locale name="language.su">
+            <nl><![CDATA[Soendanees]]></nl>
+        </locale>
+        <locale name="language.suk">
+            <nl><![CDATA[Sukuma]]></nl>
+        </locale>
+        <locale name="language.sus">
+            <nl><![CDATA[Soesoe]]></nl>
+        </locale>
+        <locale name="language.sux">
+            <nl><![CDATA[Soemerisch]]></nl>
+        </locale>
+        <locale name="language.sv">
+            <nl><![CDATA[Zweeds]]></nl>
+        </locale>
+        <locale name="language.sw">
+            <nl><![CDATA[Swahili]]></nl>
+        </locale>
+        <locale name="language.sw-CD">
+            <nl><![CDATA[Swahili (Congo-Kinshasa)]]></nl>
+        </locale>
+        <locale name="language.swb">
+            <nl><![CDATA[Shimaore]]></nl>
+        </locale>
+        <locale name="language.syc">
+            <nl><![CDATA[Klassiek Syrisch]]></nl>
+        </locale>
+        <locale name="language.syr">
+            <nl><![CDATA[Syrisch]]></nl>
+        </locale>
+        <locale name="language.szl">
+            <nl><![CDATA[Silezisch]]></nl>
+        </locale>
+        <locale name="language.ta">
+            <nl><![CDATA[Tamil]]></nl>
+        </locale>
+        <locale name="language.tcy">
+            <nl><![CDATA[Tulu]]></nl>
+        </locale>
+        <locale name="language.te">
+            <nl><![CDATA[Telugu]]></nl>
+        </locale>
+        <locale name="language.tem">
+            <nl><![CDATA[Timne]]></nl>
+        </locale>
+        <locale name="language.teo">
+            <nl><![CDATA[Teso]]></nl>
+        </locale>
+        <locale name="language.ter">
+            <nl><![CDATA[Tereno]]></nl>
+        </locale>
+        <locale name="language.tet">
+            <nl><![CDATA[Tetun]]></nl>
+        </locale>
+        <locale name="language.tg">
+            <nl><![CDATA[Tadzjieks]]></nl>
+        </locale>
+        <locale name="language.th">
+            <nl><![CDATA[Thai]]></nl>
+        </locale>
+        <locale name="language.ti">
+            <nl><![CDATA[Tigrinya]]></nl>
+        </locale>
+        <locale name="language.tig">
+            <nl><![CDATA[Tigre]]></nl>
+        </locale>
+        <locale name="language.tiv">
+            <nl><![CDATA[Tiv]]></nl>
+        </locale>
+        <locale name="language.tk">
+            <nl><![CDATA[Turkmeens]]></nl>
+        </locale>
+        <locale name="language.tkl">
+            <nl><![CDATA[Tokelaus]]></nl>
+        </locale>
+        <locale name="language.tkr">
+            <nl><![CDATA[Tsakhur]]></nl>
+        </locale>
+        <locale name="language.tl">
+            <nl><![CDATA[Tagalog]]></nl>
+        </locale>
+        <locale name="language.tlh">
+            <nl><![CDATA[Klingon]]></nl>
+        </locale>
+        <locale name="language.tli">
+            <nl><![CDATA[Tlingit]]></nl>
+        </locale>
+        <locale name="language.tly">
+            <nl><![CDATA[Talysh]]></nl>
+        </locale>
+        <locale name="language.tmh">
+            <nl><![CDATA[Tamashek]]></nl>
+        </locale>
+        <locale name="language.tn">
+            <nl><![CDATA[Tswana]]></nl>
+        </locale>
+        <locale name="language.to">
+            <nl><![CDATA[Tongaans]]></nl>
+        </locale>
+        <locale name="language.tog">
+            <nl><![CDATA[Nyasa Tonga]]></nl>
+        </locale>
+        <locale name="language.tpi">
+            <nl><![CDATA[Tok Pisin]]></nl>
+        </locale>
+        <locale name="language.tr">
+            <nl><![CDATA[Turks]]></nl>
+        </locale>
+        <locale name="language.tru">
+            <nl><![CDATA[Turoyo]]></nl>
+        </locale>
+        <locale name="language.trv">
+            <nl><![CDATA[Taroko]]></nl>
+        </locale>
+        <locale name="language.ts">
+            <nl><![CDATA[Tsonga]]></nl>
+        </locale>
+        <locale name="language.tsd">
+            <nl><![CDATA[Tsakonisch]]></nl>
+        </locale>
+        <locale name="language.tsi">
+            <nl><![CDATA[Tsimshian]]></nl>
+        </locale>
+        <locale name="language.tt">
+            <nl><![CDATA[Tataars]]></nl>
+        </locale>
+        <locale name="language.ttt">
+            <nl><![CDATA[Moslim Tat]]></nl>
+        </locale>
+        <locale name="language.tum">
+            <nl><![CDATA[Toemboeka]]></nl>
+        </locale>
+        <locale name="language.tvl">
+            <nl><![CDATA[Tuvaluaans]]></nl>
+        </locale>
+        <locale name="language.tw">
+            <nl><![CDATA[Twi]]></nl>
+        </locale>
+        <locale name="language.twq">
+            <nl><![CDATA[Tasawaq]]></nl>
+        </locale>
+        <locale name="language.ty">
+            <nl><![CDATA[Tahitiaans]]></nl>
+        </locale>
+        <locale name="language.tyv">
+            <nl><![CDATA[Toevaans]]></nl>
+        </locale>
+        <locale name="language.tzm">
+            <nl><![CDATA[Tamazight (Centraal-Marokko)]]></nl>
+        </locale>
+        <locale name="language.udm">
+            <nl><![CDATA[Oedmoerts]]></nl>
+        </locale>
+        <locale name="language.ug">
+            <nl><![CDATA[Oeigoers]]></nl>
+        </locale>
+        <locale name="language.ug-alt-variant">
+            <nl><![CDATA[Oeigoers]]></nl>
+        </locale>
+        <locale name="language.uga">
+            <nl><![CDATA[Oegaritisch]]></nl>
+        </locale>
+        <locale name="language.uk">
+            <nl><![CDATA[Oekraïens]]></nl>
+        </locale>
+        <locale name="language.umb">
+            <nl><![CDATA[Umbundu]]></nl>
+        </locale>
+        <locale name="language.und">
+            <nl><![CDATA[onbekende taal]]></nl>
+        </locale>
+        <locale name="language.ur">
+            <nl><![CDATA[Urdu]]></nl>
+        </locale>
+        <locale name="language.uz">
+            <nl><![CDATA[Oezbeeks]]></nl>
+        </locale>
+        <locale name="language.vai">
+            <nl><![CDATA[Vai]]></nl>
+        </locale>
+        <locale name="language.ve">
+            <nl><![CDATA[Venda]]></nl>
+        </locale>
+        <locale name="language.vec">
+            <nl><![CDATA[Venetiaans]]></nl>
+        </locale>
+        <locale name="language.vep">
+            <nl><![CDATA[Wepsisch]]></nl>
+        </locale>
+        <locale name="language.vi">
+            <nl><![CDATA[Vietnamees]]></nl>
+        </locale>
+        <locale name="language.vls">
+            <nl><![CDATA[West-Vlaams]]></nl>
+        </locale>
+        <locale name="language.vmf">
+            <nl><![CDATA[Opperfrankisch]]></nl>
+        </locale>
+        <locale name="language.vo">
+            <nl><![CDATA[Volapük]]></nl>
+        </locale>
+        <locale name="language.vot">
+            <nl><![CDATA[Votisch]]></nl>
+        </locale>
+        <locale name="language.vro">
+            <nl><![CDATA[Võro]]></nl>
+        </locale>
+        <locale name="language.vun">
+            <nl><![CDATA[Vunjo]]></nl>
+        </locale>
+        <locale name="language.wa">
+            <nl><![CDATA[Waals]]></nl>
+        </locale>
+        <locale name="language.wae">
+            <nl><![CDATA[Walser]]></nl>
+        </locale>
+        <locale name="language.wal">
+            <nl><![CDATA[Wolaytta]]></nl>
+        </locale>
+        <locale name="language.war">
+            <nl><![CDATA[Waray]]></nl>
+        </locale>
+        <locale name="language.was">
+            <nl><![CDATA[Washo]]></nl>
+        </locale>
+        <locale name="language.wbp">
+            <nl><![CDATA[Warlpiri]]></nl>
+        </locale>
+        <locale name="language.wo">
+            <nl><![CDATA[Wolof]]></nl>
+        </locale>
+        <locale name="language.wuu">
+            <nl><![CDATA[Wuyu]]></nl>
+        </locale>
+        <locale name="language.xal">
+            <nl><![CDATA[Kalmuks]]></nl>
+        </locale>
+        <locale name="language.xh">
+            <nl><![CDATA[Xhosa]]></nl>
+        </locale>
+        <locale name="language.xmf">
+            <nl><![CDATA[Mingreels]]></nl>
+        </locale>
+        <locale name="language.xog">
+            <nl><![CDATA[Soga]]></nl>
+        </locale>
+        <locale name="language.yao">
+            <nl><![CDATA[Yao]]></nl>
+        </locale>
+        <locale name="language.yap">
+            <nl><![CDATA[Yapees]]></nl>
+        </locale>
+        <locale name="language.yav">
+            <nl><![CDATA[Yangben]]></nl>
+        </locale>
+        <locale name="language.ybb">
+            <nl><![CDATA[Yemba]]></nl>
+        </locale>
+        <locale name="language.yi">
+            <nl><![CDATA[Jiddisch]]></nl>
+        </locale>
+        <locale name="language.yo">
+            <nl><![CDATA[Yoruba]]></nl>
+        </locale>
+        <locale name="language.yrl">
+            <nl><![CDATA[Nheengatu]]></nl>
+        </locale>
+        <locale name="language.yue">
+            <nl><![CDATA[Kantonees]]></nl>
+        </locale>
+        <locale name="language.za">
+            <nl><![CDATA[Zhuang]]></nl>
+        </locale>
+        <locale name="language.zap">
+            <nl><![CDATA[Zapotec]]></nl>
+        </locale>
+        <locale name="language.zbl">
+            <nl><![CDATA[Blissymbolen]]></nl>
+        </locale>
+        <locale name="language.zea">
+            <nl><![CDATA[Zeeuws]]></nl>
+        </locale>
+        <locale name="language.zen">
+            <nl><![CDATA[Zenaga]]></nl>
+        </locale>
+        <locale name="language.zgh">
+            <nl><![CDATA[Standaard Marokkaanse Tamazight]]></nl>
+        </locale>
+        <locale name="language.zh">
+            <nl><![CDATA[Chinees]]></nl>
+        </locale>
+        <locale name="language.zh-Hans">
+            <nl><![CDATA[Mandarijn (vereenvoudigd)]]></nl>
+        </locale>
+        <locale name="language.zh-Hant">
+            <nl><![CDATA[Mandarijn (traditioneel)]]></nl>
+        </locale>
+        <locale name="language.zu">
+            <nl><![CDATA[Zoeloe]]></nl>
+        </locale>
+        <locale name="language.zun">
+            <nl><![CDATA[Zuni]]></nl>
+        </locale>
+        <locale name="language.zxx">
+            <nl><![CDATA[geen linguïstische inhoud]]></nl>
+        </locale>
+        <locale name="language.zza">
+            <nl><![CDATA[Zaza]]></nl>
+        </locale>
+    </groups>
+</locales>
+</quiqqer>

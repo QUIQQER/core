@@ -895,7 +895,10 @@ class Manager
         }
 
         QUI::getEvents()->fireEvent('editorGetSettings', [$Project, &$settings]);
-        return $settings;
+        $Event = new \QUI\Events\Editor\EditorGetSettingsEvent($Project, $settings);
+        QUI::getEvents()->dispatch($Event);
+
+        return $Event->getSettings();
     }
 
     /**

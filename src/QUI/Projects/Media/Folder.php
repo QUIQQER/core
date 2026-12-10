@@ -108,6 +108,7 @@ class Folder extends Item implements QUI\Interfaces\Projects\Media\File
         $this->createCache();
 
         QUI::getEvents()->fireEvent('mediaActivate', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaActivateEvent($this));
     }
 
     /**
@@ -247,6 +248,7 @@ class Folder extends Item implements QUI\Interfaces\Projects\Media\File
         $this->setAttribute('file', $new_path . '/');
 
         QUI::getEvents()->fireEvent('mediaRename', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaRenameEvent($this));
     }
 
     /**
@@ -1722,6 +1724,7 @@ class Folder extends Item implements QUI\Interfaces\Projects\Media\File
         $this->deleteCache();
 
         QUI::getEvents()->fireEvent('mediaDeactivate', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaDeactivateEvent($this));
     }
 
     /**
@@ -1786,6 +1789,7 @@ class Folder extends Item implements QUI\Interfaces\Projects\Media\File
         }
 
         QUI::getEvents()->fireEvent('mediaDeleteBegin', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaDeleteBeginEvent($this));
 
         $children = $this->getAllRecursiveChildrenIds();
 
@@ -1849,6 +1853,7 @@ class Folder extends Item implements QUI\Interfaces\Projects\Media\File
         $this->deleteCache();
 
         QUI::getEvents()->fireEvent('mediaDelete', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaDeleteEvent($this));
     }
 
     /**
@@ -1864,6 +1869,7 @@ class Folder extends Item implements QUI\Interfaces\Projects\Media\File
         // folders are not in the trash
 
         QUI::getEvents()->fireEvent('mediaDestroy', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaDestroyEvent($this));
     }
 
     /**

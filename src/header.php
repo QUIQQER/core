@@ -71,6 +71,7 @@ QUI\Utils\System::$memory_limit = $memoryLimit > 0 ? $memoryLimit : 0;
 
 try {
     QUI::getEvents()->fireEvent('headerLoaded');
+    QUI::getEvents()->dispatch(new \QUI\Events\System\HeaderLoadedEvent());
 } catch (QUI\Exception $Exception) {
     if ($Exception instanceof ExceptionStack) {
         $list = $Exception->getExceptionList();

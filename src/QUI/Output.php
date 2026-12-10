@@ -106,6 +106,9 @@ class Output extends Singleton
         }
 
         QUI::getEvents()->fireEvent('outputParseBegin', [&$content]);
+        $Event = new \QUI\Events\Http\OutputParseBeginEvent($content);
+        QUI::getEvents()->dispatch($Event);
+        $content = $Event->getContent();
 
         // rewrite image
         $content = preg_replace_callback(
@@ -164,14 +167,18 @@ class Output extends Singleton
 
         if (empty($content)) {
             QUI::getEvents()->fireEvent('outputParseEnd', [&$content]);
+            $Event = new \QUI\Events\Http\OutputParseEndEvent($content);
+            QUI::getEvents()->dispatch($Event);
 
-            return $content;
+            return $Event->getContent();
         }
 
         if (!str_contains($content, '<img')) {
             QUI::getEvents()->fireEvent('outputParseEnd', [&$content]);
+            $Event = new \QUI\Events\Http\OutputParseEndEvent($content);
+            QUI::getEvents()->dispatch($Event);
 
-            return $content;
+            return $Event->getContent();
         }
 
         $withDocumentOutput = false;
@@ -325,6 +332,9 @@ class Output extends Singleton
         }
 
         QUI::getEvents()->fireEvent('outputParseEnd', [&$result]);
+        $Event = new \QUI\Events\Http\OutputParseEndEvent($result);
+        QUI::getEvents()->dispatch($Event);
+        $result = $Event->getContent();
 
         $result = preg_replace_callback(
             '#title="([^"]*)"#i',

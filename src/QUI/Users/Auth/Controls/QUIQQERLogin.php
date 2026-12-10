@@ -40,6 +40,7 @@ class QUIQQERLogin extends Control
         $Engine->assign([
             'usernameText' => QUI::getLocale()->get('quiqqer/core', 'username'),
             'passwordText' => QUI::getLocale()->get('quiqqer/core', 'password'),
+            'passwordId' => 'quiqqer-login-password-' . bin2hex(random_bytes(8)),
             'showPasswordReset' => $showPasswordReset
         ]);
 

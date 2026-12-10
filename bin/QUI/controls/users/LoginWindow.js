@@ -8,9 +8,10 @@ define('controls/users/LoginWindow', [
     'qui/controls/windows/SimpleWindow',
     'Locale',
     'controls/users/Login',
+    'controls/users/LoginWindowHeader',
 
     'css!controls/users/LoginWindow.css'
-], function (QUI, SimpleWindow, Locale, Login) {
+], function (QUI, SimpleWindow, Locale, Login, createHeader) {
     'use strict';
 
     const lg = 'quiqqer/core';
@@ -34,6 +35,7 @@ define('controls/users/LoginWindow', [
             title: Locale.get(lg, 'login.title'),
             maxHeight: false,
             maxWidth: 480,
+            autoResizeShrinkTolerance: 40,
             resizable: false,
             backgroundClosable: false,
             description: Locale.get(lg, 'loginBox.header.text'),
@@ -66,10 +68,7 @@ define('controls/users/LoginWindow', [
             };
 
             this.addEvents({
-                onOpen: () => {
-                    this.$render();
-                    this.$focusForm();
-                },
+                onOpenBegin: () => this.$render(),
                 onCancel: () => {
                     window.onbeforeunload = null;
 
@@ -128,42 +127,10 @@ define('controls/users/LoginWindow', [
             Close.addEventListener('click', () => this.cancel());
             Content.appendChild(Close);
 
-            const Header = element('header', 'login-header');
-            Header.className = 'quiqqer-loginWindow-header';
-            const branding = window.QUIQQER?.loginBranding || {
-                logo: window.QUIQQER_PROJECT?.logo,
-                alt: window.QUIQQER_PROJECT?.name
-            };
-            const fallbackLogo = (window.URL_BIN_DIR || '') + 'quiqqer_logo.svg';
-            let logoUrl = this.getAttribute('logo') || branding.logo || fallbackLogo;
-
-            try {
-                const LogoUrl = new URL(logoUrl, document.baseURI);
-
-                if (!['https:', 'http:'].includes(LogoUrl.protocol)) {
-                    logoUrl = fallbackLogo;
-                }
-            } catch (error) {
-                logoUrl = fallbackLogo;
-            }
-
-            const Logo = element('img', 'login-logo');
-            Logo.className = 'quiqqer-loginWindow-logo';
-            Logo.src = logoUrl;
-            Logo.alt = this.getAttribute('logo') ? '' : (branding.alt || 'QUIQQER');
-            Logo.addEventListener('error', () => {
-                if (Logo.getAttribute('src') !== fallbackLogo) {
-                    Logo.src = fallbackLogo;
-                    Logo.alt = 'QUIQQER';
-                }
-            }, {once: true});
-            const Heading = element('h2', 'login-title', this.getAttribute('title'));
-            Heading.id = 'quiqqer-login-window-title-' + this.getId();
+            const {Header, Heading, Intro} = createHeader(
+                this.getId(), this.getAttribute('title'), this.getAttribute('description'), this.getAttribute('logo')
+            );
             Dialog.setAttribute('aria-labelledby', Heading.id);
-            const Intro = element('p', 'login-intro', this.getAttribute('description'));
-            Intro.className = 'quiqqer-loginWindow-intro';
-            Intro.hidden = !this.getAttribute('description');
-            Header.append(Logo, Heading, Intro);
             Content.appendChild(Header);
 
             if (this.getAttribute('message')) {
@@ -179,6 +146,7 @@ define('controls/users/LoginWindow', [
 
             const Body = element('div', 'login-body');
             Body.className = 'quiqqer-loginWindow-body';
+            Body.setAttribute('aria-busy', 'true');
             Content.appendChild(Body);
             this.$Body = Body;
             this.$contentSizingActive = true;
@@ -196,6 +164,7 @@ define('controls/users/LoginWindow', [
                         }
 
                         this.$contentLoaded = true;
+                        Body.removeAttribute('aria-busy');
                         this.$queueContentResize();
                         this.$focusForm();
                     },
@@ -214,6 +183,7 @@ define('controls/users/LoginWindow', [
                         }
 
                         this.$contentLoaded = true;
+                        Body.removeAttribute('aria-busy');
                         Heading.textContent = Locale.get(lg, 'login.check.title');
                         Intro.hidden = true;
                         this.$queueContentResize();
@@ -224,6 +194,7 @@ define('controls/users/LoginWindow', [
                 }
             }).inject(Body);
 
+            Dialog.style.height = this.getOpeningHeight() + 'px';
             this.$startContentSizing();
 
             Dialog.addEventListener('keydown', (event) => {
@@ -309,9 +280,7 @@ define('controls/users/LoginWindow', [
                     return;
                 }
 
-                if (this.$contentLoaded) {
-                    this.$Body.classList.add('quiqqer-loginWindow-body--ready');
-                }
+                this.$Body.classList.add('quiqqer-loginWindow-body--ready');
             });
         },
 
@@ -389,7 +358,16 @@ define('controls/users/LoginWindow', [
                 height += parseFloat(style.marginTop) + parseFloat(style.marginBottom);
             }
 
-            return Math.min(maximumHeight, Math.ceil(height));
+            const measured = Math.ceil(height);
+            const tolerance = this.getAttribute('autoResizeShrinkTolerance');
+            if (this.$contentLoaded && tolerance > 0) {
+                const current = this.getElm().getBoundingClientRect().height;
+                if (current >= measured && current - measured <= tolerance) {
+                    return Math.min(maximumHeight, current);
+                }
+            }
+
+            return Math.min(maximumHeight, measured);
         },
 
         $focusableElements: function () {
@@ -414,7 +392,7 @@ define('controls/users/LoginWindow', [
         },
 
         $focusForm: function () {
-            if (!this.$opened) {
+            if (!this.$opened || !this.$contentLoaded) {
                 return;
             }
 

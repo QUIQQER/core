@@ -431,7 +431,7 @@
             <es><![CDATA[Eliminar enlace #[id]]]></es>
         </locale>
         <locale name="projects.project.site.panel.window.deleteLinked.text">
-            <es><![CDATA[¿Seguro que quieres eliminar el enlace?]]></es>
+            <es><![CDATA[¿Seguro que quieres eliminar el enlace [path]?]]></es>
         </locale>
         <locale name="projects.project.site.panel.window.deleteLinked.information">
             <es><![CDATA[El enlace <b>[path]</b> se eliminará permanentemente y no se podrá recuperar.]]></es>
@@ -1106,7 +1106,7 @@
     <groups name="quiqqer/core" datatype="php">
 
         <locale name="RestProvider.Projects.title">
-            <es><![CDATA[API REST de QUQIQER Core]]></es>
+            <es><![CDATA[API REST de QUIQQER Core]]></es>
         </locale>
 
         <locale name="projects.project.settings.panel.settings.title">
@@ -1237,7 +1237,7 @@
             <es><![CDATA[No se ha encontrado la subpágina.]]></es>
         </locale>
         <locale name="exception.site.child.by.name.not.found">
-            <es><![CDATA[No existe ninguna subpágina con ese nombre.]]></es>
+            <es><![CDATA[No se ha encontrado la subpágina con el nombre [name].]]></es>
         </locale>
         <locale name="site.permission.denied.for.logged.in.users.message">
             <es><![CDATA[No tienes los permisos necesarios para ver esta página.]]></es>

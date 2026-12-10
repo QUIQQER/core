@@ -13,7 +13,7 @@
             <pl><![CDATA[Nowe hasło]]></pl>
         </locale>
         <locale name="user.panel.password.repeat">
-            <pl><![CDATA[Powtórz hasło]]></pl>
+            <pl><![CDATA[Powtórz nowe hasło]]></pl>
         </locale>
         <locale name="user.panel.password.show">
             <pl><![CDATA[Pokaż hasła]]></pl>
@@ -21,8 +21,14 @@
         <locale name="user.panel.password.old">
             <pl><![CDATA[Aktualne hasło]]></pl>
         </locale>
+        <locale name="quiqqer.auth.login.show_password">
+            <pl><![CDATA[Pokaż hasło]]></pl>
+        </locale>
+        <locale name="user.panel.password.intro">
+            <pl><![CDATA[Wpisz obecne i nowe hasło.]]></pl>
+        </locale>
         <locale name="message.set.new.password">
-            <pl><![CDATA[Musisz zmienić hasło. Wpisz nowe hasło.]]></pl>
+            <pl><![CDATA[Zmień hasło, aby kontynuować.]]></pl>
         </locale>
         <locale name="exception.user.oldPassword.is.wrong">
             <pl><![CDATA[Stare hasło jest nieprawidłowe.]]></pl>

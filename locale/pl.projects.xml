@@ -431,7 +431,7 @@
             <pl><![CDATA[Usuń skrót #[id]]]></pl>
         </locale>
         <locale name="projects.project.site.panel.window.deleteLinked.text">
-            <pl><![CDATA[Czy na pewno chcesz usunąć skrót?]]></pl>
+            <pl><![CDATA[Czy na pewno chcesz usunąć skrót [path]?]]></pl>
         </locale>
         <locale name="projects.project.site.panel.window.deleteLinked.information">
             <pl><![CDATA[Skrót <b>[path]</b> zostanie trwale usunięty i nie będzie można go przywrócić.]]></pl>
@@ -1106,7 +1106,7 @@
     <groups name="quiqqer/core" datatype="php">
 
         <locale name="RestProvider.Projects.title">
-            <pl><![CDATA[QUQIQER Core REST API]]></pl>
+            <pl><![CDATA[QUIQQER Core REST API]]></pl>
         </locale>
 
         <locale name="projects.project.settings.panel.settings.title">
@@ -1235,7 +1235,7 @@
             <pl><![CDATA[Nie znaleziono podstrony.]]></pl>
         </locale>
         <locale name="exception.site.child.by.name.not.found">
-            <pl><![CDATA[Podstrona o tej nazwie nie istnieje.]]></pl>
+            <pl><![CDATA[Nie znaleziono podstrony o nazwie [name].]]></pl>
         </locale>
         <locale name="site.permission.denied.for.logged.in.users.message">
             <pl><![CDATA[Nie masz uprawnień potrzebnych do wyświetlenia tej strony.]]></pl>

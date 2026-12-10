@@ -19,7 +19,6 @@ use QUI\Utils\Security\Orthos;
 use QUI\Utils\Text\XML;
 use Throwable;
 
-use function class_implements;
 use function count;
 use function defined;
 use function explode;
@@ -209,47 +208,20 @@ class Manager
         try {
             $User = new User($id);
         } catch (\Exception $exception) {
+            $User = null;
+
             try {
-                $userGetResult = QUI::getEvents()->fireEvent('userGet', [$id]);
+                $results = QUI::getEvents()->fireEvent('userGet', [$id]);
+                $User = self::getLastUserFromEventResults($results);
 
-                if (!empty($userGetResult)) {
-                    $UserInstance = null;
-
-                    foreach ($userGetResult as $entry) {
-                        if (!$entry) {
-                            continue;
-                        }
-
-                        $interfaces = class_implements($entry);
-
-                        if (!is_array($interfaces)) {
-                            $interfaces = [];
-                        }
-
-                        if (!in_array(QUI\Interfaces\Users\User::class, $interfaces, true)) {
-                            continue;
-                        }
-
-                        $UserInstance = $entry;
-                    }
-
-                    if ($UserInstance) {
-                        $interfaces = class_implements($UserInstance);
-
-                        if (!is_array($interfaces)) {
-                            $interfaces = [];
-                        }
-
-                        if (in_array(QUI\Interfaces\Users\User::class, $interfaces, true)) {
-                            $User = $UserInstance;
-                        }
-                    }
-                }
+                $Event = new \QUI\Events\Users\UserGetEvent($id, $User);
+                QUI::getEvents()->dispatch($Event);
+                $User = $Event->getUser();
             } catch (\Exception $Exception) {
                 QUI\System\Log::addError($Exception->getMessage());
             }
 
-            if (empty($User)) {
+            if ($User === null) {
                 throw $exception;
             }
         }
@@ -260,6 +232,20 @@ class Manager
         if (QUI::isRuntimeCacheEnabled()) {
             $this->usersUUIDs[$User->getId()] = $User->getUUID();
             $this->users[$uuid] = $User;
+        }
+
+        return $User;
+    }
+
+    /** @param array<string, mixed> $results */
+    private static function getLastUserFromEventResults(array $results): ?QUIUserInterface
+    {
+        $User = null;
+
+        foreach ($results as $result) {
+            if ($result instanceof QUIUserInterface) {
+                $User = $result;
+            }
         }
 
         return $User;
@@ -302,45 +288,32 @@ class Manager
             return $this->getNobody();
         }
 
+        $SessionUser = null;
+
         try {
-            $result = QUI::getEvents()->fireEvent('userGetBySession');
+            $results = QUI::getEvents()->fireEvent('userGetBySession');
+            $SessionUser = self::getLastUserFromEventResults($results);
+            $Event = new \QUI\Events\Users\UserGetBySessionEvent($SessionUser);
 
-            if (!empty($result)) {
-                $UserInstance = null;
+            // Permission checks inside a listener can resolve the session user again.
+            $previousPrevention = $this->multipleCallPrevention;
+            $this->multipleCallPrevention = true;
 
-                foreach ($result as $entry) {
-                    if (!$entry) {
-                        continue;
-                    }
-
-                    $interfaces = class_implements($entry);
-
-                    if (!is_array($interfaces)) {
-                        $interfaces = [];
-                    }
-
-                    if (!in_array(QUI\Interfaces\Users\User::class, $interfaces, true)) {
-                        continue;
-                    }
-
-                    $UserInstance = $entry;
-                }
-
-                if ($UserInstance) {
-                    $interfaces = class_implements($UserInstance);
-
-                    if (!is_array($interfaces)) {
-                        $interfaces = [];
-                    }
-
-                    if (in_array(QUI\Interfaces\Users\User::class, $interfaces, true)) {
-                        $this->Session = $UserInstance;
-                        return $this->Session;
-                    }
-                }
+            try {
+                QUI::getEvents()->dispatch($Event);
+            } finally {
+                $this->multipleCallPrevention = $previousPrevention;
             }
+
+            $SessionUser = $Event->getUser();
         } catch (\Exception $exception) {
             QUI\System\Log::addDebug($exception->getMessage());
+        }
+
+        if ($SessionUser !== null) {
+            $this->Session = $SessionUser;
+
+            return $this->Session;
         }
 
         $this->multipleCallPrevention = true;
@@ -722,6 +695,7 @@ class Manager
         $User->save($ParentUser);
 
         QUI::getEvents()->fireEvent('userCreate', [$User]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserCreateEvent($User));
 
         // workspace
         $this->setDefaultWorkspacesForUsers($User);
@@ -980,6 +954,7 @@ class Manager
         $User->save($PermissionUser);
 
         QUI::getEvents()->fireEvent('userCreate', [$User]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserCreateEvent($User));
 
         // workspace
         $this->setDefaultWorkspacesForUsers($User);
@@ -1121,6 +1096,7 @@ class Manager
         }
 
         $Events->fireEvent('userLoginStart', [$userId]);
+        $Events->dispatch(new \QUI\Events\Users\UserLoginStartEvent($userId));
 
         // global authenticators
         if (QUI::getSession()->get('auth-primary') !== 1) {
@@ -1182,6 +1158,7 @@ class Manager
             $Exception->setAttribute('reason', self::AUTH_ERROR_USER_NOT_FOUND);
 
             $Events->fireEvent('userLoginError', [$userId, $Exception]);
+            $Events->dispatch(new \QUI\Events\Users\UserLoginErrorEvent($userId, $Exception, null));
 
             throw $Exception;
         }
@@ -1215,6 +1192,7 @@ class Manager
             $Exception->setAttribute('reason', self::AUTH_ERROR_USER_NOT_FOUND);
 
             $Events->fireEvent('userLoginError', [$userId, $Exception]);
+            $Events->dispatch(new \QUI\Events\Users\UserLoginErrorEvent($userId, $Exception, null));
 
             throw $Exception;
         }
@@ -1229,6 +1207,7 @@ class Manager
             $Exception->setAttribute('reason', self::AUTH_ERROR_USER_NOT_ACTIVE);
 
             $Events->fireEvent('userLoginError', [$userId, $Exception]);
+            $Events->dispatch(new \QUI\Events\Users\UserLoginErrorEvent($userId, $Exception, null));
 
             throw $Exception;
         }
@@ -1243,6 +1222,7 @@ class Manager
             $Exception->setAttribute('reason', self::AUTH_ERROR_USER_DELETED);
 
             $Events->fireEvent('userLoginError', [$userId, $Exception]);
+            $Events->dispatch(new \QUI\Events\Users\UserLoginErrorEvent($userId, $Exception, null));
 
             throw $Exception;
         }
@@ -1262,6 +1242,7 @@ class Manager
             $Exception->setAttribute('reason', self::AUTH_ERROR_LOGIN_EXPIRED);
 
             $Events->fireEvent('userLoginError', [$userId, $Exception]);
+            $Events->dispatch(new \QUI\Events\Users\UserLoginErrorEvent($userId, $Exception, null));
 
             throw $Exception;
         }
@@ -1321,6 +1302,7 @@ class Manager
         $this->Session = $User;
 
         QUI::getEvents()->fireEvent('userLogin', [$User]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserLoginEvent($User));
 
         return $User;
     }
@@ -1427,6 +1409,7 @@ class Manager
         }
 
         QUI::getEvents()->fireEvent('userAuthenticatorLoginStart', [$userId, $authenticator]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Users\UserAuthenticatorLoginStartEvent($userId, $authenticator));
 
         if (
             $Session->get('auth-' . $Authenticator::class)
@@ -1452,6 +1435,7 @@ class Manager
             );
 
             QUI::getEvents()->fireEvent('userLoginError', [$userId, $Exception, $authenticator]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Users\UserLoginErrorEvent($userId, $Exception, $authenticator));
 
             $UserAuthException = new QUI\Users\UserAuthException(
                 ['quiqqer/core', 'exception.login.fail'],

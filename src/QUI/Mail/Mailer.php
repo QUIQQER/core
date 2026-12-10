@@ -13,6 +13,7 @@ use QUI;
 use QUI\Projects\Media\Utils as MediaUtils;
 use QUI\Projects\Project;
 
+use function array_filter;
 use function explode;
 use function file_exists;
 use function filesize;
@@ -124,6 +125,7 @@ class Mailer extends QUI\QDOM
 
         try {
             QUI::getEvents()->fireEvent('mailer', [$this]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Mail\MailerEvent($this));
         } catch (QUI\Exception $Exception) {
             QUI\System\Log::writeException($Exception);
         }
@@ -168,6 +170,7 @@ class Mailer extends QUI\QDOM
             QUI::getEvents()->fireEvent('mailerSendInit', [
                 $this
             ]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Mail\MailerSendInitEvent($this));
         } catch (QUI\Exception $Exception) {
             QUI\System\Log::writeException($Exception);
         }
@@ -183,6 +186,7 @@ class Mailer extends QUI\QDOM
 
         try {
             QUI::getEvents()->fireEvent('mailerSendBegin', [$this, $PHPMailer]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Mail\MailerSendBeginEvent($this, $PHPMailer));
         } catch (QUI\Exception $Exception) {
             QUI\System\Log::writeException($Exception);
         }
@@ -290,6 +294,7 @@ class Mailer extends QUI\QDOM
 
         try {
             QUI::getEvents()->fireEvent('mailerSend', [$this, $PHPMailer]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Mail\MailerSendEvent($this, $PHPMailer));
         } catch (QUI\Exception $Exception) {
             QUI\System\Log::writeException($Exception);
         }
@@ -314,12 +319,13 @@ class Mailer extends QUI\QDOM
 
             return true;
         } catch (Exception $Exception) {
-            $tryings = QUI::getEvents()->fireEvent('onMailSendError', [$this, $PHPMailer, $Exception]);
+            $results = QUI::getEvents()->fireEvent('onMailSendError', [$this, $PHPMailer, $Exception]);
+            $handled = array_filter($results) !== [];
+            $Event = new \QUI\Events\Mail\MailSendErrorEvent($this, $PHPMailer, $Exception, $handled);
+            QUI::getEvents()->dispatch($Event);
 
-            foreach ($tryings as $try) {
-                if ($try) {
-                    return true;
-                }
+            if ($Event->isHandled()) {
+                return true;
             }
 
             Log::logException($Exception);

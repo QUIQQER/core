@@ -20,7 +20,8 @@
     margin-bottom: 0.5rem;
 }
 
-.quiqqer-login-auth label input {
+.quiqqer-login-auth label input,
+.quiqqer-auth-login__password-field input {
     box-sizing: border-box;
     display: block;
     width: 100%;
@@ -28,6 +29,14 @@
 
 .quiqqer-login-auth button {
     margin-top: var(--_field-gap);
+}
+
+.quiqqer-login-auth .quiqqer-auth-login__password-label {
+    margin-bottom: 0;
+}
+
+.quiqqer-auth-login__password-field {
+    margin-bottom: var(--_field-gap);
 }
 
 .quiqqer-login-auth [type="submit"],

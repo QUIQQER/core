@@ -29,6 +29,7 @@ QUI::getAjax()->registerFunction(
 
         try {
             QUI::getEvents()->fireEvent('siteCreateChildEnd', [$Child]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteCreateChildEndEvent($Child));
         } catch (\Exception $Exception) {
             QUI::getMessagesHandler()->addAttention(
                 $Exception->getMessage()

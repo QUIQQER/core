@@ -240,6 +240,7 @@ class Group extends QUI\QDOM
         $this->createCache();
 
         QUI::getEvents()->fireEvent('groupLoad', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Groups\GroupLoadEvent($this));
     }
 
     /**
@@ -414,6 +415,7 @@ class Group extends QUI\QDOM
         }
 
         QUI::getEvents()->fireEvent('groupDelete', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Groups\GroupDeleteEvent($this));
 
         try {
             $Connection = QUI::getDataBaseConnection();
@@ -671,7 +673,9 @@ class Group extends QUI\QDOM
 
         // saving
         QUI::getEvents()->fireEvent('groupSaveBegin', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Groups\GroupSaveBeginEvent($this));
         QUI::getEvents()->fireEvent('groupSave', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Groups\GroupSaveEvent($this));
 
         try {
             QUI::getDataBaseConnection()->update(
@@ -696,6 +700,7 @@ class Group extends QUI\QDOM
         $this->createCache();
 
         QUI::getEvents()->fireEvent('groupSaveEnd', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Groups\GroupSaveEndEvent($this));
     }
 
     /**
@@ -723,6 +728,7 @@ class Group extends QUI\QDOM
         $this->createCache();
 
         QUI::getEvents()->fireEvent('groupActivate', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Groups\GroupActivateEvent($this));
     }
 
     /**
@@ -750,6 +756,7 @@ class Group extends QUI\QDOM
         $this->createCache();
 
         QUI::getEvents()->fireEvent('groupDeactivate', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Groups\GroupDeactivateEvent($this));
     }
 
     public function isActive(): bool
@@ -875,6 +882,7 @@ class Group extends QUI\QDOM
         }
 
         QUI::getEvents()->fireEvent('setParent', [$this, $NewParent]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Groups\SetParentEvent($this, $NewParent));
     }
 
     /**
@@ -1179,6 +1187,7 @@ class Group extends QUI\QDOM
         QUI::getPermissionManager()->importPermissionsForGroup($Group, $ParentUser);
 
         QUI::getEvents()->fireEvent('groupCreate', [$Group]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Groups\GroupCreateEvent($Group));
 
         return $Group;
     }

@@ -1,0 +1,44 @@
+.quiqqer-password-field {
+    --_password-toggle-width: 2.75rem;
+    --_password-toggle-muted: var(--qui-colors-text-muted, color-mix(in srgb, currentColor 75%, transparent));
+
+    position: relative;
+}
+
+.quiqqer-password-field:has(> .quiqqer-password-toggle) > input {
+    box-sizing: border-box;
+    padding-inline-end: var(--_password-toggle-width);
+}
+
+.quiqqer-password-field:has(button:not([hidden])) input::-ms-reveal {
+    display: none;
+}
+
+.quiqqer-password-field .quiqqer-password-toggle:not([hidden]) {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: var(--_password-toggle-width);
+    block-size: 100%;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.quiqqer-password-toggle:not(:hover, :focus-visible) svg {
+    stroke: var(--_password-toggle-muted);
+}
+
+.quiqqer-password-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+}
+
+.quiqqer-password-toggle[aria-pressed="false"] .quiqqer-auth-login__eye-slash {
+    display: none;
+}

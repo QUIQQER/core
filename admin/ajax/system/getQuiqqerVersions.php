@@ -1,66 +1,31 @@
 <?php
 
-/**
- * Get the available versions of quiqqer
- *
- * @return String
- */
+use QUI\Package\CoreVersionCatalog;
 
 QUI::getAjax()->registerFunction(
     'ajax_system_getQuiqqerVersions',
-    static function (): array {
-        $packages = @file_get_contents('https://update.quiqqer.com/packages.json');
-        $packages = json_decode((string)$packages, true);
+    static function ($includeCatalog = ''): array {
+        $installedVersion = QUI::getPackageManager()->getVersion();
+        $Catalog = new CoreVersionCatalog();
+        $result = $Catalog->refresh($installedVersion);
 
-        $currentVersion = QUI::getPackageManager()->getVersion();
-        $currentVersionParts = explode('.', $currentVersion);
-        $currentMajorVersion = $currentVersionParts[0];
-
-        $versions = [$currentVersion];
-        $highestMinors = [];
-
-        if (isset($packages['packages']['quiqqer/core'])) {
-            $quiqqer = $packages['packages']['quiqqer/core'];
-            $versionList = array_keys($quiqqer);
-
-            foreach ($versionList as $version) {
-                [$major, $minor] = explode('.', (string)$version) + [null, null];
-
-                if ($major === null) {
-                    continue;
-                }
-
-                if ($minor === null) {
-                    continue;
-                }
-
-                if (!array_key_exists($major, $highestMinors) || $minor > $highestMinors[$major]) {
-                    $highestMinors[$major] = $minor;
-                }
-            }
+        if ($includeCatalog) {
+            return $result;
         }
 
-        foreach ($highestMinors as $major => $minor) {
-            $versions[] = $major . ".*";
-            $versions[] = $major . "." . $minor . ".*";
+        $options = [$installedVersion];
+        $latest = $result['versions'][0] ?? '';
+
+        if (preg_match('/^v?(\d+)\.(\d+)/i', $latest, $matches)) {
+            $options[] = $matches[1] . '.*';
+            $options[] = $matches[1] . '.' . $matches[2] . '.*';
         }
 
-        $filteredVersions = array_filter($versions, function ($version) use ($currentMajorVersion) {
-            $versionParts = explode('.', $version);
-            return $versionParts[0] === $currentMajorVersion;
-        });
+        usort($options, static fn(string $left, string $right): int => version_compare($left, $right));
 
-        $filteredVersions = array_values($filteredVersions);
-        usort(
-            $filteredVersions,
-            static fn(string $version1, string $version2): int => version_compare($version1, $version2)
-        );
-
-        //$versions[] = "dev-main";
-
-        return $filteredVersions;
+        return $options;
     },
-    false,
+    ['includeCatalog'],
     [
         'Permission::checkAdminUser',
         'quiqqer.system.update'
