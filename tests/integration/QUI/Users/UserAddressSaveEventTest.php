@@ -9,6 +9,9 @@ use Monolog\Logger as MonologLogger;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use QUI;
+use QUI\Events\Event;
+use QUI\Events\Manager as EventsManager;
+use QUI\Events\Users\UserAddressSaveBeforeEvent;
 use QUI\Interfaces\Users\User as UserInterface;
 use ReflectionProperty;
 use Throwable;
@@ -113,6 +116,51 @@ class UserAddressSaveEventTest extends TestCase
         $Reloaded->save($SystemUser);
         self::assertSame('', (new Address($User, $id))->getAttribute('state'));
         self::assertSame('', $User->addAddress(['city' => 'Berlin'], $SystemUser)->getAttribute('state'));
+    }
+
+    public function testAddressSavePersistsChangesFromLegacyAndTypedListeners(): void
+    {
+        $Users = QUI::getUsers();
+        $SystemUser = $Users->getSystemUser();
+        $User = $Users->createChild(self::TEST_PREFIX . uniqid(), $SystemUser);
+        $Address = $User->addAddress(['city' => 'Berlin'], $SystemUser);
+
+        $Events = new class extends EventsManager {
+            public function __construct()
+            {
+                $this->Events = new Event();
+            }
+        };
+        $Events->addEvent(
+            'onUserAddressSaveBefore',
+            static function (Address $Address, UserInterface $User, array &$dbData): void {
+                $dbData['city'] = 'Hamburg';
+            }
+        );
+        $Events->addListener(
+            UserAddressSaveBeforeEvent::class,
+            static function (UserAddressSaveBeforeEvent $Event) use ($Address, $User): void {
+                self::assertSame($Address, $Event->Address);
+                self::assertSame($User, $Event->User);
+                $dbData = $Event->getDbData();
+                self::assertSame('Hamburg', $dbData['city']);
+                $dbData['state'] = 'HH';
+                $Event->setDbData($dbData);
+            }
+        );
+
+        $OriginalEvents = QUI::$Events;
+        QUI::$Events = $Events;
+
+        try {
+            $Address->save($SystemUser);
+        } finally {
+            QUI::$Events = $OriginalEvents;
+        }
+
+        $StoredAddress = new Address($User, $Address->getUUID());
+        self::assertSame('Hamburg', $StoredAddress->getAttribute('city'));
+        self::assertSame('HH', $StoredAddress->getAttribute('state'));
     }
 
     #[DataProvider('standardAddressReferenceFormats')]

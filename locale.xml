@@ -83,6 +83,20 @@
     <file file="/locale/it.console.xml"/>
     <file file="/locale/it.qui.xml"/>
 
+    <!-- Nederlands -->
+    <file file="/locale/nl.xml"/>
+    <file file="/locale/nl.languages.xml"/>
+    <file file="/locale/nl.users.xml"/>
+    <file file="/locale/nl.auth.xml"/>
+    <file file="/locale/nl.permissions.xml"/>
+    <file file="/locale/nl.projects.xml"/>
+    <file file="/locale/nl.media.xml"/>
+    <file file="/locale/nl.packages.xml"/>
+    <file file="/locale/nl.settings.xml"/>
+    <file file="/locale/nl.mail.xml"/>
+    <file file="/locale/nl.backend.xml"/>
+    <file file="/locale/nl.console.xml"/>
+
     <!-- Polski -->
     <file file="/locale/pl.xml"/>
     <file file="/locale/pl.languages.xml"/>

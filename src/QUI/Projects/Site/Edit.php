@@ -111,6 +111,7 @@ class Edit extends Site
         // onInit event
         $this->Events->fireEvent('init', [$this]);
         QUI::getEvents()->fireEvent('siteInit', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteInitEvent($this));
     }
 
     /**
@@ -264,6 +265,7 @@ class Edit extends Site
 
         $this->Events->fireEvent('checkActivate', [$this]);
         QUI::getEvents()->fireEvent('siteCheckActivate', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteCheckActivateEvent($this));
 
 
         // check release date
@@ -288,6 +290,7 @@ class Edit extends Site
 
         $this->Events->fireEvent('activate', [$this]);
         QUI::getEvents()->fireEvent('siteActivate', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteActivateEvent($this));
 
         $this->deleteCache();
         $this->getProject()->clearCache();
@@ -382,6 +385,7 @@ class Edit extends Site
 
         try {
             QUI::getEvents()->fireEvent('siteDestroy', [$this]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteDestroyEvent($this));
         } catch (Exception $Exception) {
             QUI\System\Log::writeException($Exception);
         }
@@ -688,7 +692,9 @@ class Edit extends Site
             (string)$User->getUUID(),
             null,
             function () use ($Parent, $pid, $User): void {
-                QUI::getEvents()->fireEvent('siteMoveBefore', [$this, $this->getParentId()]);
+                $previousParentId = $this->getParentId();
+                QUI::getEvents()->fireEvent('siteMoveBefore', [$this, $previousParentId]);
+                QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteMoveBeforeEvent($this, $previousParentId));
 
                 // Only manually sorted destinations need a new position.
                 if (
@@ -735,6 +741,7 @@ class Edit extends Site
 
                 $this->Events->fireEvent('move', [$this, $pid]);
                 QUI::getEvents()->fireEvent('siteMove', [$this, $pid]);
+                QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteMoveEvent($this, $pid));
             }
         );
     }
@@ -889,6 +896,7 @@ class Edit extends Site
         try {
             $this->Events->fireEvent('saveBefore', [$this]);
             QUI::getEvents()->fireEvent('siteSaveBefore', [$this]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteSaveBeforeEvent($this));
         } catch (QUI\ExceptionStack $Exception) {
             $list = $Exception->getExceptionList();
 
@@ -1074,6 +1082,7 @@ class Edit extends Site
         try {
             $this->Events->fireEvent('save', [$this, $SaveUser]);
             QUI::getEvents()->fireEvent('siteSave', [$this, $SaveUser]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteSaveEvent($this, $SaveUser));
         } catch (QUI\ExceptionStack $Exception) {
             $list = $Exception->getExceptionList();
 
@@ -1187,6 +1196,7 @@ class Edit extends Site
         }
 
         QUI::getEvents()->fireEvent('siteCheckDeactivate', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteCheckDeactivateEvent($this));
 
         // deactivate
         QUI::getDataBaseConnection()->update(
@@ -1208,6 +1218,7 @@ class Edit extends Site
 
         $this->Events->fireEvent('deactivate', [$this]);
         QUI::getEvents()->fireEvent('siteDeactivate', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteDeactivateEvent($this));
     }
 
     //endregion
@@ -1524,6 +1535,7 @@ class Edit extends Site
         try {
             $this->Events->fireEvent('createChild', [$newId, $this]);
             QUI::getEvents()->fireEvent('siteCreateChild', [$newId, $this]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteCreateChildEvent($newId, $this));
         } catch (\Exception $Exception) {
             QUI::getMessagesHandler()->addAttention(
                 $Exception->getMessage()

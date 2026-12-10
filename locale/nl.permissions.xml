@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiqqer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://www.quiqqer.com/docs/schemas/2.x/locale.xsd">
+<locales>
+    <groups name="quiqqer/core" datatype="js,php">
+        <locale name="permission.permission._header">
+            <nl><![CDATA[Rechten]]></nl>
+        </locale>
+        <locale name="permission.quiqqer._header">
+            <nl><![CDATA[QUIQQER]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.core._header">
+            <nl><![CDATA[Kern]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.core.mcp._header">
+            <nl><![CDATA[MCP]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.core.mcp.canUse">
+            <nl><![CDATA[Kan de kern MCP tools gebruiken]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.core.mcp.users._header">
+            <nl><![CDATA[Gebruikers]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.core.mcp.users.canUse">
+            <nl><![CDATA[Kan gebruikersadministratie gebruiken via MCP]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.core.mcp.groups._header">
+            <nl><![CDATA[Groepen]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.core.mcp.groups.canUse">
+            <nl><![CDATA[Kan groep toediening gebruiken via MCP]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.core.mcp.permissions._header">
+            <nl><![CDATA[Rechten]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.core.mcp.permissions.canUse">
+            <nl><![CDATA[Kan toestemmingsadministratie gebruiken via MCP]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.core.mcp.clearCache">
+            <nl><![CDATA[Kan de QUIQQER cache wissen via MCP]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.core.mcp.viewSystemInfo">
+            <nl><![CDATA[Kan beschermde systeeminformatie bekijken via MCP]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.core.mcp.updateAllowed">
+            <nl><![CDATA[Kan QUIQQER updates uitvoeren via MCP]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.core.mcp.manageVhosts">
+            <nl><![CDATA[Kan maken, bijwerken en verwijderen VHosts via MCP]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.core.mcp.manageForwardings">
+            <nl><![CDATA[Kan globale forwardings beheren via MCP]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects._header">
+            <nl><![CDATA[Projecten]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.project._header">
+            <nl><![CDATA[Project]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.site._header">
+            <nl><![CDATA[Een site]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.packages._header">
+            <nl><![CDATA[Verpakkingen]]></nl>
+        </locale>
+        <locale name="permission.package.canUse">
+            <nl><![CDATA[Mag het gebruiken]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.editors._header">
+            <nl><![CDATA[Editor / WYSIWYG]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.editors.toolbar._header">
+            <nl><![CDATA[Werkbalk]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.system._header">
+            <nl><![CDATA[Systeem]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.admin._header">
+            <nl><![CDATA[Administratie]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.admin.groups._header">
+            <nl><![CDATA[Groepen]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.admin.users._header">
+            <nl><![CDATA[Gebruikers]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.settings">
+            <nl><![CDATA[Maakt instellingen mogelijk]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.users._header">
+            <nl><![CDATA[Gebruikers]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.users.delete_self">
+            <nl><![CDATA[Kan zijn eigen gebruikersaccount verwijderen]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.sites._header">
+            <nl><![CDATA[Pagina’s]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.auth._header">
+            <nl><![CDATA[Aanmeldingscontrole]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.menu._header">
+            <nl><![CDATA[Menu]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.menu.quiqqer">
+            <nl><![CDATA[Kan het menu QUIQQER zien]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.menu.apps">
+            <nl><![CDATA[Kan het menu App bekijken]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.menu.extras">
+            <nl><![CDATA[Kan het menu Extra's bekijken]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.menu.settings">
+            <nl><![CDATA[Kan het instellingenmenu zien]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.login">
+            <nl><![CDATA[Mag ingelogd zijn bij de frontend]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.admin">
+            <nl><![CDATA[Is toegestaan om in te loggen bij de backend (Administratie)]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.su">
+            <nl><![CDATA[Is supergebruiker]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.system.update">
+            <nl><![CDATA[Het is toegestaan om het systeem bij te werken.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.system.permissions">
+            <nl><![CDATA[Is het toegestaan om rechten te bewerken]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.system.cache">
+            <nl><![CDATA[Mag de cache verwijderen.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.system.console">
+            <nl><![CDATA[Mag inloggen op de QUIQQER-console]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.admin.groups.view">
+            <nl><![CDATA[Ik kan het groepsmanagement zien.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.admin.groups.edit">
+            <nl><![CDATA[Het is toegestaan om groepen te bewerken.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.admin.groups.create">
+            <nl><![CDATA[Het is toegestaan om groepen te creëren.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.admin.users.view">
+            <nl><![CDATA[Kan het gebruikersbeheer zien]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.admin.users.edit">
+            <nl><![CDATA[Mag gebruikers bewerken.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.admin.users.create">
+            <nl><![CDATA[Mag gebruikers aanmaken.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.admin.users.delete">
+            <nl><![CDATA[Mag gebruikers verwijderen.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.admin.users.send_mail">
+            <nl><![CDATA[Het is toegestaan om e-mails te sturen naar gebruikers (via QUIQQER gebruikerspaneel).]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.create">
+            <nl><![CDATA[Het is toegestaan om projecten te maken.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.edit">
+            <nl><![CDATA[Is het toegestaan om projecten te bewerken.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.destroy">
+            <nl><![CDATA[Het is toegestaan om projecten te verwijderen.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.setconfig">
+            <nl><![CDATA[Het is toegestaan om projectinstellingen te bewerken.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.editCustomCSS">
+            <nl><![CDATA[Het is toegestaan om Custom-CSS van een project te bewerken.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.editCustomJS">
+            <nl><![CDATA[Is toegestaan om Custom-JavaScript van een project te bewerken.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.project.edit">
+            <nl><![CDATA[Is het toegestaan om projecten te bewerken.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.project.destroy">
+            <nl><![CDATA[Het is toegestaan om projecten te verwijderen.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.project.setconfig">
+            <nl><![CDATA[Het is toegestaan om projectinstellingen te bewerken.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.project.editCustomCSS">
+            <nl><![CDATA[Is het toegestaan om aangepaste CSS te bewerken]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.project.editCustomJS">
+            <nl><![CDATA[Is het toegestaan om Aangepast-JavaScript te bewerken]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.site.view">
+            <nl><![CDATA[Kan de site bekijken.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.site.edit">
+            <nl><![CDATA[Het is toegestaan om de site te bewerken.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.site.del">
+            <nl><![CDATA[Is toegestaan om de site te verwijderen.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.site.new">
+            <nl><![CDATA[Het is toegestaan om kindersites te creëren.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.sites.set_permissions">
+            <nl><![CDATA[Is toegestaan om rechten in te stellen en te bewerken naar sites.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.sites.view">
+            <nl><![CDATA[Is toegestaan om sites te bekijken]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.sites.edit">
+            <nl><![CDATA[Is toegestaan om sites te bewerken.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.sites.del">
+            <nl><![CDATA[Het is toegestaan om sites te verwijderen.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.sites.new">
+            <nl><![CDATA[Het is toegestaan om kindersites te creëren.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.editors.toolbar.delete">
+            <nl><![CDATA[Mag editor werkbalken verwijderen.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.frontend._header">
+            <nl><![CDATA[Frontend]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.frontend.upload">
+            <nl><![CDATA[Kan bestanden uploaden in de frontend.]]></nl>
+        </locale>
+        <locale name="exception.permission.session.expired">
+            <nl><![CDATA[Uw sessie is verlopen, logt u in.]]></nl>
+        </locale>
+        <locale name="exception.permission.no.admin">
+            <nl><![CDATA[U heeft niet de nodige rechten om in te loggen bij de administratie.]]></nl>
+        </locale>
+        <locale name="exception.permissions.are.empty">
+            <nl><![CDATA[Toestemmingen zijn leeg.]]></nl>
+        </locale>
+        <locale name="permissions.panel.title">
+            <nl><![CDATA[Toegangen-Manager]]></nl>
+        </locale>
+        <locale name="permission.control.edit.title">
+            <nl><![CDATA[Rechten bewerken van: [name]]]></nl>
+        </locale>
+        <locale name="permission.control.editcreate.title">
+            <nl><![CDATA[Rechten bewerken]]></nl>
+        </locale>
+        <locale name="permission.control.btn.add.permission">
+            <nl><![CDATA[Toestemming toevoegen]]></nl>
+        </locale>
+        <locale name="permission.control.btn.group.save">
+            <nl><![CDATA[Groepsrechten opslaan]]></nl>
+        </locale>
+        <locale name="permission.control.btn.user.save">
+            <nl><![CDATA[Gebruikersrechten opslaan]]></nl>
+        </locale>
+        <locale name="permission.control.btn.project.save">
+            <nl><![CDATA[Projectrechten opslaan]]></nl>
+        </locale>
+        <locale name="permission.control.btn.site.save">
+            <nl><![CDATA[Opslaan]]></nl>
+        </locale>
+        <locale name="permission.control.btn.site.save.title">
+            <nl><![CDATA[Paginarechten opslaan]]></nl>
+        </locale>
+        <locale name="permission.control.btn.site.save.recursive">
+            <nl><![CDATA[Paginarechten recursief toepassen]]></nl>
+        </locale>
+        <locale name="permission.control.site.recursive.win.title">
+            <nl><![CDATA[Recursief rechten toepassen]]></nl>
+        </locale>
+        <locale name="permission.control.site.recursive.win.text">
+            <nl><![CDATA[Recursief rechten toepassen]]></nl>
+        </locale>
+        <locale name="permission.control.site.recursive.win.information">
+            <nl><![CDATA[De huidige rechten worden toegepast op alle pagina's en op de geselecteerde pagina.]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.sitemap.alt">
+            <nl><![CDATA[Rechten tonen]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.sitemap.title">
+            <nl><![CDATA[Rechten tonen]]></nl>
+        </locale>
+        <locale name="permissions.panel.message.no.rights">
+            <nl><![CDATA[Er bestaan geen rechten]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.add.alt">
+            <nl><![CDATA[Toestemming toevoegen]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.add.title">
+            <nl><![CDATA[Toestemming toevoegen]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.add.text">
+            <nl><![CDATA[Toestemming toevoegen]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.save.alt">
+            <nl><![CDATA[Alle wijzigingen opslaan]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.save.title">
+            <nl><![CDATA[Alle wijzigingen opslaan]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.save.text">
+            <nl><![CDATA[opslaan]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.delete.right.alt">
+            <nl><![CDATA[Toestemming verwijderen [right]]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.delete.right.title">
+            <nl><![CDATA[Toestemming verwijderen [right]]]></nl>
+        </locale>
+        <locale name="permissions.panel.window.delete.title">
+            <nl><![CDATA[Wil je echt de toestemming verwijderen?]]></nl>
+        </locale>
+        <locale name="permissions.panel.window.delete.text">
+            <nl><![CDATA[Wilt u echt de toestemming [right] verwijderen?]]></nl>
+        </locale>
+        <locale name="permissions.panel.window.delete.information">
+            <nl><![CDATA[De toestemming wordt definitief verwijderd.]]></nl>
+        </locale>
+        <locale name="permissions.panel.welcome.message" html="true">
+            <nl><![CDATA[
+            <h1>Beheer toegangsrechten</h1>
+            Gebruik de lijst met zijbalk om gebruikers en groepen toegang te verlenen of te weigeren tot specifieke pagina's, projecten of functies.
+            ]]></nl>
+        </locale>
+        <locale name="permissions.panel.window.add.title">
+            <nl><![CDATA[Toestemming toevoegen]]></nl>
+        </locale>
+        <locale name="permissions.panel.window.add.text">
+            <nl><![CDATA[Voeg een toestemming toe. Bijvoorbeeld: my.custom.right]]></nl>
+        </locale>
+        <locale name="permissions.panel.window.add.information">
+            <nl><![CDATA[Toevoegen van een toestemming voor groepen, gebruikers, projecten, media-bestanden of sites]]></nl>
+        </locale>
+        <locale name="permissions.panel.window.add.select.user">
+            <nl><![CDATA[Toestemming voor een gebruiker en groep]]></nl>
+        </locale>
+        <locale name="permissions.panel.window.add.select.site">
+            <nl><![CDATA[Toestemming voor een pagina]]></nl>
+        </locale>
+        <locale name="permissions.panel.window.add.select.media">
+            <nl><![CDATA[Toestemming voor de media]]></nl>
+        </locale>
+        <locale name="permissions.panel.window.add.select.project">
+            <nl><![CDATA[Toestemming voor een project]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.select.user">
+            <nl><![CDATA[Voor een gebruiker]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.select.group">
+            <nl><![CDATA[Voor een groep]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.select.site">
+            <nl><![CDATA[Voor één enkele projectpagina]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.select.project">
+            <nl><![CDATA[Voor een project]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.select.media">
+            <nl><![CDATA[Voor een mediagebied]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.select.manage">
+            <nl><![CDATA[Uitsluitend beheer van de machtiging]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.select.open.alt">
+            <nl><![CDATA[Toestemming voor een specifieke groep / gebruiker instellen]]></nl>
+        </locale>
+        <locale name="permissions.panel.btn.select.open.title">
+            <nl><![CDATA[Toestemming voor een specifieke groep / gebruiker instellen]]></nl>
+        </locale>
+        <locale name="permissions.panel.select.title">
+            <nl><![CDATA[Voor welke groep wilt u de rechten instellen?]]></nl>
+        </locale>
+        <locale name="permissions.panel.select.group.title">
+            <nl><![CDATA[Voor welke groep wilt u de rechten instellen?]]></nl>
+        </locale>
+        <locale name="permissions.panel.select.group.description" html="true">
+            <nl><![CDATA[Selecteer een groep om de toegangsrechten voor deze groep in te stellen.]]></nl>
+        </locale>
+        <locale name="permissions.panel.select.user.title">
+            <nl><![CDATA[Voor welke gebruiker wilt u de toegangsrechten instellen?]]></nl>
+        </locale>
+        <locale name="permissions.panel.select.user.description" html="true">
+            <nl><![CDATA[Selecteer een gebruiker om de toegangsrechten voor deze gebruikers in te stellen.]]></nl>
+        </locale>
+        <locale name="permissions.panel.select.project.title">
+            <nl><![CDATA[Voor welk project wilt u de rechten instellen?]]></nl>
+        </locale>
+        <locale name="permissions.panel.select.site.title">
+            <nl><![CDATA[Voor welke pagina wilt u de rechten instellen?]]></nl>
+        </locale>
+        <locale name="exception.permissions.edit">
+            <nl><![CDATA[U heeft geen recht om deze pagina te bewerken.]]></nl>
+        </locale>
+        <locale name="permissions.message.save.success">
+            <nl><![CDATA[Toestemmingen succesvol gered.]]></nl>
+        </locale>
+        <locale name="permissions.message.delete.success">
+            <nl><![CDATA[Toestemming succesvol verwijderd.]]></nl>
+        </locale>
+        <locale name="exception.permissions.exists">
+            <nl><![CDATA[De Permissie bestaat nog steeds.]]></nl>
+        </locale>
+        <locale name="exception.permissions.permission.not.found">
+            <nl><![CDATA[De machtiging kon niet gevonden worden.]]></nl>
+        </locale>
+        <locale name="exception.permissions.delete.only.user.permissions">
+            <nl><![CDATA[Deze machtiging kan niet worden verwijderd. U kunt alleen de aangemaakte rechten van de gebruiker verwijderen.]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.permissions.package">
+            <nl><![CDATA[Pakketrechten gebruiken]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.permissions.description">
+            <nl><![CDATA[
+            Gebruik pakketrechten als u meerdere gebruikers van verschillende rechten wilt voorzien. <br />
+             Als geen pakketrechten worden gebruikt, presteren sommige functies in het systeem beter.
+            ]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.permissions.media">
+            <nl><![CDATA[Mediarechten gebruiken]]></nl>
+        </locale>
+        <locale name="quiqqer.settings.general.permissions.media.description">
+            <nl><![CDATA[
+                Gebruik mediarechten als u verschillende rechten wilt toekennen aan bestanden in de media.<br />
+                Als er geen mediarechten worden gebruikt, presteren sommige functies in het systeem beter.
+            ]]></nl>
+        </locale>
+        <locale name="exception.no.permission">
+            <nl><![CDATA[U hebt niet de nodige rechten om deze actie uit te voeren.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.media._header">
+            <nl><![CDATA[Mediarechten]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.media.set_permissions">
+            <nl><![CDATA[Mag mediarechten bewerken]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.media.view">
+            <nl><![CDATA[Het is toegestaan om het bestand / map te zien]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.media.upload">
+            <nl><![CDATA[Mag bestanden uploaden]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.media.del">
+            <nl><![CDATA[Is toegestaan om het bestand / map te verwijderen]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.projects.media.edit">
+            <nl><![CDATA[Is het toegestaan om het bestand / map te bewerken]]></nl>
+        </locale>
+
+        <locale name="permission.quiqqer.upload._header">
+            <nl><![CDATA[Upload]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.upload.maxUploadCount">
+            <nl><![CDATA[Max. uploads]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.upload.maxUploadCount.description">
+            <nl><![CDATA[Stelt het maximum aantal uploads in voor de gebruiker. Alle bestanden geüpload tijdens een enkel uploadproces tellen mee naar deze limiet.]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.upload.maxFileUploadSize">
+            <nl><![CDATA[Max. Grootte van een upload]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.upload.maxFileUploadSize.description">
+            <nl><![CDATA[
+            Definieert de maximale grootte van een bestand tijdens een uploadproces.
+            ]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.upload.allowedTypes">
+            <nl><![CDATA[Toegestaan bestandstypen]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.upload.allowedTypes.description">
+            <nl><![CDATA[
+            Voer de door komma's gescheiden bestandstypen in. Daarnaast kunt u wildcards gebruiken.
+            Voorbeeld: afbeeldingen/*,applicatie/*
+            ]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.upload.allowedEndings">
+            <nl><![CDATA[Toegestaan bestandsextensies]]></nl>
+        </locale>
+        <locale name="permission.quiqqer.upload.allowedEndings.description">
+            <nl><![CDATA[
+            Voer de bestandsextensie TOEGEVOEGD gescheiden door komma's. Daarnaast kunt u gebruik maken van wildcards.
+            Voorbeeld: .gif, .jpg, .jpeg, .pdf
+            ]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="php">
+
+        <locale name="exception.missing.permission.entry">
+            <nl><![CDATA[Kan geen rechten voor het object vinden.]]></nl>
+        </locale>
+    </groups>
+</locales>
+</quiqqer>

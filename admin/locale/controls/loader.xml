@@ -6,6 +6,11 @@
         <locale name="loader.close">
             <de><![CDATA[Das Fenster reagiert nicht mehr. Um fortzufahren klicken Sie bitte hier.]]></de>
             <en><![CDATA[The window does not react anymore. Please click here to continue.]]></en>
+            <es><![CDATA[La ventana ha dejado de responder. Haz clic aquí para continuar.]]></es>
+            <fr><![CDATA[La fenêtre ne répond plus. Clique ici pour continuer.]]></fr>
+            <it><![CDATA[La finestra non risponde più. Fai clic qui per continuare.]]></it>
+            <pl><![CDATA[Okno przestało odpowiadać. Kliknij tutaj, aby kontynuować.]]></pl>
+            <pt><![CDATA[A janela deixou de responder. Clica aqui para continuar.]]></pt>
         </locale>
     </groups>
 

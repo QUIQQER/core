@@ -55,6 +55,7 @@ class Setup
         );
 
         QUI::getEvents()->fireEvent('setupAllBegin');
+        QUI::getEvents()->dispatch(new \QUI\Events\Setup\SetupAllBeginEvent());
 
         // not at phpunit
         if (
@@ -95,6 +96,7 @@ class Setup
         self::finish();
 
         QUI::getEvents()->fireEvent('setupAllEnd', [$Output]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Setup\SetupAllEndEvent($Output));
         $Output->writeLn('> Done');
     }
 
@@ -221,6 +223,7 @@ class Setup
     public static function makeDirectories(): void
     {
         QUI::getEvents()->fireEvent('setupMakeDirectoriesBegin');
+        QUI::getEvents()->dispatch(new \QUI\Events\Setup\SetupMakeDirectoriesBeginEvent());
 
         // create dirs
         SystemFile::mkdir(USR_DIR);
@@ -250,6 +253,7 @@ class Setup
         QUI\Cache\LongTermCache::setup();
 
         QUI::getEvents()->fireEvent('setupMakeDirectoriesEnd');
+        QUI::getEvents()->dispatch(new \QUI\Events\Setup\SetupMakeDirectoriesEndEvent());
     }
 
     /**
@@ -509,6 +513,7 @@ EOT;
     public static function executeMainSystemSetup(): void
     {
         QUI::getEvents()->fireEvent('setupMainSystemBegin');
+        QUI::getEvents()->dispatch(new \QUI\Events\Setup\SetupMainSystemBeginEvent());
 
         // Rechte setup
         QUI::getPermissionManager()->setup();
@@ -530,6 +535,7 @@ EOT;
         }
 
         QUI::getEvents()->fireEvent('setupMainSystemEnd');
+        QUI::getEvents()->dispatch(new \QUI\Events\Setup\SetupMainSystemEndEvent());
     }
 
     /**
@@ -547,6 +553,7 @@ EOT;
     public static function executeCommunicationSetup(): void
     {
         QUI::getEvents()->fireEvent('setupCommunicationBegin');
+        QUI::getEvents()->dispatch(new \QUI\Events\Setup\SetupCommunicationBeginEvent());
 
         // mail queue setup
         Mail\Queue::setup();
@@ -561,6 +568,7 @@ EOT;
         Events\Manager::setup();
 
         QUI::getEvents()->fireEvent('setupCommunicationEnd');
+        QUI::getEvents()->dispatch(new \QUI\Events\Setup\SetupCommunicationEndEvent());
     }
 
     /**
@@ -572,6 +580,7 @@ EOT;
     public static function makeHeaderFiles(): void
     {
         QUI::getEvents()->fireEvent('setupMakeHeaderFilesBegin');
+        QUI::getEvents()->dispatch(new \QUI\Events\Setup\SetupMakeHeaderFilesBeginEvent());
 
         foreach ([USR_DIR, OPT_DIR] as $directory) {
             $bootstrap = self::relativeFileExpression($directory, CMS_DIR . 'bootstrap.php');
@@ -585,6 +594,7 @@ EOT;
         }
 
         QUI::getEvents()->fireEvent('setupMakeHeaderFilesEnd');
+        QUI::getEvents()->dispatch(new \QUI\Events\Setup\SetupMakeHeaderFilesEndEvent());
     }
 
     /**
@@ -631,6 +641,7 @@ EOT;
         }
 
         QUI::getEvents()->fireEvent('setupPackageSetupBegin');
+        QUI::getEvents()->dispatch(new \QUI\Events\Setup\SetupPackageSetupBeginEvent());
 
         $PackageManager = QUI::getPackageManager();
         $packages = SystemFile::readDir(OPT_DIR);
@@ -691,6 +702,7 @@ EOT;
         QUI\Cache\Manager::clearCompleteQuiqqerCache();
 
         QUI::getEvents()->fireEvent('setupPackageSetupEnd');
+        QUI::getEvents()->dispatch(new \QUI\Events\Setup\SetupPackageSetupEndEvent());
     }
 
     /**

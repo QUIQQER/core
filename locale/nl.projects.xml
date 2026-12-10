@@ -1,0 +1,1382 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiqqer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://www.quiqqer.com/docs/schemas/2.x/locale.xsd">
+<locales>
+    <groups name="quiqqer/core" datatype="js,php">
+        <locale name="projects.colors.color">
+            <nl><![CDATA[Kleur]]></nl>
+        </locale>
+        <locale name="projects.colors.name">
+            <nl><![CDATA[Naam]]></nl>
+        </locale>
+        <locale name="projects.colors.builtin">
+            <nl><![CDATA[Projectkleuren]]></nl>
+        </locale>
+        <locale name="projects.colors.custom">
+            <nl><![CDATA[Eigen projectkleuren]]></nl>
+        </locale>
+        <locale name="projects.colors.archived">
+            <nl><![CDATA[Verwijderde kleuren: bestaande links worden behouden]]></nl>
+        </locale>
+        <locale name="projects.colors.removeHelp">
+            <nl><![CDATA[Verwijderen uit selectie? Bestaande links behouden deze kleur.]]></nl>
+        </locale>
+        <locale name="projects.colors.confirmRemove">
+            <nl><![CDATA[Bevestig verwijdering]]></nl>
+        </locale>
+        <locale name="projects.colors.restore">
+            <nl><![CDATA[Herstellen]]></nl>
+        </locale>
+        <locale name="projects.colors.apply">
+            <nl><![CDATA[Toepassen]]></nl>
+        </locale>
+        <locale name="projects.colors.cancel">
+            <nl><![CDATA[Annuleren]]></nl>
+        </locale>
+        <locale name="projects.colors.back">
+            <nl><![CDATA[Terug naar palet]]></nl>
+        </locale>
+        <locale name="projects.colors.unlink">
+            <nl><![CDATA[Verwijderen en bewerken als aangepaste kleur]]></nl>
+        </locale>
+        <locale name="projects.colors.chooseVariant">
+            <nl><![CDATA[Kies de waarde om te kopiëren]]></nl>
+        </locale>
+        <locale name="projects.colors.merge">
+            <nl><![CDATA[Eén kleur voor beide modi]]></nl>
+        </locale>
+        <locale name="projects.colors.hue">
+            <nl><![CDATA[Tint]]></nl>
+        </locale>
+        <locale name="projects.colors.saturation">
+            <nl><![CDATA[Verzadiging]]></nl>
+        </locale>
+        <locale name="projects.colors.brightness">
+            <nl><![CDATA[Helderheid]]></nl>
+        </locale>
+        <locale name="projects.colors.alpha">
+            <nl><![CDATA[Doorzichtigheid]]></nl>
+        </locale>
+        <locale name="projects.colors.surfaceHelp">
+            <nl><![CDATA[Pijltjestoetsen: verzadiging en helderheid. Verschuiving: grotere stappen.]]></nl>
+        </locale>
+        <locale name="projects.colors.addHelp">
+            <nl><![CDATA[De naamkleur wordt toegevoegd aan het paletontwerp wanneer u dit toepast. Sla daarna het omliggende formulier op.]]></nl>
+        </locale>
+        <locale name="projects.colors.editPalette">
+            <nl><![CDATA[Palet bewerken]]></nl>
+        </locale>
+        <locale name="projects.colors.showNames">
+            <nl><![CDATA[Namen tonen]]></nl>
+        </locale>
+        <locale name="projects.colors.title">
+            <nl><![CDATA[Projectkleuren]]></nl>
+        </locale>
+        <locale name="projects.colors.source">
+            <nl><![CDATA[Bron]]></nl>
+        </locale>
+        <locale name="projects.colors.source.core">
+            <nl><![CDATA[QUIQQER Standaard palet]]></nl>
+        </locale>
+        <locale name="projects.colors.description">
+            <nl><![CDATA[Gedeeld palet voor alle projecttalen. Wijzigingen worden toegepast met Opslaan.]]></nl>
+        </locale>
+        <locale name="projects.colors.more">
+            <nl><![CDATA[Meer acties]]></nl>
+        </locale>
+        <locale name="projects.colors.preview">
+            <nl><![CDATA[Probeer kleurvelden]]></nl>
+        </locale>
+        <locale name="projects.colors.preview.description">
+            <nl><![CDATA[Deze twee veldwaarden worden niet opgeslagen. Genoemde projectkleurwijzigingen behoren tot het paletontwerp en worden gehandhaafd met Opslaan.]]></nl>
+        </locale>
+        <locale name="projects.colors.preview.enhanced">
+            <nl><![CDATA[Verbeterd veld: koppelingen en varianten]]></nl>
+        </locale>
+        <locale name="projects.colors.preview.legacy">
+            <nl><![CDATA[Bestaande kleurveld: alleen betonwaarden]]></nl>
+        </locale>
+        <locale name="projects.colors.own">
+            <nl><![CDATA[Aangepaste kleur]]></nl>
+        </locale>
+        <locale name="projects.colors.linked">
+            <nl><![CDATA[Gebruikt projectkleur]]></nl>
+        </locale>
+        <locale name="projects.colors.copy">
+            <nl><![CDATA[Kopiëren zonder verwijzing]]></nl>
+        </locale>
+        <locale name="projects.colors.light">
+            <nl><![CDATA[Licht]]></nl>
+        </locale>
+        <locale name="projects.colors.dark">
+            <nl><![CDATA[Donker]]></nl>
+        </locale>
+        <locale name="projects.colors.different">
+            <nl><![CDATA[Apart licht & donker]]></nl>
+        </locale>
+        <locale name="projects.colors.clear">
+            <nl><![CDATA[Kleur verwijderen]]></nl>
+        </locale>
+        <locale name="projects.colors.reset">
+            <nl><![CDATA[Opnieuw instellen]]></nl>
+        </locale>
+        <locale name="projects.colors.add">
+            <nl><![CDATA[Toevoegen als projectkleur]]></nl>
+        </locale>
+        <locale name="projects.colors.remove">
+            <nl><![CDATA[Kleur verwijderen]]></nl>
+        </locale>
+        <locale name="projects.colors.invalid">
+            <nl><![CDATA[Ongeldige of onvolledige kleurwaarde. Corrigeer het of annuleer het.]]></nl>
+        </locale>
+        <locale name="projects.colors.error">
+            <nl><![CDATA[Het palet kon niet geladen of opgeslagen worden.]]></nl>
+        </locale>
+        <locale name="projects.colors.empty">
+            <nl><![CDATA[Geen kleur geselecteerd]]></nl>
+        </locale>
+        <locale name="projects.colors.loading">
+            <nl><![CDATA[Palet wordt geladen...]]></nl>
+        </locale>
+        <locale name="projects.colors.name.primary">
+            <nl><![CDATA[Primair]]></nl>
+        </locale>
+        <locale name="projects.colors.name.secondary">
+            <nl><![CDATA[Middelbaar]]></nl>
+        </locale>
+        <locale name="projects.colors.name.tertiary">
+            <nl><![CDATA[Tertiair]]></nl>
+        </locale>
+        <locale name="projects.colors.name.success">
+            <nl><![CDATA[Succes]]></nl>
+        </locale>
+        <locale name="projects.colors.name.danger">
+            <nl><![CDATA[Gevaar]]></nl>
+        </locale>
+        <locale name="projects.colors.name.warning">
+            <nl><![CDATA[Waarschuwing]]></nl>
+        </locale>
+        <locale name="projects.colors.name.info">
+            <nl><![CDATA[Informatie]]></nl>
+        </locale>
+        <locale name="projects.colors.name.background">
+            <nl><![CDATA[Achtergrond van de pagina]]></nl>
+        </locale>
+        <locale name="projects.colors.name.surface">
+            <nl><![CDATA[Oppervlakte]]></nl>
+        </locale>
+        <locale name="projects.colors.name.text">
+            <nl><![CDATA[Tekst]]></nl>
+        </locale>
+        <locale name="projects.colors.name.text-muted">
+            <nl><![CDATA[Gedempte tekst]]></nl>
+        </locale>
+        <locale name="projects.colors.name.border">
+            <nl><![CDATA[Rand]]></nl>
+        </locale>
+        <locale name="projects.colors.name.on-primary">
+            <nl><![CDATA[Tekst op primair]]></nl>
+        </locale>
+        <locale name="projects.colors.name.on-secondary">
+            <nl><![CDATA[Tekst op secundair]]></nl>
+        </locale>
+        <locale name="projects.colors.name.on-tertiary">
+            <nl><![CDATA[Tekst over het hoger onderwijs]]></nl>
+        </locale>
+        <locale name="projects.colors.name.on-success">
+            <nl><![CDATA[Tekst over succes]]></nl>
+        </locale>
+        <locale name="projects.colors.name.on-danger">
+            <nl><![CDATA[Tekst over gevaar]]></nl>
+        </locale>
+        <locale name="projects.colors.name.on-warning">
+            <nl><![CDATA[Tekst bij waarschuwing]]></nl>
+        </locale>
+        <locale name="projects.colors.name.on-info">
+            <nl><![CDATA[Tekst over informatie]]></nl>
+        </locale>
+        <locale name="projects.media.qrUpload.allow">
+            <nl><![CDATA[QR-code uploaden toestaan]]></nl>
+        </locale>
+        <locale name="projects.media.qrUpload.description">
+            <nl><![CDATA[Hiermee kunt u smartphone uploaden naar dit project. Apparaatgoedkeuring en een verificatiecode zijn vereist. Dit uitschakelen blokkeert ook de bestaande QR-uploadtoegang.]]></nl>
+        </locale>
+        <locale name="projects.media.qrUpload.menu">
+            <nl><![CDATA[Uploaden met smartphone]]></nl>
+        </locale>
+        <locale name="projects.popup.search">
+            <nl><![CDATA[Zoekpagina's: titel, naam of ID]]></nl>
+        </locale>
+        <locale name="projects.popup.search.loading">
+            <nl><![CDATA[Zoeken naar pagina's ...]]></nl>
+        </locale>
+        <locale name="projects.popup.search.count">
+            <nl><![CDATA[[count] pagina’s gevonden.]]></nl>
+        </locale>
+        <locale name="projects.popup.search.limited">
+            <nl><![CDATA[Item [count] pagina's. Gelieve uw zoekopdracht te beperken.]]></nl>
+        </locale>
+        <locale name="projects.popup.search.error">
+            <nl><![CDATA[De zoekopdracht kon niet geladen worden. Probeer het opnieuw.]]></nl>
+        </locale>
+        <locale name="projects.popup.selection.remove">
+            <nl><![CDATA[Verwijder [title] uit de selectie]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.lockLost">
+            <nl><![CDATA[Het bewerkingsslot is niet beschikbaar of is verloren gegaan. Opslaan is uitgeschakeld. Bewaar een kopie van uw wijzigingen en heropen de pagina.]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.placeholder">
+            <nl><![CDATA[Plaatshouderafbeelding]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.logo">
+            <nl><![CDATA[Projectlogo]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.mail.logo">
+            <nl><![CDATA[E-maillogo]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.favicon">
+            <nl><![CDATA[Favicon]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.favicon.description" html="true">
+            <nl><![CDATA[
+            Een favicon, ook bekend als een bladwijzer pictogram, is een afbeelding die is gekoppeld aan uw website.
+            Het wordt gebruikt om visueel de pagina in browsertabbladen, bladwijzerlijsten en andere gebieden vertegenwoordigen.
+            De favicon moet een aspectverhouding van 1:1, d.w.z. vierkant hebben.
+            ]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.defaultSitestructure">
+            <nl><![CDATA[Paginastructuur]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.convertRomanLetters">
+            <nl><![CDATA[Romeinse tekens omzetten]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.convertRomanLetters.description">
+            <nl><![CDATA[
+            Romeinse tekens omzetten in hun Latijnse tegenhanger.
+            Umlauts zoals ä ö ü worden omgezet in ae, oe of ue in de URL bij het opslaan van een pagina.
+            ]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.defaultSitestructure.button">
+            <nl><![CDATA[Standaard paginastructuur aanmaken]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.defaultSitestructure.win.title">
+            <nl><![CDATA[Standaard paginastructuur aanmaken]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.defaultSitestructure.win.text" html="true">
+            <nl><![CDATA[Wilt u een standaard paginastructuur voor het project aanmaken?]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.defaultSitestructure.win.information" html="true">
+            <nl><![CDATA[
+            Voor het project worden standaard pagina's gemaakt, zoals afdruk, zoekopdracht, voorwaarden of privacybeleid.
+            Dit vereenvoudigt de start van uw nieuwe pagina of project.
+            ]]></nl>
+        </locale>
+        <locale name="site.type.standard">
+            <nl><![CDATA[Standaard inhoud]]></nl>
+        </locale>
+
+        <locale name="open.site">
+            <nl><![CDATA[Pagina openen]]></nl>
+        </locale>
+        <locale name="linked.paste">
+            <nl><![CDATA[Plakken site-linking]]></nl>
+        </locale>
+        <locale name="projects.project.panel.btn.addlanguage">
+            <nl><![CDATA[Voeg een taal toe]]></nl>
+        </locale>
+        <locale name="projects.project.project.delete.window.title">
+            <nl><![CDATA[Project verwijderen]]></nl>
+        </locale>
+        <locale name="projects.project.project.delete.window.text">
+            <nl><![CDATA[Wilt u het project verwijderen?]]></nl>
+        </locale>
+        <locale name="projects.project.project.delete.window.information">
+            <nl><![CDATA[Het project kan niet worden hersteld en de verwijdering is onherroepelijk.]]></nl>
+        </locale>
+        <locale name="projects.project.project.delete.window.text.2">
+            <nl><![CDATA[Weet u zeker dat u dit project wilt verwijderen? Het kan niet hersteld worden.]]></nl>
+        </locale>
+        <locale name="projects.project.windowselect.text">
+            <nl><![CDATA[Selecteer een project.]]></nl>
+        </locale>
+        <locale name="projects.project.windowselect.title">
+            <nl><![CDATA[Een project selecteren]]></nl>
+        </locale>
+        <locale name="trash.panel.title">
+            <nl><![CDATA[Prullenbak]]></nl>
+        </locale>
+        <locale name="trash.panel.deleted_at">
+            <nl><![CDATA[Schrappingsdatum]]></nl>
+        </locale>
+        <locale name="trash.panel.btn.delete">
+            <nl><![CDATA[Items verwijderen]]></nl>
+        </locale>
+        <locale name="trash.panel.btn.delete.title">
+            <nl><![CDATA[Gemarkeerde items verwijderen]]></nl>
+        </locale>
+        <locale name="trash.panel.btn.restore">
+            <nl><![CDATA[Herstellen]]></nl>
+        </locale>
+        <locale name="trash.panel.btn.restore.title">
+            <nl><![CDATA[Gemarkeerde items herstellen]]></nl>
+        </locale>
+        <locale name="trash.panel.window.delete.title">
+            <nl><![CDATA[Gemarkeerde items verwijderen?]]></nl>
+        </locale>
+        <locale name="trash.panel.window.delete.text">
+            <nl><![CDATA[Wilt u de volgende items definitief verwijderen?]]></nl>
+        </locale>
+        <locale name="trash.panel.btn.delete.all">
+            <nl><![CDATA[Wissen]]></nl>
+        </locale>
+        <locale name="trash.panel.btn.delete.all.title">
+            <nl><![CDATA[Alle items verwijderen]]></nl>
+        </locale>
+        <locale name="trash.panel.window.delete.all.title">
+            <nl><![CDATA[Alle items verwijderen?]]></nl>
+        </locale>
+        <locale name="trash.panel.window.delete.all.text">
+            <nl><![CDATA[Wilt u alle items definitief verwijderen?]]></nl>
+        </locale>
+        <locale name="trash.panel.window.delete.all.information">
+            <nl><![CDATA[Deze items kunnen niet hersteld worden]]></nl>
+        </locale>
+        <locale name="trash.panel.window.restore.site.question">
+            <nl><![CDATA[Selecteer de hoofdpagina waaronder de pagina(s) moet worden ingevoegd.]]></nl>
+        </locale>
+        <locale name="projects.typebutton.title">
+            <nl><![CDATA[Sitetype wijzigen]]></nl>
+        </locale>
+        <locale name="projects.typesitemap.firstChild">
+            <nl><![CDATA[Sitetypes]]></nl>
+        </locale>
+        <locale name="projects.typesitemap.message.no.types">
+            <nl><![CDATA[Er zijn geen site types beschikbaar]]></nl>
+        </locale>
+        <locale name="projects.project.input.no.results">
+            <nl><![CDATA[Geen resultaten gevonden]]></nl>
+        </locale>
+        <locale name="projects.project.manager.title">
+            <nl><![CDATA[Projectmanager]]></nl>
+        </locale>
+        <locale name="projects.project.manager.projects.edit">
+            <nl><![CDATA[Projecten bewerken]]></nl>
+        </locale>
+        <locale name="projects.project.manager.project.create">
+            <nl><![CDATA[Nieuw project aanmaken]]></nl>
+        </locale>
+        <locale name="projects.project.manager.open.settings">
+            <nl><![CDATA[Projectinstellingen openen]]></nl>
+        </locale>
+        <locale name="projects.project.manager.btn.create.project">
+            <nl><![CDATA[Project aanmaken]]></nl>
+        </locale>
+        <locale name="projects.project.panel.settings.btn.save">
+            <nl><![CDATA[Opslaan]]></nl>
+        </locale>
+        <locale name="projects.project.panel.settings.btn.remove">
+            <nl><![CDATA[Verwijderen]]></nl>
+        </locale>
+        <locale name="projects.project.panel.settings.btn.meta">
+            <nl><![CDATA[Metagegevens]]></nl>
+        </locale>
+        <locale name="projects.project.site.childrensort.order_field">
+            <nl><![CDATA[Veld sorteren]]></nl>
+        </locale>
+        <locale name="projects.project.site.childrensort.order_type">
+            <nl><![CDATA[Soort sorteren]]></nl>
+        </locale>
+        <locale name="projects.project.site.childrensort.save">
+            <nl><![CDATA[Sorteren opslaan]]></nl>
+        </locale>
+        <locale name="projects.project.site.input.site" context="administration">
+            <nl><![CDATA[Selecteer een site]]></nl>
+        </locale>
+        <locale name="projects.project.site.input.media" context="administration">
+            <nl><![CDATA[Selecteer een bestand uit de mediabibliotheek]]></nl>
+        </locale>
+        <locale name="projects.project.site.input.clear">
+            <nl><![CDATA[Lege invoer]]></nl>
+        </locale>
+        <locale name="projects.project.site.search.title">
+            <nl><![CDATA[Site zoeken]]></nl>
+        </locale>
+        <locale name="projects.project.site.search.label">
+            <nl><![CDATA[Zoeken:]]></nl>
+        </locale>
+        <locale name="projects.project.site.search.placeholder">
+            <nl><![CDATA[Zoeksite...]]></nl>
+        </locale>
+        <locale name="projects.project.site.results.label">
+            <nl><![CDATA[Resultaten:]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.start">
+            <nl><![CDATA[Zoeken]]></nl>
+        </locale>
+        <locale name="projects.project.site.search.all_attributes">
+            <nl><![CDATA[Alle attributen]]></nl>
+        </locale>
+        <locale name="projects.project.site.search.all_projects">
+            <nl><![CDATA[Alle projecten]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.btn.permissions">
+            <nl><![CDATA[Toestemmingen voor plaatsen instellen]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.btn.sort">
+            <nl><![CDATA[Sorteren]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.window.delete.title">
+            <nl><![CDATA[Verwijder site #[id]]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.window.delete.text">
+            <nl><![CDATA[Weet u zeker dat u de pagina #[id] "[title]" wilt verwijderen?]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.window.delete.information">
+            <nl><![CDATA[De pagina wordt in de prullenbak geplaatst en kan worden hersteld.<br />Alle subpagina's en snelkoppelingen worden ook in de prullenbak geplaatst.]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.window.delete.button">
+            <nl><![CDATA[Pagina verwijderen]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.window.deleteLinked.title">
+            <nl><![CDATA[Snelkoppeling van de site verwijderen #[id]]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.window.deleteLinked.text">
+            <nl><![CDATA[Weet u zeker dat u de sneltoets [path]wilt verwijderen?]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.window.deleteLinked.information">
+            <nl><![CDATA[De snelkoppeling <b>[path]</b> wordt onherroepelijk verwijderd en kan niet worden hersteld]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.window.deleteLinked.button">
+            <nl><![CDATA[Sneltoets verwijderen]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.window.create.title">
+            <nl><![CDATA[Nieuwe site aanmaken]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.unlock">
+            <nl><![CDATA[Hoe dan ook ontgrendelen]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.window.create.button.submit">
+            <nl><![CDATA[Aanmaken]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.window.create.text">
+            <nl><![CDATA[Geef een naam voor de nieuwe pagina]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.window.create.information">
+            <nl><![CDATA[U maakt een nieuwe pagina onder [name].]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.window.create.clear.title">
+            <nl><![CDATA[Ongeautoriseerde tekens in namen]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.window.create.clear.text">
+            <nl><![CDATA[Ongeautoriseerde tekens in namen]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.window.create.clear.information">
+            <nl><![CDATA[
+            De naam van de pagina bevat tekens die niet zijn toegestaan.<br />
+             Moeten de speciale tekens worden uitgefilterd en de oorspronkelijke naam worden gebruikt als titel?
+            <br /><br />
+            <p> Nieuwe naam van de pagina: <b>[newName]</b></p>
+            <p> Nieuwe titel van de bladzijde: <b>[value]</b></p>
+            ]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.sort.title">
+            <nl><![CDATA[Sorteren van onderstaande pagina's #[id] [title]]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.linked.btn.add">
+            <nl><![CDATA[Taalkoppeling toevoegen]]></nl>
+        </locale>
+        <locale name="copy.site.in.lang">
+            <nl><![CDATA[Inhoud van de site kopiëren en koppelen]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.linked.btn.delete">
+            <nl><![CDATA[Taalkoppeling verwijderen]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.linked.window.delete.title">
+            <nl><![CDATA[Echt de taallink verwijderen?]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.linked.window.delete.text">
+            <nl><![CDATA[Wilt u de taallink verwijderen?]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.copySiteToLink.window.title">
+            <nl><![CDATA[Inhoud van de site kopiëren naar een andere taal]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.copySiteToLink.window.text">
+            <nl><![CDATA[Kopieer de inhoud van de site naar een andere taal en maak een taallink aan.]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.copySiteToLink.window.information">
+            <nl><![CDATA[Er wordt een nieuwe pagina aangemaakt in de taal [lang]. De taalverwijzing naar deze pagina wordt automatisch ingesteld.]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.copySiteToLink.window.submit">
+            <nl><![CDATA[Selecteer de bovenliggende pagina]]></nl>
+        </locale>
+        <locale name="projects.project.panel.entry.delete.project">
+            <nl><![CDATA[Project verwijderen]]></nl>
+        </locale>
+        <locale name="projects.project.panel.title">
+            <nl><![CDATA[Internetsites]]></nl>
+        </locale>
+        <locale name="projects.project.panel.open.search">
+            <nl><![CDATA[Zoeken naar de site openen]]></nl>
+        </locale>
+        <locale name="projects.project.panel.tash">
+            <nl><![CDATA[Prullenbak]]></nl>
+        </locale>
+        <locale name="projects.project.panel.settings">
+            <nl><![CDATA[Instellingen]]></nl>
+        </locale>
+        <locale name="projects.project.panel.languageSwitch">
+            <nl><![CDATA[Taalkeuze]]></nl>
+        </locale>
+        <locale name="projects.project.panel.projectSelect">
+            <nl><![CDATA[Projectselectie]]></nl>
+        </locale>
+        <locale name="projects.project.panel.message.no.project">
+            <nl><![CDATA[Helaas, er zijn nog geen projecten.]]></nl>
+        </locale>
+        <locale name="projects.project.panel.create">
+            <nl><![CDATA[Project aanmaken]]></nl>
+        </locale>
+        <locale name="projects.project.panel.settings.btn.customCSS">
+            <nl><![CDATA[Aangepaste CSS]]></nl>
+        </locale>
+        <locale name="projects.project.panel.settings.btn.customJS">
+            <nl><![CDATA[Aangepaste JavaScript]]></nl>
+        </locale>
+        <locale name="message.site.save.success">
+            <nl><![CDATA[De pagina [id] [title] is succesvol bewaard.]]]></nl>
+        </locale>
+        <locale name="exception.site.not.found">
+            <nl><![CDATA[Deze site kon niet gevonden worden.]]></nl>
+        </locale>
+        <locale name="exception.site.deleted.cannot.edit">
+            <nl><![CDATA[Deze pagina is verwijderd en kan niet meer worden bewerkt.]]></nl>
+        </locale>
+        <locale name="exception.site.is.being.edited.user">
+            <nl><![CDATA[De pagina wordt momenteel bewerkt door [username].]]></nl>
+        </locale>
+        <locale name="exception.site.is.being.edited">
+            <nl><![CDATA[De pagina wordt momenteel bewerkt door een andere gebruiker]]></nl>
+        </locale>
+        <locale name="exception.site.same.name">
+            <nl><![CDATA[Een pagina met de naam "[name]" bestaat al op hetzelfde niveau.]]></nl>
+        </locale>
+        <locale name="exception.site.save.error">
+            <nl><![CDATA[Fouten opgetreden tijdens het opslaan van de pagina.]]></nl>
+        </locale>
+        <locale name="exception.site.content.unsupported.characters">
+            <nl><![CDATA[De inhoud bevat tekens die niet ondersteund worden door de database. Verwijder speciale tekens zoals emojis en sla de pagina opnieuw op.]]></nl>
+        </locale>
+        <locale name="template.project.create.header">
+            <nl><![CDATA[Project aanmaken]]></nl>
+        </locale>
+        <locale name="template.project.create.description">
+            <nl><![CDATA[
+                Maak een nieuw project.<br /> Dit project kan een website, bedrijfswebsite, winkel of zelfs een blog zijn.]]></nl>
+        </locale>
+        <locale name="template.project.label.name">
+            <nl><![CDATA[Projectnaam]]></nl>
+        </locale>
+        <locale name="template.project.label.language">
+            <nl><![CDATA[Projecttaal]]></nl>
+        </locale>
+        <locale name="template.project.label.template">
+            <nl><![CDATA[Projectsjabloon]]></nl>
+        </locale>
+        <locale name="template.project.no.template">
+            <nl><![CDATA[Gebruik geen sjabloon]]></nl>
+        </locale>
+        <locale name="demodata.project.label.template">
+            <nl><![CDATA[Demodata installeren]]></nl>
+        </locale>
+        <locale name="demodata.project.no.demodata">
+            <nl><![CDATA[Demodata niet installeren]]></nl>
+        </locale>
+        <locale name="projects.project.site.no.permissions">
+            <nl><![CDATA[U heeft geen toestemming om deze pagina te openen.]]></nl>
+        </locale>
+        <locale name="projects.project.site.no.edit.permissions">
+            <nl><![CDATA[U heeft geen rechten om deze pagina te bewerken.]]></nl>
+        </locale>
+        <locale name="projects.project.site.messages.marcate">
+            <nl><![CDATA[Deze pagina wordt bewerkt door: [username]]]></nl>
+        </locale>
+        <locale name="projects.project.site.information">
+            <nl><![CDATA[Informatie]]></nl>
+        </locale>
+        <locale name="projects.project.site.content">
+            <nl><![CDATA[Inhoud]]></nl>
+        </locale>
+        <locale name="projects.project.site.settings">
+            <nl><![CDATA[Instellingen]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.new.help">
+            <nl><![CDATA[Een nieuwe pagina aanmaken onder de huidige pagina]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.new.alt">
+            <nl><![CDATA[Een nieuwe pagina aanmaken onder de huidige pagina]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.new.new">
+            <nl><![CDATA[Een nieuwe pagina aanmaken onder de huidige pagina]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.save.text">
+            <nl><![CDATA[Opslaan]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.save.help">
+            <nl><![CDATA[Bewaar je veranderingen.]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.save.alt">
+            <nl><![CDATA[Bewaar je veranderingen.]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.save.new">
+            <nl><![CDATA[Bewaar je veranderingen.]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.delete.text">
+            <nl><![CDATA[Verwijderen]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.delete.help">
+            <nl><![CDATA[Verwijder de pagina, de pagina is geplaatst in de prullenbak en kan worden hersteld]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.delete.alt">
+            <nl><![CDATA[Verwijder de pagina, de pagina is geplaatst in de prullenbak en kan worden hersteld]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.delete.new">
+            <nl><![CDATA[Verwijder de pagina, de pagina is geplaatst in de prullenbak en kan worden hersteld]]></nl>
+        </locale>
+        <locale name="projects.project.site.copy.text.count">
+            <nl><![CDATA[[name] (kopie [count])]]></nl>
+        </locale>
+        <locale name="projects.project.site.copy.text">
+            <nl><![CDATA[[name] (kopie)]]></nl>
+        </locale>
+        <locale name="exception.cannot.create.children">
+            <nl><![CDATA[
+                De groep kon niet worden opgericht.
+                Creatie onder deze oudergroep is onmogelijk.
+            ]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.information.header">
+            <nl><![CDATA[Gegevens van de site: #[id]]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.deleted.title">
+            <nl><![CDATA[Deze pagina is verwijderd]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.deleted.message">
+            <nl><![CDATA[De pagina is in de prullenbak en kan niet meer worden bewerkt. Herstel het uit de prullenbak om het opnieuw te bewerken.]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.information.nameUrl">
+            <nl><![CDATA[URL]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.information.title">
+            <nl><![CDATA[Titel]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.information.short">
+            <nl><![CDATA[Kort]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.information.type">
+            <nl><![CDATA[Paginatype]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.information.date">
+            <nl><![CDATA[Datum]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.information.created">
+            <nl><![CDATA[aangemaakt op]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.information.edited">
+            <nl><![CDATA[bewerkt op]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.information.template">
+            <nl><![CDATA[Sjabloon]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.extras.title">
+            <nl><![CDATA[Extra's]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.extras.nav_hide">
+            <nl><![CDATA[Niet tonen in de navigatie]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.extras.nav_hide.description">
+            <nl><![CDATA[De pagina wordt niet weergegeven in navigaties en menu's.]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.langlinking">
+            <nl><![CDATA[Taalkoppeling]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.langlinking.notexist">
+            <nl><![CDATA[Geen taalverbinding voor [lang]]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.linking">
+            <nl><![CDATA[Koppelingen]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.linking.notexist">
+            <nl><![CDATA[Er zijn geen links naar deze pagina]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.settings.publication">
+            <nl><![CDATA[Bekendmaking]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.settings.publication.from">
+            <nl><![CDATA[Uitgeverij van]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.settings.publication.to">
+            <nl><![CDATA[Publiceren aan]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.settings.publication.info">
+            <nl><![CDATA[
+                Opmerking: <br /> Om de pagina automatisch te publiceren, moet Publication Cron worden ingesteld in de cron manager.]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.settings.layout">
+            <nl><![CDATA[Opmaakinstellingen]]></nl>
+        </locale>
+        <locale name="exception.project.not.found">
+            <nl><![CDATA[Project [name] kon niet worden gevonden.]]]></nl>
+        </locale>
+        <locale name="exception.project.lang.not.found">
+            <nl><![CDATA[Project Lang [lang] kon niet worden gevonden.]]]></nl>
+        </locale>
+        <locale name="exception.project.longer.two.signs">
+            <nl><![CDATA[De projectnaam moet langer zijn dan 2 tekens.]]></nl>
+        </locale>
+        <locale name="exception.project.not.allowed.signs">
+            <nl><![CDATA[De projectnaam bevat illegale tekens. Illegale tekens zijn: [signs]]]></nl>
+        </locale>
+        <locale name="exception.project.lang.not.two.signs">
+            <nl><![CDATA[De projecttaal is ongeldig.]]></nl>
+        </locale>
+        <locale name="exception.project.lang.not.available">
+            <nl><![CDATA[De taal [lang] is niet geïnstalleerd in dit QUIQQER systeem.]]></nl>
+        </locale>
+        <locale name="exception.project.has.no.langs">
+            <nl><![CDATA[Het project heeft geen geldige talen.]]></nl>
+        </locale>
+        <locale name="exception.project.lang.no.default">
+            <nl><![CDATA[Het project heeft geen standaardtalen.]]></nl>
+        </locale>
+        <locale name="exception.project.exist">
+            <nl><![CDATA[Het project bestaat al.]]></nl>
+        </locale>
+        <locale name="exception.project.delete.last">
+            <nl><![CDATA[Het project kan niet worden verwijderd, omdat het het laatste project is dat bestaat.]]></nl>
+        </locale>
+        <locale name="projects.project.settings.meta.settings.title">
+            <nl><![CDATA[Metagegevens]]></nl>
+        </locale>
+        <locale name="projects.project.settings.meta.author">
+            <nl><![CDATA[Auteur]]></nl>
+        </locale>
+        <locale name="projects.project.settings.meta.publisher">
+            <nl><![CDATA[Uitgever]]></nl>
+        </locale>
+        <locale name="projects.project.settings.meta.copyright">
+            <nl><![CDATA[Copyright]]></nl>
+        </locale>
+        <locale name="projects.project.settings.meta.indexing">
+            <nl><![CDATA[Indexering van zoekmachine]]></nl>
+        </locale>
+        <locale name="projects.project.settings.meta.indexing.index">
+            <nl><![CDATA[Indexering van de site toestaan]]></nl>
+        </locale>
+        <locale name="projects.project.settings.meta.indexing.noindex">
+            <nl><![CDATA[Het indexeren van de site is niet mogelijk]]></nl>
+        </locale>
+        <locale name="projects.project.settings.meta.indexing.nofollow">
+            <nl><![CDATA[Geen secundaire pagina's / bestanden bezoeken]]></nl>
+        </locale>
+        <locale name="projects.project.settings.meta.indexing.noindex_nofollow">
+            <nl><![CDATA[Indexeren van de site is niet toegestaan en bezoekt de kinderpagina's / bestanden niet]]></nl>
+        </locale>
+        <locale name="projects.project.settings.meta.indexing.all">
+            <nl><![CDATA[Bezoek de inhoudsopgave en van kind pagina's en index]]></nl>
+        </locale>
+        <locale name="template.project.site.search.title">
+            <nl><![CDATA[Zoeken]]></nl>
+        </locale>
+        <locale name="template.project.site.search.legend">
+            <nl><![CDATA[Velden die doorzocht zullen worden]]></nl>
+        </locale>
+        <locale name="exception.site.release.from.inFuture">
+            <nl><![CDATA[De pagina kan niet worden geactiveerd omdat de datum "release from" is in de toekomst.]]></nl>
+        </locale>
+        <locale name="exception.release.to.inPast">
+            <nl><![CDATA[De pagina kan niet worden geactiveerd omdat de datum "release tot" is in het verleden.]]></nl>
+        </locale>
+        <locale name="projects.project.site.messages.lock">
+            <nl><![CDATA[
+                Deze pagina wordt momenteel bewerkt door: [username]. De laatste login uit [username] werd op [lastlogin]]]></nl>
+        </locale>
+        <locale name="message.site.save.sort.success">
+            <nl><![CDATA[Het soort pagina's [ids] zijn succesvol opgeslagen.]]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.save.title">
+            <nl><![CDATA[Huidige pagina opslaan]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.delete.title">
+            <nl><![CDATA[
+                Verwijder de pagina, de pagina is geplaatst in de prullenbak en kan worden hersteld
+            ]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.information.layout">
+            <nl><![CDATA[Opmaak]]></nl>
+        </locale>
+        <locale name="projects.project.site.childLayout.default">
+            <nl><![CDATA[Standaard indeling]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.new.text">
+            <nl><![CDATA[Nieuwe kindersite]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.new.title">
+            <nl><![CDATA[Een nieuwe kindersite aanmaken]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.preview.text">
+            <nl><![CDATA[Voorbeeld]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.open_in_media.text">
+            <nl><![CDATA[In media openen]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.activate.text">
+            <nl><![CDATA[Activeer]]></nl>
+        </locale>
+        <locale name="projects.project.site.btn.deactivate.text">
+            <nl><![CDATA[Deactiveren]]></nl>
+        </locale>
+        <locale name="projects.project.panel.settings.btn.adminSettings">
+            <nl><![CDATA[Backend]]></nl>
+        </locale>
+        <locale name="projects.project.panel.settings.btn.settings">
+            <nl><![CDATA[Algemeen]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.adminSettings.title">
+            <nl><![CDATA[Projectinstellingen voor de backend]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.adminSitemapMax">
+            <nl><![CDATA[Maximum aantal pagina's in het project Sitemap]]></nl>
+        </locale>
+        <locale name="projects.project.site.select.btn.addSite">
+            <nl><![CDATA[Een site toevoegen]]></nl>
+        </locale>
+        <locale name="projects.project.site.select.btn.addParent">
+            <nl><![CDATA[Sites voor kinderen toevoegen]]></nl>
+        </locale>
+        <locale name="projects.project.site.select.description.site_types">
+            <nl><![CDATA[<em>Pagina toevoegen</em> alle pagina's van het geselecteerde paginatype toevoegen.<br/>]]></nl>
+        </locale>
+        <locale name="projects.project.site.select.description.sites">
+            <nl><![CDATA[<em> pagina toevoegen</em> één pagina toevoegen.<br/>]]></nl>
+        </locale>
+        <locale name="projects.project.site.select.description.site_children">
+            <nl><![CDATA[<em>Kinderpagina's toevoegen</em> voegt alle kinderpagina's van de geselecteerde pagina toe, tenzij een paginatype is ingesteld. In dat geval dient het paginatype als filter en worden alleen dochterpagina's van het geselecteerde paginatype weergegeven.]]></nl>
+        </locale>
+        <locale name="projects.project.site.select.description">
+            <nl><![CDATA[
+                <p>[site_types][sites][site_children]</p>
+            ]]></nl>
+        </locale>
+        <locale name="message.project.config.save.success">
+            <nl><![CDATA[De projectinstellingen zijn succesvol opgeslagen]]></nl>
+        </locale>
+        <locale name="projects.project.site.select.btn.addTypes">
+            <nl><![CDATA[Voeg een sitetype toe]]></nl>
+        </locale>
+        <locale name="projects.project.site.select.entry.site">
+            <nl><![CDATA[Pagina]]></nl>
+        </locale>
+        <locale name="projects.project.site.select.entry.type">
+            <nl><![CDATA[Sitetype]]></nl>
+        </locale>
+        <locale name="projects.project.site.select.entry.children">
+            <nl><![CDATA[Bron site]]></nl>
+        </locale>
+        <locale name="projects.project.site.select.entry.typeWildcard">
+            <nl><![CDATA[Sitetypes]]></nl>
+        </locale>
+        <locale name="projects.project.site.select.entry.children.title">
+            <nl><![CDATA[Alle subpagina's van [title]]]></nl>
+        </locale>
+        <locale name="projects.project.site.select.entry.typeWildcard.title">
+            <nl><![CDATA[Alle soorten sites uit [title]]]></nl>
+        </locale>
+        <locale name="projects.project.site.select.entry.children.badge">
+            <nl><![CDATA[Alle subpagina's]]></nl>
+        </locale>
+        <locale name="projects.project.site.select.entry.typeWildcard.badge">
+            <nl><![CDATA[Alle soorten sites]]></nl>
+        </locale>
+        <locale name="projects.frontend.title">
+            <nl><![CDATA[Website-interface]]></nl>
+        </locale>
+        <locale name="projects.frontend.loader.title">
+            <nl><![CDATA[Laden van indicatoren]]></nl>
+        </locale>
+        <locale name="projects.frontend.loader.description">
+            <nl><![CDATA[Projectbrede standaards voor de website. Individuele bedieningen kunnen hun eigen ladertype gebruiken.]]></nl>
+        </locale>
+        <locale name="projects.frontend.loader.type">
+            <nl><![CDATA[Ladertype]]></nl>
+        </locale>
+        <locale name="projects.frontend.loader.color">
+            <nl><![CDATA[Animatiekleur]]></nl>
+        </locale>
+        <locale name="projects.frontend.loader.color.description">
+            <nl><![CDATA[Laat leeg om de sjabloon design kleur te gebruiken. Zonder een ontwerp standaard, de QUI standaard kleur is van toepassing.]]></nl>
+        </locale>
+        <locale name="projects.frontend.loader.background">
+            <nl><![CDATA[Achtergrondkleur]]></nl>
+        </locale>
+        <locale name="projects.frontend.loader.background.description">
+            <nl><![CDATA[Laat leeg om het sjabloon ontwerp te gebruiken. Een geselecteerde kleur gebruikt 70% opacity.]]></nl>
+        </locale>
+        <locale name="projects.frontend.loader.automatic">
+            <nl><![CDATA[Automatisch (qui standaard)]]></nl>
+        </locale>
+        <locale name="projects.frontend.loader.automatic.description">
+            <nl><![CDATA[Automatic maakt gebruik van de QUI-standaard. Doorgaans selecteert u expliciet de animatie met acht vierkanten als standaard project. Beiden zien er momenteel hetzelfde uit. Als de QUI-standaard verandert in de toekomst, dan volgt alleen Automatic deze wijziging.]]></nl>
+        </locale>
+        <locale name="projects.frontend.loader.ownColors">
+            <nl><![CDATA[Dit type lader gebruikt zijn eigen animatiekleuren. De achtergrondkleur blijft configureerbaar.]]></nl>
+        </locale>
+        <locale name="projects.frontend.loader.unavailable">
+            <nl><![CDATA[Het opgeslagen ladertype is niet beschikbaar. De website maakt gebruik van de QUI standaard.]]></nl>
+        </locale>
+        <locale name="projects.colors.brand">
+            <nl><![CDATA[Merkkleuren]]></nl>
+        </locale>
+        <locale name="projects.colors.status">
+            <nl><![CDATA[Statuskleuren]]></nl>
+        </locale>
+        <locale name="projects.colors.neutral">
+            <nl><![CDATA[Neutrale kleuren]]></nl>
+        </locale>
+        <locale name="projects.colors.content">
+            <nl><![CDATA[Inhoud]]></nl>
+        </locale>
+        <locale name="projects.colors.other">
+            <nl><![CDATA[Andere]]></nl>
+        </locale>
+        <locale name="projects.colors.advanced">
+            <nl><![CDATA[Fijne afstemming]]></nl>
+        </locale>
+        <locale name="projects.colors.format">
+            <nl><![CDATA[Formaat]]></nl>
+        </locale>
+        <locale name="projects.colors.name.light">
+            <nl><![CDATA[Lichte kleur]]></nl>
+        </locale>
+        <locale name="projects.colors.name.dark">
+            <nl><![CDATA[Donkerkleur]]></nl>
+        </locale>
+        <locale name="projects.colors.name.heading">
+            <nl><![CDATA[Rubrieken]]></nl>
+        </locale>
+        <locale name="projects.colors.name.link">
+            <nl><![CDATA[Verband]]></nl>
+        </locale>
+        <locale name="projects.colors.name.link-hover">
+            <nl><![CDATA[Link zweef]]></nl>
+        </locale>
+        <locale name="projects.colors.damaged">
+            <nl><![CDATA[Het opgeslagen palet is beschadigd. U kunt een reparatie voorbereiden met standaardkleuren. Alleen opslaan vervangt de beschadigde gegevens.]]></nl>
+        </locale>
+        <locale name="projects.colors.repair">
+            <nl><![CDATA[Repareren met standaardkleuren]]></nl>
+        </locale>
+        <locale name="projects.colors.limit">
+            <nl><![CDATA[Maximaal 512 kleuren, inclusief gearchiveerde kleuren.]]></nl>
+        </locale>
+        <locale name="projects.colors.backOverview">
+            <nl><![CDATA[Terug naar overzicht]]></nl>
+        </locale>
+        <locale name="projects.colors.editHelp">
+            <nl><![CDATA[Selecteer een kleur om het te bewerken. Bewaar permanent met behulp van Opslaan in de werkbalk.]]></nl>
+        </locale>
+        <locale name="projects.colors.both">
+            <nl><![CDATA[Beide]]></nl>
+        </locale>
+        <locale name="projects.colors.addOwn">
+            <nl><![CDATA[Aangepaste kleur toevoegen]]></nl>
+        </locale>
+        <locale name="projects.colors.sample.title">
+            <nl><![CDATA[Voorbeeld]]></nl>
+        </locale>
+        <locale name="projects.colors.sample.mode">
+            <nl><![CDATA[Vooruitblik]]></nl>
+        </locale>
+        <locale name="projects.colors.sample.help">
+            <nl><![CDATA[Voorbeeld kleurgebruik voor begeleiding. Het sjabloon kan zijn eigen kleuren gebruiken voor tekst, controles en hun toestanden. Het werkelijke uiterlijk kan daarom verschillen.]]></nl>
+        </locale>
+        <locale name="projects.colors.sample.heading">
+            <nl><![CDATA[Bladzijden]]></nl>
+        </locale>
+        <locale name="projects.colors.sample.text">
+            <nl><![CDATA[Zo ziet body text er uit op de achtergrond van de pagina.]]></nl>
+        </locale>
+        <locale name="projects.colors.sample.link">
+            <nl><![CDATA[Een link]]></nl>
+        </locale>
+        <locale name="projects.colors.sample.link-hover">
+            <nl><![CDATA[Link bij zweven]]></nl>
+        </locale>
+        <locale name="projects.colors.sample.custom">
+            <nl><![CDATA[Sample tekst in een aangepaste kleur]]></nl>
+        </locale>
+        <locale name="projects.colors.usage.brand">
+            <nl><![CDATA[Logo, knoppen en accenten]]></nl>
+        </locale>
+        <locale name="projects.colors.usage.status">
+            <nl><![CDATA[Berichten en kennisgevingen]]></nl>
+        </locale>
+        <locale name="projects.colors.usage.neutral">
+            <nl><![CDATA[Oppervlakten en scheidingswanden]]></nl>
+        </locale>
+        <locale name="projects.colors.usage.content">
+            <nl><![CDATA[Tekst, achtergrond en links]]></nl>
+        </locale>
+        <locale name="projects.colors.usage.other">
+            <nl><![CDATA[Andere projectkleuren]]></nl>
+        </locale>
+        <locale name="projects.colors.usage.custom">
+            <nl><![CDATA[Extra kleuren voor dit project]]></nl>
+        </locale>
+        <locale name="projects.colors.use.primary">
+            <nl><![CDATA[Knoppen, links, accenten]]></nl>
+        </locale>
+        <locale name="projects.colors.use.secondary">
+            <nl><![CDATA[Secundaire knopen, oppervlakken]]></nl>
+        </locale>
+        <locale name="projects.colors.use.tertiary">
+            <nl><![CDATA[Hoogtepunten]]></nl>
+        </locale>
+        <locale name="projects.colors.use.success">
+            <nl><![CDATA[Bevestigingen]]></nl>
+        </locale>
+        <locale name="projects.colors.use.danger">
+            <nl><![CDATA[Fouten, verwijdering]]></nl>
+        </locale>
+        <locale name="projects.colors.use.warning">
+            <nl><![CDATA[Waarschuwingen]]></nl>
+        </locale>
+        <locale name="projects.colors.use.info">
+            <nl><![CDATA[Informatievakken, tips]]></nl>
+        </locale>
+        <locale name="projects.colors.use.light">
+            <nl><![CDATA[Lichte oppervlakken, lijnen]]></nl>
+        </locale>
+        <locale name="projects.colors.use.dark">
+            <nl><![CDATA[Donkere oppervlakken]]></nl>
+        </locale>
+        <locale name="projects.colors.use.text">
+            <nl><![CDATA[Lichaamstekst]]></nl>
+        </locale>
+        <locale name="projects.colors.use.background">
+            <nl><![CDATA[Achtergrond van de pagina]]></nl>
+        </locale>
+        <locale name="projects.colors.use.heading">
+            <nl><![CDATA[Rubrieken H1-H6]]></nl>
+        </locale>
+        <locale name="projects.colors.use.link">
+            <nl><![CDATA[Links in tekst]]></nl>
+        </locale>
+        <locale name="projects.colors.use.link-hover">
+            <nl><![CDATA[Koppelingen bij zweven]]></nl>
+        </locale>
+        <locale name="projects.colors.use.custom">
+            <nl><![CDATA[Aangepast gebruik]]></nl>
+        </locale>
+        <locale name="projects.colors.single">
+            <nl><![CDATA[Eén kleur]]></nl>
+        </locale>
+        <locale name="projects.colors.pair">
+            <nl><![CDATA[Licht & donker]]></nl>
+        </locale>
+        <locale name="projects.colors.projectColor">
+            <nl><![CDATA[Projectkleur]]></nl>
+        </locale>
+        <locale name="projects.colors.individual">
+            <nl><![CDATA[Aangepast]]></nl>
+        </locale>
+        <locale name="projects.colors.resetHelp">
+            <nl><![CDATA[Standaardinstellingen herstellen]]></nl>
+        </locale>
+        <locale name="projects.colors.clearHelp">
+            <nl><![CDATA[Het veld zonder kleur verlaten]]></nl>
+        </locale>
+        <locale name="projects.colors.copyValue">
+            <nl><![CDATA[Kleurwaarde kopiëren]]></nl>
+        </locale>
+        <locale name="projects.colors.copyLight">
+            <nl><![CDATA[Licht kopiëren]]></nl>
+        </locale>
+        <locale name="projects.colors.copyDark">
+            <nl><![CDATA[Donker kopiëren]]></nl>
+        </locale>
+        <locale name="projects.colors.copied">
+            <nl><![CDATA[Kleurwaarde gekopieerd.]]></nl>
+        </locale>
+        <locale name="projects.colors.copyError">
+            <nl><![CDATA[Kon de kleurwaarde niet kopiëren.]]></nl>
+        </locale>
+        <locale name="projects.colors.linkedHelp">
+            <nl><![CDATA[is gekoppeld. Wijzigingen in het palet werken dit veld ook bij.]]></nl>
+        </locale>
+        <locale name="projects.colors.mergeTitle">
+            <nl><![CDATA[Slechts één kleur gebruiken?]]></nl>
+        </locale>
+        <locale name="projects.colors.mergeHelp">
+            <nl><![CDATA[Welke kleur moet van toepassing zijn op licht en donker?]]></nl>
+        </locale>
+        <locale name="projects.colors.keepLight">
+            <nl><![CDATA[Licht houden]]></nl>
+        </locale>
+        <locale name="projects.colors.keepDark">
+            <nl><![CDATA[Houd donker.]]></nl>
+        </locale>
+        <locale name="projects.colors.keepPair">
+            <nl><![CDATA[Apart houden]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="php">
+
+        <locale name="RestProvider.Projects.title">
+            <nl><![CDATA[QUIQQER Core REST API]]></nl>
+        </locale>
+
+        <locale name="projects.project.settings.panel.settings.title">
+            <nl><![CDATA[Algemene projectinstellingen]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.language.default">
+            <nl><![CDATA[Standaardtaal]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.language.available">
+            <nl><![CDATA[Beschikbare talen]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.admin.email">
+            <nl><![CDATA[Administratie E-mail]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.projectTitle">
+            <nl><![CDATA[Website / projectnaam]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.projectTitle.description">
+            <nl><![CDATA[
+            Taalspecifieke weergavenaam van het project. Dit is onder andere de websitenaam in gestructureerde
+            data. Indien leeg gelaten, wordt de interne projectnaam gebruikt.
+            ]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.set.standard">
+            <nl><![CDATA[Als standaardproject instellen]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.settings.template.title">
+            <nl><![CDATA[Sjablooninstellingen]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.templates.default">
+            <nl><![CDATA[Standaard sjabloon]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.templates.no.template">
+            <nl><![CDATA[Gebruik geen sjabloon]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.templates.available">
+            <nl><![CDATA[Beschikbare sjablonen voor dit project]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.layout">
+            <nl><![CDATA[Standaard indeling]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.settings.suffixprefix.title">
+            <nl><![CDATA[Titel van de site]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.prefix">
+            <nl><![CDATA[Voorvoegsel]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.suffix">
+            <nl><![CDATA[Achtervoegsel]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.publisher.header">
+            <nl><![CDATA[Uitgeverinstellingen]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.publisher">
+            <nl><![CDATA[Uitgever]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.publisher.description">
+            <nl><![CDATA[
+            Standaard instelling voor de Publisher eigenschap. De Publisher is vereist voor sommige redactionele teksten.
+            Zoals bijvoorbeeld voor blogs of nieuwsberichten.
+            ]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.publisher.type">
+            <nl><![CDATA[Uitgevertype]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.publisher.image">
+            <nl><![CDATA[Logo - afbeelding]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.publisher.url">
+            <nl><![CDATA[Url van de Website]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.publisher.company">
+            <nl><![CDATA[Onderneming]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.publisher.organization">
+            <nl><![CDATA[Organisatie]]></nl>
+        </locale>
+        <locale name="projects.project.settings.panel.publisher.person">
+            <nl><![CDATA[Persoon]]></nl>
+        </locale>
+        <locale name="projects.defaultstructure.search.title">
+            <nl><![CDATA[Zoeken]]></nl>
+        </locale>
+        <locale name="projects.defaultstructure.search.name">
+            <nl><![CDATA[Zoeken]]></nl>
+        </locale>
+        <locale name="projects.defaultstructure.legalnotes.name">
+            <nl><![CDATA[Mededeling]]></nl>
+        </locale>
+        <locale name="projects.defaultstructure.legalnotes.title">
+            <nl><![CDATA[Mededeling]]></nl>
+        </locale>
+        <locale name="projects.defaultstructure.privacypolicy.name">
+            <nl><![CDATA[Privacybeleid]]></nl>
+        </locale>
+        <locale name="projects.defaultstructure.privacypolicy.title">
+            <nl><![CDATA[Mededeling]]></nl>
+        </locale>
+        <locale name="projects.defaultstructure.generalTermsAndConditions.name">
+            <nl><![CDATA[AGB]]></nl>
+        </locale>
+        <locale name="projects.defaultstructure.generalTermsAndConditions.title">
+            <nl><![CDATA[AGB]]></nl>
+        </locale>
+        <!-- endregion -->
+
+        <locale name="exception.site.url.missing.title">
+            <nl><![CDATA[Voer een titel in.]]></nl>
+        </locale>
+        <locale name="exception.site.url.2.signs">
+            <nl><![CDATA[De URL moet meer dan 2 tekens lang zijn.]]></nl>
+        </locale>
+        <locale name="exception.site.url.200.signs">
+            <nl><![CDATA[De URL mag niet groter zijn dan 200 tekens.]]></nl>
+        </locale>
+        <locale name="exception.site.url.wrong.signs">
+            <nl><![CDATA[De volgende tekens zijn niet toegestaan in de URL "[name]": [signs]]]></nl>
+        </locale>
+
+        <locale name="exception.site.linked.already.exists">
+            <nl><![CDATA[
+            Het is niet mogelijk om een koppeling aan te maken in deze laag, omdat een koppeling of de oorspronkelijke pagina al bestaat in dit niveau.
+            ]]></nl>
+        </locale>
+        <locale name="exception.site.linked.in.itself">
+            <nl><![CDATA[
+             Je kunt geen koppeling maken onder dit niveau omdat het een oneindige lus zou veroorzaken.
+            ]]></nl>
+        </locale>
+
+        <locale name="exception.site.no.next.sibling">
+            <nl><![CDATA[De pagina heeft geen volgende broer of zus pagina.]]></nl>
+        </locale>
+        <locale name="exception.site.no.previous.sibling">
+            <nl><![CDATA[De pagina heeft geen vorige broer of zus pagina.]]></nl>
+        </locale>
+        <locale name="exception.site.child.not.found">
+            <nl><![CDATA[De dochterpagina niet gevonden.]]></nl>
+        </locale>
+        <locale name="exception.site.child.by.name.not.found">
+            <nl><![CDATA[De kinderpagina met de naam [name] is niet gevonden.]]></nl>
+        </locale>
+        <locale name="site.permission.denied.for.logged.in.users.message">
+            <nl><![CDATA[U heeft niet de nodige rechten om deze pagina te bekijken.]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="js">
+        <locale name="site.window.siteChangesExists.title">
+            <nl><![CDATA[De pagina heeft wijzigingen]]></nl>
+        </locale>
+        <locale name="site.window.siteChangesExists.text">
+            <nl><![CDATA[De pagina heeft wijzigingen]]></nl>
+        </locale>
+        <locale name="site.window.siteChangesExists.information" html="true">
+            <nl><![CDATA[
+            Wilt u deze wijzigingen ook opslaan?
+            De site wordt geactiveerd en de wijzigingen worden toegepast.
+            ]]></nl>
+        </locale>
+        <locale name="site.window.siteChangesExists.button.ok">
+            <nl><![CDATA[Wijzigingen ook opslaan]]></nl>
+        </locale>
+        <locale name="site.window.siteChangesExists.button.cancel">
+            <nl><![CDATA[Alleen status wijzigen]]></nl>
+        </locale>
+        <locale name="exception.site.panel.error">
+            <nl><![CDATA[Site paneel met pagina ID #[id] kon niet geladen worden.Het paneel was weer gesloten]]></nl>
+        </locale>
+        <locale name="panel.site.restore.title">
+            <nl><![CDATA[Het herstellen van de pagina #[id]]]></nl>
+        </locale>
+        <locale name="panel.site.restore.message.local.newer" html="true">
+            <nl><![CDATA[<h1>Pagina herstellen<br />#[id] - [title]</h1><p>Op je computer zijn wijzigingen gevonden die nog niet online zijn opgeslagen.</p><p>De lokale wijzigingen zijn van <strong>[localeDate]</strong>.</p><br /><p>De online pagina is <strong>voor het laatst bijgewerkt op [editDate] door [editUser] ([editUsername])</strong>.</p>]]></nl>
+        </locale>
+        <locale name="panel.site.restore.message.online.newer" html="true">
+            <nl><![CDATA[<h1>Pagina herstellen<br />#[id] - [title]</h1><p>Op je computer zijn wijzigingen gevonden die nog niet online zijn opgeslagen.</p><p>De lokale wijzigingen zijn van <strong>[localeDate]</strong>.</p><br /><p>De online pagina is <strong>voor het laatst bijgewerkt op [editDate] door [editUser] ([editUsername])</strong>.</p><strong>Let op:</strong><p>De online versie van de pagina is nieuwer dan de lokale, nog niet opgeslagen versie. Als je de lokale wijzigingen overneemt, wordt de nieuwere online versie overschreven zodra je de pagina opslaat.</p><p>Verwerp de lokale wijzigingen als je het niet zeker weet.</p>]]></nl>
+        </locale>
+        <locale name="panel.site.restore.button.cancel">
+            <nl><![CDATA[Lokale gegevens weggooien]]></nl>
+        </locale>
+        <locale name="panel.site.restore.button.restore">
+            <nl><![CDATA[Laad lokale gegevens]]></nl>
+        </locale>
+        <locale name="control.project.sitemap.next">
+            <nl><![CDATA[Volgende (klik rechts voor meer opties) ]]></nl>
+        </locale>
+        <locale name="control.project.sitemap.prev">
+            <nl><![CDATA[Terug (rechter muisklik voor meer opties)]]></nl>
+        </locale>
+        <locale name="control.project.sitemap.sheetWindow.title">
+            <nl><![CDATA[Paginatie]]></nl>
+        </locale>
+        <locale name="control.project.sitemap.sheetWindow.content" html="true">
+            <nl><![CDATA[<p>Welke vermeldingen van de bladzijde dienen te worden weergegeven?</p>]]></nl>
+        </locale>
+        <locale name="project.sitemap.open.in.window">
+            <nl><![CDATA[Openen in website]]></nl>
+        </locale>
+
+        <locale name="window.title.url.customization">
+            <nl><![CDATA[Titel en URL zijn verschillend]]></nl>
+        </locale>
+        <locale name="window.title.url.customization.text">
+            <nl><![CDATA[U hebt de titel van de pagina gewijzigd. Wilt u de URL wijzigen?]]></nl>
+        </locale>
+        <locale name="window.title.url.customization.information">
+            <nl><![CDATA[
+            U hebt de titel van de pagina gewijzigd en de URL verschilt van de titel.
+            Moet de URL worden aangepast aan de titel?
+            ]]></nl>
+        </locale>
+        <locale name="window.title.url.customization.button.ok">
+            <nl><![CDATA[De URL aanpassen]]></nl>
+        </locale>
+        <locale name="window.title.url.customization.button.cancel">
+            <nl><![CDATA[Houd de URL]]></nl>
+        </locale>
+
+        <locale name="projects.typewindow.title">
+            <nl><![CDATA[Kies een sitetype]]></nl>
+        </locale>
+        <locale name="projects.typewindow.btn.sitemapView">
+            <nl><![CDATA[Sitemapweergave]]></nl>
+        </locale>
+        <locale name="projects.typewindow.btn.detailView">
+            <nl><![CDATA[Gedetailleerde weergave]]></nl>
+        </locale>
+        <locale name="projects.typewindow.info">
+            <nl><![CDATA[Het wijzigen van het paginatype resulteert in het opslaan van de pagina.]]></nl>
+        </locale>
+        <locale name="projects.project.site.panel.information.openInSiteStructure">
+            <nl><![CDATA[Openen in het project Sitemap]]></nl>
+        </locale>
+        <locale name="projects.project.site.window.create.header" html="1">
+            <nl><![CDATA[
+            <h3>Create page</h3>
+            <p>Met Solliciteer maakt u een nieuwe pagina aan onder <b>[name]</b>..</p>
+            ]]></nl>
+        </locale>
+        <locale name="projects.project.site.window.create.inputTitle">
+            <nl><![CDATA[Titel van de nieuwe bladzijde]]></nl>
+        </locale>
+        <locale name="projects.project.site.window.create.seoTitle">
+            <nl><![CDATA[SEO-titel van de nieuwe pagina (facultatief)]]></nl>
+        </locale>
+    </groups>
+</locales>
+</quiqqer>

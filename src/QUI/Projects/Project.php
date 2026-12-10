@@ -1741,6 +1741,7 @@ class Project implements \Stringable
 
 
         QUI::getEvents()->fireEvent('projectSetupBegin', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\ProjectSetupBeginEvent($this));
 
         $Connection = QUI::getDataBaseConnection();
         $User = QUI::getUserBySession();
@@ -1864,6 +1865,7 @@ class Project implements \Stringable
 
 
         QUI::getEvents()->fireEvent('projectSetupEnd', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\ProjectSetupEndEvent($this));
     }
 
     /**
@@ -2107,11 +2109,13 @@ class Project implements \Stringable
         //              Finish           //
         // ----------------------------- //
 
+        $oldName = $this->name;
         QUI::getEvents()->fireEvent("projectRenamed", [
             $this,
-            $this->name,
+            $oldName,
             $newName
         ]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\ProjectRenamedEvent($this, $oldName, $newName));
 
 
         $this->TABLE = str_replace($this->name . "_", $newName . "_", $this->TABLE);

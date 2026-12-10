@@ -78,11 +78,21 @@ class Manager
     public function getPHPMailer(): PHPMailer
     {
         $phpInitMailer = QUI::getEvents()->fireEvent('getPhpMailerInitStart');
+        $EventMailer = null;
 
         foreach ($phpInitMailer as $return) {
             if ($return instanceof PHPMailer) {
-                return $return;
+                $EventMailer = $return;
+                break;
             }
+        }
+
+        $Event = new \QUI\Events\Mail\GetPhpMailerInitStartEvent($EventMailer);
+        QUI::getEvents()->dispatch($Event);
+        $EventMailer = $Event->getMailer();
+
+        if ($EventMailer !== null) {
+            return $EventMailer;
         }
 
         $config = QUI::conf('mail');

@@ -66,6 +66,9 @@ class Bundler
         }
 
         QUI::getEvents()->fireEvent('ajaxResult', [&$result]);
+        $Event = new \QUI\Events\Ajax\AjaxResultEvent($result);
+        QUI::getEvents()->dispatch($Event);
+        $result = $Event->getResult();
 
         try {
             return json_encode($result, JSON_THROW_ON_ERROR);

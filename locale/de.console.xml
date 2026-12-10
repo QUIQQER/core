@@ -294,10 +294,10 @@
 
         <locale name="exception.console.execute.user">
             <de><![CDATA[
-Die QUIQQER Konsole wird mit dem [user] Benutzer ausgeführt. Dieser Benutzer ist nicht der Besitzer des QUIQQER Systems.
+Die QUIQQER Konsole wird mit dem [user] Benutzer ausgeführt. Dieser Benutzer ist nicht der Besitzer ([owner]) des QUIQQER Systems.
 Wenn du die Konsole weiter mit diesem Benutzer ausführst, kann dies zu schwerwiegenden Rechteproblemen auf dem Dateisystem im QUIQQER System führen.
 
-Mit 'yes' bestätigst du die weitere Ausführung der QUIQQER Konsole or breche mit jeder anderen Eingabe ab.
+Mit 'yes' bestätigst du die weitere Ausführung der QUIQQER Konsole oder brich mit jeder anderen Eingabe ab.
 Du kannst die Benutzerrechteprüfung der Konsole auch mit '--ignore-file-permissions' ignorieren.
             ]]></de>
         </locale>

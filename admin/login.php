@@ -5,6 +5,7 @@
 use QUI\Projects\Media\Utils;
 
 QUI::getEvents()->fireEvent('adminRequest');
+QUI::getEvents()->dispatch(new \QUI\Events\Administration\AdminRequestEvent());
 
 $languages = QUI::availableLanguages();
 $defaultLanguage = QUI::conf('globals', 'standardLanguage');
@@ -43,6 +44,7 @@ try {
 <head>
     <?php
     QUI::getEvents()->fireEvent('adminLoadBegin');
+    QUI::getEvents()->dispatch(new \QUI\Events\Administration\AdminLoadBeginEvent());
     ?>
 
     <title>
@@ -619,6 +621,7 @@ try {
 
     <?php
     QUI::getEvents()->fireEvent('adminLogin');
+    QUI::getEvents()->dispatch(new \QUI\Events\Administration\AdminLoginEvent());
     ?>
 </head>
 <body>
@@ -762,6 +765,7 @@ if (defined('LOGIN_FAILED')) { ?>
 
 <?php
 QUI::getEvents()->fireEvent('adminLoginFooter');
+QUI::getEvents()->dispatch(new \QUI\Events\Administration\AdminLoginFooterEvent());
 ?>
 
 </body>

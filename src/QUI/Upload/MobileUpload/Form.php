@@ -19,7 +19,9 @@ final class Form
         $html = '<form data-name="request-form" method="post" action="' . $action . '"></form>';
 
         QUI::getEvents()->fireEvent('outputParseEnd', [&$html]);
+        $Event = new \QUI\Events\Http\OutputParseEndEvent($html);
+        QUI::getEvents()->dispatch($Event);
 
-        return $html;
+        return $Event->getContent();
     }
 }

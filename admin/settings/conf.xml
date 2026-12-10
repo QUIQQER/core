@@ -438,7 +438,7 @@
                     <icon>fa fa-lock</icon>
                 </category>
 
-                <category name="settings" require="controls/system/settings/Config" index="1">
+                <category name="settings" index="1">
                     <text>
                         <locale group="quiqqer/core" var="quiqqer.settings.general.title"/>
                     </text>
@@ -574,11 +574,10 @@
                         <title>
                             <locale group="quiqqer/core" var="quiqqer.settings.general.updates.title"/>
                         </title>
-                        <select conf="globals.quiqqer_version">
-                            <text>
-                                <locale group="quiqqer/core" var="quiqqer.settings.general.version.title"/>
-                            </text>
-                        </select>
+                        <input conf="globals.quiqqer_version"
+                               type="hidden"
+                               label="false"
+                               data-qui="controls/system/settings/CoreVersion"/>
                     </settings>
 
                     <settings title="globals" name="globals">

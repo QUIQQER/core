@@ -8,6 +8,8 @@ namespace QUI;
 
 use QUI;
 use QUI\Database\Exception;
+use QUI\Events\Projects\SiteSaveBeforeEvent;
+use QUI\Events\Projects\SiteSaveEvent;
 use QUI\Projects\Media\File;
 use QUI\Projects\Media\Image;
 use QUI\Projects\Media\Utils as MediaUtils;
@@ -248,7 +250,9 @@ class Rewrite
 
         // if ->site exists, we are done
         if ($this->site) {
-            QUI::getEvents()->fireEvent('request', [$this, $_REQUEST['_url']]);
+            $requestUrl = $_REQUEST['_url'];
+            QUI::getEvents()->fireEvent('request', [$this, $requestUrl]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Http\RequestEvent($this, $requestUrl));
 
             return;
         }
@@ -279,7 +283,9 @@ class Rewrite
         ) {
             $_REQUEST['_url'] = substr($_REQUEST['_url'], 0, -1) . $defaultSuffix;
 
-            QUI::getEvents()->fireEvent('request', [$this, $_REQUEST['_url']]);
+            $requestUrl = $_REQUEST['_url'];
+            QUI::getEvents()->fireEvent('request', [$this, $requestUrl]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Http\RequestEvent($this, $requestUrl));
 
             // 301 weiterleiten
             $this->showErrorHeader(301, URL_DIR . $_REQUEST['_url']);
@@ -394,7 +400,9 @@ class Rewrite
             isset($_REQUEST['_url'])
             && str_contains($_REQUEST['_url'], 'media/cache')
         ) {
-            QUI::getEvents()->fireEvent('request', [$this, $_REQUEST['_url']]);
+            $requestUrl = $_REQUEST['_url'];
+            QUI::getEvents()->fireEvent('request', [$this, $requestUrl]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Http\RequestEvent($this, $requestUrl));
 
             $imageNotError = false;
             $Item = false;
@@ -432,7 +440,9 @@ class Rewrite
 
 
             if ($Item === false || $imageNotError) {
-                QUI::getEvents()->fireEvent('onRequestImageNotFound', [$_REQUEST['_url']]);
+                $requestUrl = $_REQUEST['_url'];
+                QUI::getEvents()->fireEvent('onRequestImageNotFound', [$requestUrl]);
+                QUI::getEvents()->dispatch(new \QUI\Events\Http\RequestImageNotFoundEvent($requestUrl));
 
                 $Redirect = new RedirectResponse(
                     $this->getErrorSite()->getUrlRewritten()
@@ -496,7 +506,9 @@ class Rewrite
             $_REQUEST['_url'] = '';
         }
 
-        QUI::getEvents()->fireEvent('request', [$this, $_REQUEST['_url']]);
+        $requestUrl = $_REQUEST['_url'];
+        QUI::getEvents()->fireEvent('request', [$this, $requestUrl]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Http\RequestEvent($this, $requestUrl));
 
         // Falls kein suffix dawn 301 weiterleiten auf .html
         if (!empty($_REQUEST['_url']) && str_ends_with($_REQUEST['_url'], '/')) {
@@ -1041,7 +1053,9 @@ class Rewrite
             return;
         }
 
-        QUI::getEvents()->fireEvent('request', [$this, $_REQUEST['_url'] ?? '']);
+        $requestUrl = $_REQUEST['_url'] ?? '';
+        QUI::getEvents()->fireEvent('request', [$this, $requestUrl]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Http\RequestEvent($this, $requestUrl));
 
         $Redirect = new RedirectResponse($target);
         $Redirect->setStatusCode(Response::HTTP_MOVED_PERMANENTLY);
@@ -1166,6 +1180,8 @@ class Rewrite
      * @param string $url - Bei manchen Error Codes muss eine URL übergeben werden (30*)
      *
      * Redirect responses terminate the request after the errorHeaderShowAfter event.
+     * For a 404, a handler of errorHeaderShowBefore may resolve the request with setSite();
+     * that site is delivered instead of the error site.
      *
      * @return boolean
      */
@@ -1184,10 +1200,19 @@ class Rewrite
             $code = Response::HTTP_MOVED_PERMANENTLY;
         }
 
+        $SiteBefore = $this->site;
+
         try {
             QUI::getEvents()->fireEvent('errorHeaderShowBefore', [$code, $url]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Http\ErrorHeaderShowBeforeEvent($code, $url));
         } catch (\Exception $e) {
             QUI\System\Log::writeException($e);
+        }
+
+        // A handler resolved the missing page itself (e.g. a permalink) via setSite():
+        // deliver that site with its regular status instead of the error site.
+        if ($code === Response::HTTP_NOT_FOUND && $this->site !== null && $this->site !== $SiteBefore) {
+            return true;
         }
 
         $Response = QUI::getGlobalResponse();
@@ -1256,6 +1281,7 @@ class Rewrite
 
         try {
             QUI::getEvents()->fireEvent('errorHeaderShowAfter', [$code, $url]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Http\ErrorHeaderShowAfterEvent($code, $url));
         } catch (\Exception $e) {
             QUI\System\Log::writeException($e);
         }
@@ -1792,6 +1818,7 @@ class Rewrite
             'Rewrite' => $this,
             'output' => $output
         ]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Http\RewriteOutputBeginEvent($this, $output));
 
         $output = $this->Output->parse($output);
 
@@ -1806,6 +1833,7 @@ class Rewrite
             'Rewrite' => $this,
             'output' => $output
         ]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Http\RewriteOutputEvent($this, $output));
 
         return $this->getOutputContent();
     }
@@ -1916,15 +1944,10 @@ class Rewrite
 
         $childrenIds = array_flip($Site->getChildrenIdsRecursive());
 
-        /**
-         * Helper for site event triggering
-         *
-         * @param $eventName
-         * @param Interfaces\Projects\Site $Site
-         */
-        $triggerEvent = static function ($eventName, QUI\Interfaces\Projects\Site $Site): void {
+        $triggerEvent = static function (string $eventName, SiteSaveBeforeEvent | SiteSaveEvent $Event): void {
             try {
-                QUI::getEvents()->fireEvent($eventName, [$Site]);
+                QUI::getEvents()->fireEvent($eventName, [$Event->Site]);
+                QUI::getEvents()->dispatch($Event);
             } catch (QUI\ExceptionStack $Exception) {
                 $list = $Exception->getExceptionList();
 
@@ -1943,14 +1966,14 @@ class Rewrite
                 try {
                     $Child = $Project->get($childId)->getEdit();
 
-                    $triggerEvent('siteSaveBefore', $Child);
+                    $triggerEvent('siteSaveBefore', new SiteSaveBeforeEvent($Child));
 
                     // ich denke wir brauchen kein children save,
                     // nur die events damit die registerPaths ausgeführt werden
                     // falls doch:
                     // $Child->save(QUI::getUsers()->getSystemUser());
 
-                    $triggerEvent('siteSave', $Child);
+                    $triggerEvent('siteSave', new SiteSaveEvent($Child, null));
                 } catch (QUI\Exception $Exception) {
                     QUI\System\Log::addNotice($Exception->getMessage());
                 }

@@ -431,7 +431,7 @@
             <fr><![CDATA[Supprimer le raccourci #[id]]]></fr>
         </locale>
         <locale name="projects.project.site.panel.window.deleteLinked.text">
-            <fr><![CDATA[Voulez-vous vraiment supprimer le raccourci ?]]></fr>
+            <fr><![CDATA[Voulez-vous vraiment supprimer le raccourci [path] ?]]></fr>
         </locale>
         <locale name="projects.project.site.panel.window.deleteLinked.information">
             <fr><![CDATA[Le raccourci <b>[path]</b> sera définitivement supprimé et ne pourra pas être restauré.]]></fr>
@@ -1237,7 +1237,7 @@
             <fr><![CDATA[La sous-page est introuvable.]]></fr>
         </locale>
         <locale name="exception.site.child.by.name.not.found">
-            <fr><![CDATA[Aucune sous-page de ce nom n’existe.]]></fr>
+            <fr><![CDATA[La sous-page nommée [name] est introuvable.]]></fr>
         </locale>
         <locale name="site.permission.denied.for.logged.in.users.message">
             <fr><![CDATA[Vous ne disposez pas des droits nécessaires pour consulter cette page.]]></fr>

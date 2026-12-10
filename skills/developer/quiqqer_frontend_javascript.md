@@ -66,6 +66,16 @@ const entries = Elm.querySelectorAll('[data-name="category"]');
   changing `data-name` values. For toggle states prefer the ARIA attribute as the selector
   (`[aria-pressed="true"]`) so there is only one source of truth.
 
+## Action and selection menus
+
+Use `qui/controls/menu/Menu` from QUI 1.16 for new dropdowns and context actions.
+Call `addItem`, `addSeparator` and `addSubmenu` in display order. Bind a button
+with `bind(button)` or open at a row with `open(row, {x, y})`. Resolve permitted
+items before enabling the trigger. Keep public `.qui-popover*` styling hooks.
+Load `quiqqer_qui_action_menu` for integration examples. Its accompanying test page is
+`/packages/bin/qui/examples/controls/menu/index.html`; see `qui/controls/menu/Menu.md` in QUI for the API.
+Keep existing `qui/controls/contextmenu/Menu` callers on their legacy API.
+
 ## Locale Contexts And Asynchronous Loading
 
 Use AMD module `Locale` for the QUIQQER Locale singleton. `Locale.get()` remains synchronous. Standard page headers

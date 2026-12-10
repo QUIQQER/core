@@ -302,6 +302,12 @@
         <locale name="quiqqer.settings.general.updates.stability">
             <en><![CDATA[Maximum stability of the packets and the system]]></en>
         </locale>
+        <locale name="quiqqer.config.version.invalid">
+            <en><![CDATA[Invalid version. Enter a Composer version, a release series with *, or a development branch.]]></en>
+        </locale>
+        <locale name="quiqqer.config.version.invalid.major">
+            <en><![CDATA[The version must stay within the major version of the installed release [version].]]></en>
+        </locale>
         <locale name="quiqqer.settings.general.version.title">
             <en><![CDATA[Version of the QUIQQER system]]></en>
         </locale>
@@ -876,6 +882,36 @@
         </locale>
         <locale name="update.refresh.submit">
             <en><![CDATA[Reload now]]></en>
+        </locale>
+        <locale name="quiqqer.config.version.edit" context="administration">
+            <en><![CDATA[Edit QUIQQER version]]></en>
+        </locale>
+        <locale name="quiqqer.config.version.edit.description" context="administration">
+            <en><![CDATA[The configured version determines which QUIQQER version can be installed during updates.]]></en>
+        </locale>
+        <locale name="quiqqer.config.version.configured" context="administration">
+            <en><![CDATA[Configured version:]]></en>
+        </locale>
+        <locale name="quiqqer.config.version.installed" context="administration">
+            <en><![CDATA[Installed version:]]></en>
+        </locale>
+        <locale name="quiqqer.config.version.input" context="administration">
+            <en><![CDATA[Version or branch]]></en>
+        </locale>
+        <locale name="quiqqer.config.version.releases" context="administration">
+            <en><![CDATA[Published releases]]></en>
+        </locale>
+        <locale name="quiqqer.config.version.loading" context="administration">
+            <en><![CDATA[Loading versions…]]></en>
+        </locale>
+        <locale name="quiqqer.config.version.load.error" context="administration">
+            <en><![CDATA[Could not refresh the version list.]]></en>
+        </locale>
+        <locale name="quiqqer.config.version.load.empty" context="administration">
+            <en><![CDATA[No releases are available for this major version.]]></en>
+        </locale>
+        <locale name="quiqqer.config.version.retry" context="administration">
+            <en><![CDATA[Retry]]></en>
         </locale>
         <locale name="quiqqer.config.current.version">
             <en><![CDATA[Current installed QUIQQER version: [version]]]></en>

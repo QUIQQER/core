@@ -217,6 +217,7 @@ class Site extends QUI\QDOM implements QUI\Interfaces\Projects\Site
 
         $this->Events->fireEvent('init', [$this]);
         QUI::getEvents()->fireEvent('siteInit', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteInitEvent($this));
     }
 
     /**
@@ -997,6 +998,7 @@ class Site extends QUI\QDOM implements QUI\Interfaces\Projects\Site
         // onLoad event
         $this->Events->fireEvent('load', [$this]);
         QUI::getEvents()->fireEvent('siteLoad', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteLoadEvent($this));
 
         $attributes = QUI\Projects\Site\Utils::getExtraAttributeListForSite($this);
 
@@ -1345,10 +1347,12 @@ class Site extends QUI\QDOM implements QUI\Interfaces\Projects\Site
 
         $Project = $this->getProject();
 
+        $siteId = $this->getId();
         QUI::getEvents()->fireEvent(
             'siteDeleteBefore',
-            [$this->getId(), $Project]
+            [$siteId, $Project]
         );
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteDeleteBeforeEvent($siteId, $Project));
 
         QUI::getRewrite()->unregisterPath($this);
 
@@ -1421,13 +1425,16 @@ class Site extends QUI\QDOM implements QUI\Interfaces\Projects\Site
 
             $this->Events->fireEvent('delete', [$child]);
             QUI::getEvents()->fireEvent('siteDelete', [$child, $Project]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteDeleteEvent($child, $Project));
         }
 
         // on destroy event
         $this->Events->fireEvent('delete', [$this->getId()]);
 
+        $siteId = $this->getId();
         QUI::getEvents()
-            ->fireEvent('siteDelete', [$this->getId(), $Project]);
+            ->fireEvent('siteDelete', [$siteId, $Project]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteDeleteEvent($siteId, $Project));
 
         return true;
     }
@@ -1714,10 +1721,14 @@ class Site extends QUI\QDOM implements QUI\Interfaces\Projects\Site
     {
         $eventResult = false;
 
-        $this->Events->fireEvent('getUrlRewritten', [$this, &$eventResult]);
-        QUI::getEvents()->fireEvent('siteGetUrlRewritten', [$this, &$eventResult]);
+        // the parameters let a handler (e.g. a permalink) decide whether its URL fits the request
+        $this->Events->fireEvent('getUrlRewritten', [$this, &$eventResult, $params, $getParams]);
+        QUI::getEvents()->fireEvent('siteGetUrlRewritten', [$this, &$eventResult, $params, $getParams]);
 
-        // @phpstan-ignore-next-line ($eventResult is passed by reference to events and thus may not always be false)
+        $Event = new \QUI\Events\Projects\SiteGetUrlRewrittenEvent($this, $eventResult, $params, $getParams);
+        QUI::getEvents()->dispatch($Event);
+        $eventResult = $Event->getUrl();
+
         if (!empty($eventResult)) {
             return $eventResult;
         }

@@ -318,7 +318,7 @@
         <locale name="permissions.panel.window.delete.information">
             <en><![CDATA[The permission will be permanently deleted.]]></en>
         </locale>
-        <locale name="permissions.panel.welcome.message">
+        <locale name="permissions.panel.welcome.message" html="true">
             <en><![CDATA[
             <h1>Manage access privileges</h1>
             Use the sidebar list to allow or deny users and groups access to specific pages, projects, or features.

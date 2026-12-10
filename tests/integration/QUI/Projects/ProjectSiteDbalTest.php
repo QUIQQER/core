@@ -3,6 +3,11 @@
 namespace QUI\Projects;
 
 use QUI;
+use QUI\Events\Event;
+use QUI\Events\Manager as EventsManager;
+use QUI\Events\Projects\SiteDeleteEvent;
+use QUI\Events\Projects\SiteGetUrlRewrittenEvent;
+use QUI\Events\Projects\SiteSaveEvent;
 use QUI\Interfaces\Projects\Site as SiteInterface;
 use QUI\Permissions\Permission;
 use ReflectionProperty;
@@ -54,6 +59,80 @@ class ProjectSiteDbalTest extends ProjectIntegrationTestCase
             'checkout' => '1',
             'return' => 'basket overview'
         ], $query);
+    }
+
+    public function testUrlRewrittenEventsReceiveTheUrlParameters(): void
+    {
+        $Site = self::getTestProject()->firstChild();
+        $received = [];
+        $listener = static function ($EventSite, &$result, $params = null, $getParams = null) use (&$received): void {
+            $received[] = [$params, $getParams];
+        };
+
+        $Site->Events->addEvent('onGetUrlRewritten', $listener);
+        QUI::getEvents()->addEvent('onSiteGetUrlRewritten', $listener);
+
+        try {
+            $Site->getUrlRewritten(['page' => 2], ['sort' => 'date']);
+        } finally {
+            $Site->Events->removeEvent('onGetUrlRewritten', $listener);
+            QUI::getEvents()->removeEvent('onSiteGetUrlRewritten', $listener);
+        }
+
+        self::assertSame([
+            [['page' => 2], ['sort' => 'date']],
+            [['page' => 2], ['sort' => 'date']]
+        ], $received);
+    }
+
+    public function testUrlRewrittenEventResultReplacesTheUrl(): void
+    {
+        $Site = self::getTestProject()->firstChild();
+        $listener = static function ($EventSite, &$result): void {
+            $result = '/replaced-by-handler';
+        };
+
+        QUI::getEvents()->addEvent('onSiteGetUrlRewritten', $listener);
+
+        try {
+            self::assertSame('/replaced-by-handler', $Site->getUrlRewritten());
+        } finally {
+            QUI::getEvents()->removeEvent('onSiteGetUrlRewritten', $listener);
+        }
+    }
+
+    public function testTypedUrlEventCanUpdateTheLegacyOverrideWithTheRequestedParameters(): void
+    {
+        $Site = self::getTestProject()->firstChild();
+        $Events = new class extends EventsManager {
+            public function __construct()
+            {
+                $this->Events = new Event();
+            }
+        };
+
+        $Events->addEvent('onSiteGetUrlRewritten', static function (SiteInterface $Site, &$result): void {
+            $result = '/legacy-url';
+        });
+        $Events->addListener(
+            SiteGetUrlRewrittenEvent::class,
+            static function (SiteGetUrlRewrittenEvent $Event) use ($Site): void {
+                self::assertSame($Site, $Event->Site);
+                self::assertSame(['page' => 2], $Event->params);
+                self::assertSame(['sort' => 'date'], $Event->getParams);
+                self::assertSame('/legacy-url', $Event->getUrl());
+                $Event->setUrl('/typed-url');
+            }
+        );
+
+        $OriginalEvents = QUI::$Events;
+        QUI::$Events = $Events;
+
+        try {
+            self::assertSame('/typed-url', $Site->getUrlRewritten(['page' => 2], ['sort' => 'date']));
+        } finally {
+            QUI::$Events = $OriginalEvents;
+        }
     }
 
     public function testLanguageLinksUseTheConfiguredDatabasePrefix(): void
@@ -151,17 +230,27 @@ class ProjectSiteDbalTest extends ProjectIntegrationTestCase
         $SaveUser = QUI::getUsers()->getSystemUser();
         $Nobody = QUI::getUsers()->getNobody();
         $localUsers = [];
-        $globalUsers = [];
+        $globalCalls = [];
         $localListener = static function ($SavedSite, $User = null) use (&$localUsers): void {
             $localUsers[] = $User;
         };
-        $globalListener = static function ($SavedSite, $User = null) use ($siteId, &$globalUsers): void {
-            if ($SavedSite->getId() === $siteId) {
-                $globalUsers[] = $User;
+        $Events = new class extends EventsManager {
+            public function __construct()
+            {
+                $this->Events = new Event();
             }
         };
+        $Events->addEvent('onSiteSave', static function ($SavedSite, $User = null) use ($siteId, &$globalCalls): void {
+            if ($SavedSite->getId() === $siteId) {
+                $globalCalls[] = ['legacy', $SavedSite, $User];
+            }
+        });
+        $Events->addListener(SiteSaveEvent::class, static function (SiteSaveEvent $Event) use (&$globalCalls): void {
+            $globalCalls[] = ['typed', $Event->Site, $Event->SaveUser];
+        });
         $Site->Events->addEvent('onSave', $localListener);
-        QUI::getEvents()->addEvent('onSiteSave', $globalListener);
+        $OriginalEvents = QUI::$Events;
+        QUI::$Events = $Events;
 
         try {
             QUI::getUsers()->withSessionUser($Nobody, static function () use ($Site, $SaveUser): void {
@@ -170,11 +259,54 @@ class ProjectSiteDbalTest extends ProjectIntegrationTestCase
             });
 
             self::assertSame([$SaveUser], $localUsers);
-            self::assertSame([$SaveUser], $globalUsers);
+            self::assertSame([
+                ['legacy', $Site, $SaveUser],
+                ['typed', $Site, $SaveUser],
+            ], $globalCalls);
         } finally {
             $Site->Events->removeEvent('onSave', $localListener);
-            QUI::getEvents()->removeEvent('onSiteSave', $globalListener);
+            QUI::$Events = $OriginalEvents;
             $Site->delete($SaveUser);
+        }
+    }
+
+    public function testReregisteringChildPathsDispatchesSiteSaveWithNoSaveUser(): void
+    {
+        $Project = self::getTestProject();
+        $Root = $Project->firstChild()->getEdit();
+        $name = 'phpunit-rewrite-events-' . uniqid();
+        $Parent = new Site\Edit($Project, $Root->createChild(['name' => $name]));
+        $OriginalEvents = QUI::$Events;
+        $calls = [];
+        $Events = new class extends EventsManager {
+            public function __construct()
+            {
+                $this->Events = new Event();
+            }
+        };
+        $Events->addEvent('onSiteSave', static function (SiteInterface $Site, mixed ...$args) use (&$calls): void {
+            $calls[] = ['legacy', $Site->getId(), $args];
+        });
+        $Events->addListener(SiteSaveEvent::class, static function (SiteSaveEvent $Event) use (&$calls): void {
+            $calls[] = ['typed', $Event->Site->getId(), $Event->SaveUser];
+        });
+
+        try {
+            $childId = $Parent->createChild(['name' => 'child']);
+            $Child = new Site\Edit($Project, $childId);
+            $Child->activate();
+            $Rewrite = new QUI\Rewrite();
+            QUI::$Events = $Events;
+            $Rewrite->registerPath('/' . $name . '/child', $Child);
+            $Rewrite->registerPath('/' . $name, $Parent);
+
+            self::assertSame([
+                ['legacy', $childId, []],
+                ['typed', $childId, null],
+            ], $calls);
+        } finally {
+            QUI::$Events = $OriginalEvents;
+            $Parent->delete();
         }
     }
 
@@ -856,6 +988,45 @@ class ProjectSiteDbalTest extends ProjectIntegrationTestCase
             ->fetchOne();
 
         $this->assertSame(0, (int)$exists);
+    }
+
+    public function testSiteDeleteDispatchesEachTypedEventAfterTheCorrespondingLegacyHook(): void
+    {
+        $Project = self::getTestProject();
+        $Root = $Project->firstChild()->getEdit();
+        $parentId = $Root->createChild(['name' => 'phpunit-delete-events-' . uniqid()]);
+        $Parent = new Site\Edit($Project, $parentId);
+        $childId = $Parent->createChild(['name' => 'child']);
+        $calls = [];
+
+        $Events = new class extends EventsManager {
+            public function __construct()
+            {
+                $this->Events = new Event();
+            }
+        };
+        $Events->addEvent('onSiteDelete', static function (int $siteId, Project $Project) use (&$calls): void {
+            $calls[] = ['legacy', $siteId, $Project];
+        });
+        $Events->addListener(SiteDeleteEvent::class, static function (SiteDeleteEvent $Event) use (&$calls): void {
+            $calls[] = ['typed', $Event->siteId, $Event->Project];
+        });
+
+        $OriginalEvents = QUI::$Events;
+        QUI::$Events = $Events;
+
+        try {
+            self::assertTrue($Parent->delete());
+        } finally {
+            QUI::$Events = $OriginalEvents;
+        }
+
+        self::assertSame([
+            ['legacy', $childId, $Project],
+            ['typed', $childId, $Project],
+            ['legacy', $parentId, $Project],
+            ['typed', $parentId, $Project]
+        ], $calls);
     }
 
     public function testDeletedSiteCannotBeEditedUntilRestored(): void

@@ -563,6 +563,7 @@ abstract class Item extends QUI\QDOM
         }
 
         QUI::getEvents()->fireEvent('mediaActivate', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaActivateEvent($this));
     }
 
     /**
@@ -655,6 +656,7 @@ abstract class Item extends QUI\QDOM
         }
 
         QUI::getEvents()->fireEvent('mediaDeactivate', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaDeactivateEvent($this));
 
         // remove fila path cache
         QUI\Cache\LongTermCache::clear(
@@ -680,6 +682,7 @@ abstract class Item extends QUI\QDOM
         }
 
         QUI::getEvents()->fireEvent('mediaDeleteBegin', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaDeleteBeginEvent($this));
 
         $Media = $this->Media;
         $First = $Media->firstChild();
@@ -773,6 +776,7 @@ abstract class Item extends QUI\QDOM
 
         try {
             QUI::getEvents()->fireEvent('mediaDelete', [$this]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaDeleteEvent($this));
         } catch (QUI\ExceptionStack $Exception) {
             QUI\System\Log::addWarning($Exception->getMessage());
         }
@@ -849,6 +853,7 @@ abstract class Item extends QUI\QDOM
         $Media->invalidateItemCache($this->getId());
 
         QUI::getEvents()->fireEvent('mediaDestroy', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaDestroyEvent($this));
 
         // remove fila path cache
         QUI\Cache\LongTermCache::clear(
@@ -999,6 +1004,7 @@ abstract class Item extends QUI\QDOM
 
         // save logic
         QUI::getEvents()->fireEvent('mediaSaveBegin', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaSaveBeginEvent($this));
 
         // Rename the file, if necessary
         $this->rename($this->getAttribute('name'));
@@ -1146,6 +1152,7 @@ abstract class Item extends QUI\QDOM
         );
 
         QUI::getEvents()->fireEvent('mediaSave', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaSaveEvent($this));
     }
 
     /**
@@ -1244,6 +1251,7 @@ abstract class Item extends QUI\QDOM
         }
 
         QUI::getEvents()->fireEvent('mediaRename', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Media\MediaRenameEvent($this));
     }
 
     // endregion

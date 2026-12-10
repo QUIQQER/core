@@ -9,10 +9,11 @@ define('controls/users/password/Password', [
     'qui/controls/Control',
     'Ajax',
     'Locale',
+    'controls/users/password/VisibilityToggle',
 
     'css!controls/users/password/Password.css'
 
-], function (QUI, QUIControl, QUIAjax, QUILocale) {
+], function (QUI, QUIControl, QUIAjax, QUILocale, VisibilityToggle) {
     "use strict";
 
     const lg = 'quiqqer/core';
@@ -45,11 +46,6 @@ define('controls/users/password/Password', [
                 this.setAttribute('uid', uid);
             }
 
-            this.$Password = null;
-            this.$Password2 = null;
-            this.$OldPassword = null;
-            this.$ShowPassCheckbox = null;
-
             this.addEvents({
                 onInject: this.$onInject
             });
@@ -58,57 +54,57 @@ define('controls/users/password/Password', [
         /**
          * Create the domnode element
          *
-         * @returns {HTMLDivElement}
+         * @returns {HTMLFormElement}
          */
         create: function () {
-            this.$Elm = new Element('form', {
-                'class': 'qui-control-user-password',
-                html: '<label>' +
-                    '    <span class="qui-control-user-password-title">' +
-                    QUILocale.get(lg, 'user.panel.password.old') +
-                    '    </span>' +
-                    '    <input type="password" name="oldPassword" required autocomplete="current-password" />' +
-                    '</label>' +
-                    '<label>' +
-                    '    <span class="qui-control-user-password-title">' +
-                    QUILocale.get(lg, 'user.panel.password.new') +
-                    '    </span>' +
-                    '    <input type="password" name="password" required autocomplete="new-password" />' +
-                    '</label>' +
-                    '<label>' +
-                    '    <span class="qui-control-user-password-title">' +
-                    QUILocale.get(lg, 'user.panel.password.repeat') +
-                    '    </span>' +
-                    '    <input type="password" name="password2" required autocomplete="new-password" />' +
-                    '</label>' +
-                    '<label class="qui-control-user-password-show">' +
-                    '    <input type="checkbox" name="show" />' +
-                    QUILocale.get(lg, 'user.panel.password.show') +
-                    '</label>',
-                autocomplete: "off"
+            const form = document.createElement('form');
+            form.className = 'qui-control-user-password';
+            form.id = 'qui-password-form-' + this.getId();
+
+            const fields = {
+                oldPassword: 'user.panel.password.old',
+                password: 'user.panel.password.new',
+                password2: 'user.panel.password.repeat'
+            };
+
+            for (const [name, localeKey] of Object.entries(fields)) {
+                const input = document.createElement('input');
+                input.id = form.id + '-' + name;
+                input.type = 'password';
+                input.name = name;
+                input.required = true;
+                input.autocomplete = name === 'oldPassword' ? 'current-password' : 'new-password';
+                input.dataset.name = 'password';
+
+                const label = document.createElement('label');
+                label.className = 'qui-control-user-password-title';
+                label.htmlFor = input.id;
+                label.id = input.id + '-label';
+                label.textContent = QUILocale.get(lg, localeKey);
+
+                const toggle = document.createElement('button');
+                toggle.type = 'button';
+                toggle.id = input.id + '-toggle';
+                toggle.className = 'quiqqer-password-toggle';
+                toggle.dataset.name = 'password-toggle';
+                toggle.setAttribute('aria-label', QUILocale.get(lg, 'quiqqer.auth.login.show_password'));
+                toggle.setAttribute('aria-labelledby', toggle.id + ' ' + label.id);
+                toggle.setAttribute('aria-controls', input.id);
+                toggle.setAttribute('aria-pressed', 'false');
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'quiqqer-password-field';
+                wrapper.append(input, toggle);
+                form.append(label, wrapper);
+                new VisibilityToggle().imports(toggle);
+            }
+
+            form.addEventListener('submit', event => {
+                event.preventDefault();
+                this.fireEvent('submit', [this]);
             });
 
-            this.$Elm.addEvent('submit', function (event) {
-                event.stop();
-            });
-
-            this.$Password = this.$Elm.getElement('[name="password"]');
-            this.$Password2 = this.$Elm.getElement('[name="password2"]');
-            this.$OldPassword = this.$Elm.getElement('[name="oldPassword"]');
-            this.$ShowPassCheckbox = this.$Elm.getElement('[name="show"]');
-
-            this.$ShowPassCheckbox.addEvent('change', function () {
-                if (this.$ShowPassCheckbox.checked) {
-                    this.$Password.type = 'text';
-                    this.$Password2.type = 'text';
-                    this.$OldPassword.type = 'text';
-                } else {
-                    this.$Password.type = 'password';
-                    this.$Password2.type = 'password';
-                    this.$OldPassword.type = 'password';
-                }
-            }.bind(this));
-
+            this.$Elm = form;
             return this.$Elm;
         },
 
@@ -116,7 +112,7 @@ define('controls/users/password/Password', [
          * event : on inject
          */
         $onInject: function () {
-            this.$OldPassword.focus();
+            this.$Elm.elements.oldPassword.focus();
         },
 
         /**
@@ -138,9 +134,9 @@ define('controls/users/password/Password', [
                     this.fireEvent('saveEnd', [this]);
                 }.bind(this), {
                     uid: this.getAttribute('uid'),
-                    newPassword: this.$Password.value,
-                    passwordRepeat: this.$Password2.value,
-                    oldPassword: this.$OldPassword.value,
+                    newPassword: this.$Elm.elements.password.value,
+                    passwordRepeat: this.$Elm.elements.password2.value,
+                    oldPassword: this.$Elm.elements.oldPassword.value,
                     onError: reject
                 });
             }.bind(this));

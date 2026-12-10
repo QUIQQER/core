@@ -66,11 +66,14 @@ $content = QUI\Control\Manager::setCSSToHead($content);
 $Output = new QUI\Output();
 $content = $Output->parse($content);
 
+// Preview gives legacy listeners a separate buffer.
 $_content = $content;
-
 QUI::getEvents()->fireEvent('requestOutput', [&$_content]);
 
+$Event = new \QUI\Events\Http\RequestOutputEvent($content);
+QUI::getEvents()->dispatch($Event);
+
 $Response->headers->set("X-XSS-Protection", "0"); // <<<--- BAD
-$Response->setContent($content);
+$Response->setContent($Event->getContent());
 $Response->send();
 exit;

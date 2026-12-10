@@ -159,6 +159,9 @@ class Session
         }
 
         QUI::getEvents()->fireEvent('quiqqerSessionStorageInit', [$this, &$storageOptions]);
+        $Event = new \QUI\Events\System\QuiqqerSessionStorageInitEvent($this, $storageOptions);
+        QUI::getEvents()->dispatch($Event);
+        $storageOptions = $Event->getStorageOptions();
 
         if (!class_exists($classNativeSessionStorage)) {
             $fileNativeSessionStorage = $symfonyDir . 'Session/Storage/NativeSessionStorage.php';

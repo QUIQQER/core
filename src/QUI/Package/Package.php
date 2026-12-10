@@ -638,6 +638,7 @@ class Package extends QUI\QDOM
 
         QUI::getEvents()->fireEvent('packageInstallBefore', [$this]);
         QUI::getEvents()->fireEvent('packageInstallBefore-' . $pkgName, [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Packages\PackageInstallBeforeEvent($this));
 
         Update::importEvents(
             $this->getDir() . self::EVENTS_XML,
@@ -646,6 +647,7 @@ class Package extends QUI\QDOM
 
         QUI::getEvents()->fireEvent('packageInstall', [$this]);
         QUI::getEvents()->fireEvent('packageInstall-' . $pkgName, [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Packages\PackageInstallEvent($this));
 
         if ($this->isQuiqqerPackage()) {
             $this->setup();
@@ -653,6 +655,7 @@ class Package extends QUI\QDOM
 
         QUI::getEvents()->fireEvent('packageInstallAfter', [$this]);
         QUI::getEvents()->fireEvent('packageInstallAfter-' . $pkgName, [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Packages\PackageInstallAfterEvent($this));
     }
 
     /**
@@ -678,6 +681,7 @@ class Package extends QUI\QDOM
 
         QUI::getEvents()->fireEvent('packageSetupBegin', [$this]);
         QUI::getEvents()->fireEvent('packageSetupBegin-' . $pkgName, [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Packages\PackageSetupBeginEvent($this));
 
         // options
         $optionLocalePublish = true;
@@ -702,6 +706,7 @@ class Package extends QUI\QDOM
         if (!$this->isQuiqqerPackage()) {
             QUI::getEvents()->fireEvent('packageSetupEnd', [$this]);
             QUI::getEvents()->fireEvent('packageSetupEnd-' . $pkgName, [$this]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Packages\PackageSetupEndEvent($this));
 
             return;
         }
@@ -806,8 +811,10 @@ class Package extends QUI\QDOM
         if (!file_exists($dir . self::SETTINGS_XML)) {
             QUI::getEvents()->fireEvent('packageSetup', [$this]);
             QUI::getEvents()->fireEvent('packageSetup-' . $pkgName, [$this]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Packages\PackageSetupEvent($this));
             QUI::getEvents()->fireEvent('packageSetupEnd', [$this]);
             QUI::getEvents()->fireEvent('packageSetupEnd-' . $pkgName, [$this]);
+            QUI::getEvents()->dispatch(new \QUI\Events\Packages\PackageSetupEndEvent($this));
 
             return;
         }
@@ -820,8 +827,10 @@ class Package extends QUI\QDOM
 
         QUI::getEvents()->fireEvent('packageSetup', [$this]);
         QUI::getEvents()->fireEvent('packageSetup-' . $pkgName, [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Packages\PackageSetupEvent($this));
         QUI::getEvents()->fireEvent('packageSetupEnd', [$this]);
         QUI::getEvents()->fireEvent('packageSetupEnd-' . $pkgName, [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Packages\PackageSetupEndEvent($this));
     }
 
     /**
@@ -896,11 +905,13 @@ class Package extends QUI\QDOM
      */
     public function uninstall(): void
     {
-        QUI::getEvents()->fireEvent('packageUnInstall', [$this->getName()]);
+        $packageName = $this->getName();
+        QUI::getEvents()->fireEvent('packageUnInstall', [$packageName]);
         QUI::getEvents()->fireEvent(
             'packageUnInstall-' . $this->getName(),
             [$this->getName()]
         );
+        QUI::getEvents()->dispatch(new \QUI\Events\Packages\PackageUnInstallEvent($packageName));
 
         // remove events
         QUI::getEvents()->removePackageEvents($this);
@@ -918,11 +929,13 @@ class Package extends QUI\QDOM
         QUI::getPermissionManager()->deletePermission($this->getPermissionName());
         QUI::getPermissionManager()->deletePermission($this->getPermissionName('header'));
 
-        QUI::getEvents()->fireEvent('packageDestroy', [$this->getName()]);
+        $packageName = $this->getName();
+        QUI::getEvents()->fireEvent('packageDestroy', [$packageName]);
         QUI::getEvents()->fireEvent(
             'packageDestroy-' . $this->getName(),
             [$this->getName()]
         );
+        QUI::getEvents()->dispatch(new \QUI\Events\Packages\PackageDestroyEvent($packageName));
     }
 
     /**
@@ -937,5 +950,6 @@ class Package extends QUI\QDOM
             'packageUpdate-' . $this->getName(),
             [$this]
         );
+        QUI::getEvents()->dispatch(new \QUI\Events\Packages\PackageUpdateEvent($this));
     }
 }

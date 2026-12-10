@@ -1133,7 +1133,7 @@
     <groups name="quiqqer/core" datatype="php">
 
         <locale name="RestProvider.Projects.title">
-            <en><![CDATA[QUQIQER Core REST API]]></en>
+            <en><![CDATA[QUIQQER Core REST API]]></en>
         </locale>
         <locale name="projects.project.settings.panel.settings.title">
             <en><![CDATA[General Project Settings]]></en>
@@ -1243,7 +1243,7 @@
             <en><![CDATA[Please enter a title.]]></en>
         </locale>
         <locale name="exception.site.url.2.signs">
-            <en><![CDATA[Die URL muss mehr als 2 Zeichen lang sein.]]></en>
+            <en><![CDATA[The URL must be more than 2 characters long.]]></en>
         </locale>
         <locale name="exception.site.url.200.signs">
             <en><![CDATA[The URL must not exceed 200 characters.]]></en>

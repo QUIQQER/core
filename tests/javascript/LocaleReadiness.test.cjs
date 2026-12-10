@@ -83,7 +83,8 @@ function fixture(header, {language = 'de', userLanguage = 'en', frontend = true}
     const sources = {
         Locale: 'bin/QUI/Locale.js',
         'classes/LocaleInstance': 'bin/QUI/classes/LocaleInstance.js',
-        'controls/users/LoginWindow': 'bin/QUI/controls/users/LoginWindow.js'
+        'controls/users/LoginWindow': 'bin/QUI/controls/users/LoginWindow.js',
+        'controls/users/LoginWindowHeader': 'bin/QUI/controls/users/LoginWindowHeader.js'
     };
     context.requirejs.load = (loader, moduleId) => {
         if (moduleId === bundle) {

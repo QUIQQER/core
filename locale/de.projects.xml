@@ -450,7 +450,7 @@
             <de><![CDATA[Verknüpfung #[id] löschen]]></de>
         </locale>
         <locale name="projects.project.site.panel.window.deleteLinked.text">
-            <de><![CDATA[Möchten Sie die Verknüpfung wirklich löschen?]]></de>
+            <de><![CDATA[Möchten Sie die Verknüpfung [path] wirklich löschen?]]></de>
         </locale>
         <locale name="projects.project.site.panel.window.deleteLinked.information">
             <de><![CDATA[
@@ -1158,7 +1158,7 @@
     <groups name="quiqqer/core" datatype="php">
 
         <locale name="RestProvider.Projects.title">
-            <de><![CDATA[QUQIQER Core REST API]]></de>
+            <de><![CDATA[QUIQQER Core REST API]]></de>
         </locale>
 
         <locale name="projects.project.settings.panel.settings.title">
@@ -1302,7 +1302,7 @@
             <de><![CDATA[Die Unterseite wurde nicht gefunden.]]></de>
         </locale>
         <locale name="exception.site.child.by.name.not.found">
-            <de><![CDATA[Ein Unterseite mit dem Namen existiert nicht.]]></de>
+            <de><![CDATA[Die Unterseite mit dem Namen [name] wurde nicht gefunden.]]></de>
         </locale>
         <locale name="site.permission.denied.for.logged.in.users.message">
             <de><![CDATA[Du hast leider nicht die nötigen Rechte diese Seite anzusehen.]]></de>

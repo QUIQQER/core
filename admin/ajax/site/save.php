@@ -21,6 +21,7 @@ QUI::getAjax()->registerFunction(
         $Site = new QUI\Projects\Site\Edit($Project, (int)$id);
 
         QUI::getEvents()->fireEvent('onSiteSaveAjaxBegin', [$Site]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteSaveAjaxBeginEvent($Site));
 
         $attributes = json_decode($attributes, true);
 
@@ -36,6 +37,7 @@ QUI::getAjax()->registerFunction(
         $Site->refresh();
 
         QUI::getEvents()->fireEvent('onSiteSaveAjaxEnd', [$Site]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Projects\SiteSaveAjaxEndEvent($Site));
 
         try {
             require_once __DIR__ . '/get.php';

@@ -12,7 +12,7 @@
     font-weight: 600;
 }
 
-:where(.quiqqer-login-auth label) input {
+:where(.quiqqer-login-auth label, .quiqqer-auth-login__password-field) input {
     padding: var(--_field-padding);
     border-radius: var(--_field-radius);
     background: var(--_field-background);

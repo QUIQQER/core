@@ -49,16 +49,16 @@ function fixture({height = 900} = {}) {
     return {create, window, document};
 }
 
-test('login content is rendered after SimpleWindow creates and opens the window', async () => {
+test('login content starts loading as soon as SimpleWindow has created the window', async () => {
     const {create} = fixture();
     const {control, events, calls} = create();
     control.parent = () => {
         control.content = {};
-        events.onOpen();
+        events.onOpenBegin();
         return Promise.resolve();
     };
     await control.open();
-    assert.deepEqual(calls, ['render', 'focus']);
+    assert.deepEqual(calls, ['render']);
     assert.equal(control.$opened, true);
 });
 
@@ -163,7 +163,7 @@ function sizingFixture({height = 1000, loaded = true, dialogHeight = 320, conten
         disconnect() { this.targets = []; }
     };
     control.getAttribute = () => false;
-    control.getElm = () => ({getBoundingClientRect: () => ({height: dialogHeight})});
+    control.getElm = () => ({hasAttribute: () => false, getBoundingClientRect: () => ({height: dialogHeight})});
     control.getContent = () => ({children: [Header, Body]});
     control.$Body = Body;
     control.$Login = {getElm: () => Login, destroy() {}};

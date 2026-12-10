@@ -86,6 +86,7 @@ class MigrationV2 extends QUI\System\Console\Tool
         $Config->save();
 
         QUI::getEvents()->fireEvent('quiqqerMigrationV2', [$this]);
+        QUI::getEvents()->dispatch(new \QUI\Events\System\QuiqqerMigrationV2Event($this));
 
 
         // migrate databases to innodb

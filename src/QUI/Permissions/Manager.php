@@ -885,6 +885,7 @@ class Manager
         QUI\Cache\Manager::clear('quiqqer/permissions/' . $this->getDataCacheId($Obj));
 
         QUI::getEvents()->fireEvent('permissionsSet', [$Obj, $permissions]);
+        QUI::getEvents()->dispatch(new \QUI\Events\Permissions\PermissionsSetEvent($Obj, $permissions));
     }
 
     /**

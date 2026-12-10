@@ -18,6 +18,8 @@ if (!defined('JSON_UNESCAPED_UNICODE')) {
     define('JSON_UNESCAPED_UNICODE', 256);
 }
 
+use Composer\Semver\Constraint\Constraint;
+use Composer\Semver\Intervals;
 use Composer\Semver\VersionParser;
 use DOMElement;
 use DOMXPath;
@@ -388,19 +390,7 @@ class Manager extends QUI\QDOM
      */
     public function setQuiqqerVersion(string $version): void
     {
-        $Parser = new VersionParser();
-        $Parser->normalize(str_replace('*', '0', $version)); // workaround, normalize cant check 1.*
-
-        $oldVersion = $this->getVersion();
-        $oldVersionParts = explode('.', $oldVersion);
-        $oldMajorVersion = $oldVersionParts[0];
-
-        $versionParts = explode('.', $version);
-        $newMajorVersion = $versionParts[0];
-
-        if ((int)$oldMajorVersion !== (int)$newMajorVersion) {
-            throw new QUI\Exception('Version ' . $version . ' is not allowed!');
-        }
+        $this->validateQuiqqerVersion($version);
 
         $this->version = $version;
 
@@ -410,6 +400,30 @@ class Manager extends QUI\QDOM
         $Config->reload();
 
         $this->createComposerJSON();
+    }
+
+    public function validateQuiqqerVersion(string $version): void
+    {
+        $Parser = new VersionParser();
+        $Constraint = $Parser->parseConstraints($version);
+        $installed = $this->getVersion();
+        $installedMajor = CoreVersionCatalog::getMajorVersion($installed);
+
+        if ($Constraint instanceof Constraint && str_starts_with($Constraint->getVersion(), 'dev-')) {
+            if ($Constraint->getOperator() === '==' && CoreVersionCatalog::getMajorVersion($Constraint->getVersion()) === $installedMajor) {
+                return;
+            }
+        } elseif ($installedMajor !== null) {
+            $MajorRange = $Parser->parseConstraints($installedMajor . '.*');
+
+            if (Intervals::isSubsetOf($Constraint, $MajorRange) && Intervals::haveIntersections($Constraint, $MajorRange)) {
+                return;
+            }
+        }
+
+        throw new QUI\Exception(QUI::getLocale()->get('quiqqer/core', 'quiqqer.config.version.invalid.major', [
+            'version' => $installed
+        ]), 400);
     }
 
     /**
@@ -2053,6 +2067,7 @@ class Manager extends QUI\QDOM
 
 
         QUI::getEvents()->fireEvent('updateBegin');
+        QUI::getEvents()->dispatch(new \QUI\Events\Packages\UpdateBeginEvent());
 
         $Composer = $this->getComposer();
 
@@ -2113,6 +2128,7 @@ class Manager extends QUI\QDOM
             QUI\Utils\Doctrine::quoteIdentifier(QUI::getDBTableName('updateChecks'))
         );
         QUI::getEvents()->fireEvent('updateEnd');
+        QUI::getEvents()->dispatch(new \QUI\Events\Packages\UpdateEndEvent());
     }
 
     /**

@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiqqer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://www.quiqqer.com/docs/schemas/2.x/locale.xsd">
+<locales>
+    <groups name="quiqqer/core" datatype="js,php">
+        <locale name="yes">
+            <nl><![CDATA[Ja]]></nl>
+        </locale>
+        <locale name="no">
+            <nl><![CDATA[Nee]]></nl>
+        </locale>
+        <locale name="id">
+            <nl><![CDATA[ID]]></nl>
+        </locale>
+        <locale name="name">
+            <nl><![CDATA[Naam]]></nl>
+        </locale>
+        <locale name="title">
+            <nl><![CDATA[Titel]]></nl>
+        </locale>
+        <locale name="extension">
+            <nl><![CDATA[Extensie]]></nl>
+        </locale>
+        <locale name="workingtitle">
+            <nl><![CDATA[Werktitel]]></nl>
+        </locale>
+        <locale name="short">
+            <nl><![CDATA[Korte beschrijving]]></nl>
+        </locale>
+        <locale name="content">
+            <nl><![CDATA[Inhoud]]></nl>
+        </locale>
+        <locale name="information">
+            <nl><![CDATA[Informatie]]></nl>
+        </locale>
+        <locale name="settings">
+            <nl><![CDATA[Instellingen]]></nl>
+        </locale>
+        <locale name="properties">
+            <nl><![CDATA[Eigenschappen]]></nl>
+        </locale>
+        <locale name="search">
+            <nl><![CDATA[Zoeken]]></nl>
+        </locale>
+        <locale name="size">
+            <nl><![CDATA[Grootte]]></nl>
+        </locale>
+        <locale name="description">
+            <nl><![CDATA[Beschrijving]]></nl>
+        </locale>
+        <locale name="createdate">
+            <nl><![CDATA[Aangemaakt op]]></nl>
+        </locale>
+        <locale name="createuser">
+            <nl><![CDATA[Aangemaakt door]]></nl>
+        </locale>
+        <locale name="editdate">
+            <nl><![CDATA[Laatst gewijzigd op]]></nl>
+        </locale>
+        <locale name="edituser">
+            <nl><![CDATA[Gewijzigd door]]></nl>
+        </locale>
+        <locale name="date">
+            <nl><![CDATA[Datum]]></nl>
+        </locale>
+        <locale name="from">
+            <nl><![CDATA[van]]></nl>
+        </locale>
+        <locale name="to">
+            <nl><![CDATA[tot]]></nl>
+        </locale>
+        <locale name="up">
+            <nl><![CDATA[Omhoog]]></nl>
+        </locale>
+        <locale name="down">
+            <nl><![CDATA[Omlaag]]></nl>
+        </locale>
+        <locale name="status">
+            <nl><![CDATA[Status]]></nl>
+        </locale>
+        <locale name="image">
+            <nl><![CDATA[Afbeelding]]></nl>
+        </locale>
+        <locale name="email">
+            <nl><![CDATA[E-mailadres]]></nl>
+        </locale>
+        <locale name="firstname">
+            <nl><![CDATA[Voornaam]]></nl>
+        </locale>
+        <locale name="lastname">
+            <nl><![CDATA[Achternaam]]></nl>
+        </locale>
+        <locale name="abbreviation">
+            <nl><![CDATA[Afkorting]]></nl>
+        </locale>
+        <locale name="addresses">
+            <nl><![CDATA[Adressen]]></nl>
+        </locale>
+        <locale name="package.title">
+            <nl><![CDATA[QUIQQER - Core]]></nl>
+        </locale>
+        <locale name="package.description">
+            <nl><![CDATA[QUIQQER - Start je onderneming]]></nl>
+        </locale>
+        <locale name="numberFormat.numbering_system">
+            <nl><![CDATA[latn]]></nl>
+        </locale>
+        <locale name="numberFormat.decimal_pattern">
+            <nl><![CDATA[#,##0.###]]></nl>
+        </locale>
+        <locale name="numberFormat.percent_pattern">
+            <nl><![CDATA[#,##0%]]></nl>
+        </locale>
+        <locale name="numberFormat.currency_pattern">
+            <nl><![CDATA[¤ #,##0.00;¤ -#,##0.00]]></nl>
+        </locale>
+        <locale name="numberFormat.accounting_currency_pattern">
+            <nl><![CDATA[¤ #,##0.00;(¤ #,##0.00)]]></nl>
+        </locale>
+        <locale name="numberFormat.decimal_separator">
+            <nl><![CDATA[,]]></nl>
+        </locale>
+        <locale name="numberFormat.grouping_separator">
+            <nl><![CDATA[.]]></nl>
+        </locale>
+        <locale name="text.unverified">
+            <nl><![CDATA[Niet geverifieerd]]></nl>
+        </locale>
+        <locale name="text.verified">
+            <nl><![CDATA[Geverifieerd]]></nl>
+        </locale>
+
+        <locale name="activate">
+            <nl><![CDATA[Activeren]]></nl>
+        </locale>
+        <locale name="deactivate">
+            <nl><![CDATA[Deactiveren]]></nl>
+        </locale>
+        <locale name="rename">
+            <nl><![CDATA[Hernoemen]]></nl>
+        </locale>
+        <locale name="cancel">
+            <nl><![CDATA[Annuleren]]></nl>
+        </locale>
+        <locale name="create">
+            <nl><![CDATA[Aanmaken]]></nl>
+        </locale>
+        <locale name="isActivate">
+            <nl><![CDATA[Is geactiveerd]]></nl>
+        </locale>
+        <locale name="isDeactivate">
+            <nl><![CDATA[Is gedeactiveerd]]></nl>
+        </locale>
+        <locale name="order_field_asc">
+            <nl><![CDATA[Handmatige paginasortering aflopend]]></nl>
+        </locale>
+        <locale name="order_field_desc">
+            <nl><![CDATA[Handmatige paginasortering oplopend]]></nl>
+        </locale>
+        <locale name="add">
+            <nl><![CDATA[Toevoegen]]></nl>
+        </locale>
+        <locale name="remove">
+            <nl><![CDATA[Verwijderen]]></nl>
+        </locale>
+        <locale name="edit">
+            <nl><![CDATA[Bewerken]]></nl>
+        </locale>
+        <locale name="save">
+            <nl><![CDATA[Opslaan]]></nl>
+        </locale>
+        <locale name="data">
+            <nl><![CDATA[Gegevens]]></nl>
+        </locale>
+        <locale name="recipient">
+            <nl><![CDATA[Ontvanger]]></nl>
+        </locale>
+        <locale name="username">
+            <nl><![CDATA[Gebruikersnaam]]></nl>
+        </locale>
+        <locale name="password">
+            <nl><![CDATA[Wachtwoord]]></nl>
+        </locale>
+        <!-- region Time Units -->
+        <locale name="second">
+            <nl><![CDATA[seconde]]></nl>
+        </locale>
+        <locale name="seconds">
+            <nl><![CDATA[seconden]]></nl>
+        </locale>
+        <locale name="seconds.dative">
+            <nl><![CDATA[seconden]]></nl>
+        </locale>
+
+        <locale name="minute">
+            <nl><![CDATA[minuut]]></nl>
+        </locale>
+        <locale name="minutes">
+            <nl><![CDATA[minuten]]></nl>
+        </locale>
+        <locale name="minutes.dative">
+            <nl><![CDATA[minuten]]></nl>
+        </locale>
+
+        <locale name="hour">
+            <nl><![CDATA[uur]]></nl>
+        </locale>
+        <locale name="hours">
+            <nl><![CDATA[uren]]></nl>
+        </locale>
+        <locale name="hours.dative">
+            <nl><![CDATA[uren]]></nl>
+        </locale>
+
+        <locale name="day">
+            <nl><![CDATA[dag]]></nl>
+        </locale>
+        <locale name="days">
+            <nl><![CDATA[dagen]]></nl>
+        </locale>
+        <locale name="days.dative">
+            <nl><![CDATA[dagen]]></nl>
+        </locale>
+
+        <locale name="month">
+            <nl><![CDATA[maand]]></nl>
+        </locale>
+        <locale name="months">
+            <nl><![CDATA[maanden]]></nl>
+        </locale>
+        <locale name="months.dative">
+            <nl><![CDATA[maanden]]></nl>
+        </locale>
+
+        <locale name="year">
+            <nl><![CDATA[jaar]]></nl>
+        </locale>
+        <locale name="years">
+            <nl><![CDATA[jaren]]></nl>
+        </locale>
+        <locale name="years.dative">
+            <nl><![CDATA[jaren]]></nl>
+        </locale>
+        <!-- endregion -->
+
+        <!-- region Months -->
+        <locale name="month.01">
+            <nl><![CDATA[januari]]></nl>
+        </locale>
+        <locale name="month.02">
+            <nl><![CDATA[februari]]></nl>
+        </locale>
+        <locale name="month.03">
+            <nl><![CDATA[maart]]></nl>
+        </locale>
+        <locale name="month.04">
+            <nl><![CDATA[april]]></nl>
+        </locale>
+        <locale name="month.05">
+            <nl><![CDATA[mei]]></nl>
+        </locale>
+        <locale name="month.06">
+            <nl><![CDATA[juni]]></nl>
+        </locale>
+        <locale name="month.07">
+            <nl><![CDATA[juli]]></nl>
+        </locale>
+        <locale name="month.08">
+            <nl><![CDATA[augustus]]></nl>
+        </locale>
+        <locale name="month.09">
+            <nl><![CDATA[september]]></nl>
+        </locale>
+        <locale name="month.10">
+            <nl><![CDATA[oktober]]></nl>
+        </locale>
+        <locale name="month.11">
+            <nl><![CDATA[november]]></nl>
+        </locale>
+        <locale name="month.12">
+            <nl><![CDATA[december]]></nl>
+        </locale>
+        <!-- endregion -->
+
+        <locale name="time.ago">
+            <nl><![CDATA[[amount] [unit] geleden]]></nl>
+        </locale>
+
+        <locale name="exception.error">
+            <nl><![CDATA[Er is een fout opgetreden. De beheerder is op de hoogte gebracht.]]></nl>
+        </locale>
+        <locale name="exception.unknown.error">
+            <nl><![CDATA[Er is een fout opgetreden. Probeer het later opnieuw.]]></nl>
+        </locale>
+        <locale name="exception.network.error">
+            <nl><![CDATA[Er is een verbindingsfout opgetreden. Probeer het later opnieuw.]]></nl>
+        </locale>
+        <locale name="user_id">
+            <nl><![CDATA[Gebruikers-ID]]></nl>
+        </locale>
+        <locale name="user_uuid">
+            <nl><![CDATA[Gebruikers-UUID]]></nl>
+        </locale>
+        <locale name="user_ip_adress">
+            <nl><![CDATA[IP-adres van de gebruiker]]></nl>
+        </locale>
+        <locale name="birthday">
+            <nl><![CDATA[Geboortedatum]]></nl>
+        </locale>
+        <locale name="salutation">
+            <nl><![CDATA[Aanhef]]></nl>
+        </locale>
+        <locale name="address">
+            <nl><![CDATA[Adres]]></nl>
+        </locale>
+        <locale name="company">
+            <nl><![CDATA[Bedrijf]]></nl>
+        </locale>
+        <locale name="street">
+            <nl><![CDATA[Straat]]></nl>
+        </locale>
+        <locale name="street_no">
+            <nl><![CDATA[Straat en huisnummer]]></nl>
+        </locale>
+        <locale name="zip">
+            <nl><![CDATA[Postcode]]></nl>
+        </locale>
+        <locale name="city">
+            <nl><![CDATA[Plaats]]></nl>
+        </locale>
+        <locale name="country">
+            <nl><![CDATA[Land]]></nl>
+        </locale>
+        <locale name="file">
+            <nl><![CDATA[Bestand]]></nl>
+        </locale>
+        <locale name="group">
+            <nl><![CDATA[Groep]]></nl>
+        </locale>
+        <locale name="groups">
+            <nl><![CDATA[Groepen]]></nl>
+        </locale>
+        <locale name="groupname">
+            <nl><![CDATA[Groepsnaam]]></nl>
+        </locale>
+        <locale name="parentGroup">
+            <nl><![CDATA[Bovenliggende groep]]></nl>
+        </locale>
+        <locale name="toolbar">
+            <nl><![CDATA[Werkbalk]]></nl>
+        </locale>
+        <locale name="group_id">
+            <nl><![CDATA[Groeps-ID]]></nl>
+        </locale>
+        <locale name="close">
+            <nl><![CDATA[Sluiten]]></nl>
+        </locale>
+        <locale name="ok">
+            <nl><![CDATA[OK]]></nl>
+        </locale>
+        <locale name="accept">
+            <nl><![CDATA[Overnemen]]></nl>
+        </locale>
+        <locale name="delete">
+            <nl><![CDATA[Verwijderen]]></nl>
+        </locale>
+        <locale name="project">
+            <nl><![CDATA[Project]]></nl>
+        </locale>
+        <locale name="projects">
+            <nl><![CDATA[Projecten]]></nl>
+        </locale>
+        <locale name="type">
+            <nl><![CDATA[Type]]></nl>
+        </locale>
+        <locale name="c_date">
+            <nl><![CDATA[Aangemaakt op]]></nl>
+        </locale>
+        <locale name="c_user">
+            <nl><![CDATA[Aangemaakt door]]></nl>
+        </locale>
+        <locale name="e_date">
+            <nl><![CDATA[Gewijzigd op]]></nl>
+        </locale>
+        <locale name="e_user">
+            <nl><![CDATA[Laatst gewijzigd door]]></nl>
+        </locale>
+        <locale name="site_id">
+            <nl><![CDATA[Pagina-ID]]></nl>
+        </locale>
+        <locale name="manually">
+            <nl><![CDATA[handmatig]]></nl>
+        </locale>
+        <locale name="id_asc">
+            <nl><![CDATA[ID oplopend]]></nl>
+        </locale>
+        <locale name="id_desc">
+            <nl><![CDATA[ID aflopend]]></nl>
+        </locale>
+        <locale name="name_asc">
+            <nl><![CDATA[Naam oplopend]]></nl>
+        </locale>
+        <locale name="name_desc">
+            <nl><![CDATA[Naam aflopend]]></nl>
+        </locale>
+        <locale name="title_asc">
+            <nl><![CDATA[Titel oplopend]]></nl>
+        </locale>
+        <locale name="title_desc">
+            <nl><![CDATA[Titel aflopend]]></nl>
+        </locale>
+        <locale name="c_date_asc">
+            <nl><![CDATA[Aanmaakdatum oplopend]]></nl>
+        </locale>
+        <locale name="c_date_desc">
+            <nl><![CDATA[Aanmaakdatum aflopend]]></nl>
+        </locale>
+        <locale name="e_date_asc">
+            <nl><![CDATA[Wijzigingsdatum oplopend]]></nl>
+        </locale>
+        <locale name="e_date_desc">
+            <nl><![CDATA[Wijzigingsdatum aflopend]]></nl>
+        </locale>
+        <locale name="release_from_asc">
+            <nl><![CDATA[Publicatiedatum oplopend]]></nl>
+        </locale>
+        <locale name="release_from_desc">
+            <nl><![CDATA[Publicatiedatum aflopend]]></nl>
+        </locale>
+        <locale name="priority_asc">
+            <nl><![CDATA[Prioriteit oplopend]]></nl>
+        </locale>
+        <locale name="priority_desc">
+            <nl><![CDATA[Prioriteit aflopend]]></nl>
+        </locale>
+        <locale name="priority">
+            <nl><![CDATA[Prioriteit]]></nl>
+        </locale>
+        <locale name="pause">
+            <nl><![CDATA[Pauzeren]]></nl>
+        </locale>
+        <locale name="Resume">
+            <nl><![CDATA[Hervatten]]></nl>
+        </locale>
+        <locale name="language">
+            <nl><![CDATA[Taal]]></nl>
+        </locale>
+        <locale name="languages">
+            <nl><![CDATA[Talen]]></nl>
+        </locale>
+        <locale name="template">
+            <nl><![CDATA[Sjabloon]]></nl>
+        </locale>
+        <locale name="number">
+            <nl><![CDATA[Nummer]]></nl>
+        </locale>
+        <locale name="tel">
+            <nl><![CDATA[Telefoon]]></nl>
+        </locale>
+        <locale name="phone">
+            <nl><![CDATA[Telefoon]]></nl>
+        </locale>
+        <locale name="fax">
+            <nl><![CDATA[Fax]]></nl>
+        </locale>
+        <locale name="mobile">
+            <nl><![CDATA[Mobiele telefoon]]></nl>
+        </locale>
+        <locale name="profile">
+            <nl><![CDATA[Profiel]]></nl>
+        </locale>
+        <locale name="path">
+            <nl><![CDATA[Pad]]></nl>
+        </locale>
+        <locale name="no.results">
+            <nl><![CDATA[Geen resultaten gevonden]]></nl>
+        </locale>
+        <locale name="copy">
+            <nl><![CDATA[Kopiëren]]></nl>
+        </locale>
+        <locale name="cut">
+            <nl><![CDATA[Knippen]]></nl>
+        </locale>
+        <locale name="paste">
+            <nl><![CDATA[Plakken]]></nl>
+        </locale>
+        <locale name="login.check.title">
+            <nl><![CDATA[Aanmelding controleren]]></nl>
+        </locale>
+        <locale name="users.address.state">
+            <nl><![CDATA[Provincie / deelstaat]]></nl>
+        </locale>
+    </groups>
+    <groups name="quiqqer/core" datatype="php">
+
+        <locale name="exception.missing.missing.index.id">
+            <nl><![CDATA[Ongedefinieerde index: id]]></nl>
+        </locale>
+        <locale name="message.translation.file.not.found">
+            <nl><![CDATA[Vertaalbestand voor [file] niet gevonden.]]></nl>
+        </locale>
+        <locale name="exception.timeout">
+            <nl><![CDATA[De aanvraag duurde te lang. Probeer het opnieuw of probeer het later nog eens.]]></nl>
+        </locale>
+        <locale name="exception.crud.child.not.found">
+            <nl><![CDATA[Het item kon niet worden gevonden.]]></nl>
+        </locale>
+    </groups>
+</locales>
+</quiqqer>

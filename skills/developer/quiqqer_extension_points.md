@@ -246,35 +246,95 @@ repository. Update its XML examples and reference pages together. Keep both gene
 `docs/public/schemas/2.x/` synchronized; the documentation build publishes the latter. Do not hand-edit generated XSDs
 or infer a schema from a single example.
 
-## Events
+## PHP Events With PSR-14
 
-Register event listeners in `events.xml`:
+New QUIQQER modules must use PSR-14 for all PHP events they publish or subscribe to. This requirement also applies to
+new PHP event integrations in existing modules. PSR-14 is available from QUIQQER 2.46. Set the Composer minimum for
+`quiqqer/core` to `^2.46` or the later version that first provides the event classes the module uses.
+
+Reuse the event class Core or the owning package already dispatches. For a new event, define a Composer-autoloadable
+class in the publishing package and dispatch an instance at the appropriate point in the operation. Use explicit,
+typed fields and prefer a `final readonly` class for notifications. Keep plaintext passwords, activation codes, and
+other secrets out of event payloads.
+
+### Publish An Event
+
+```php
+<?php
+
+namespace Vendor\Package\Events;
+
+final readonly class ExportCompletedEvent
+{
+    public function __construct(public int $exportId)
+    {
+    }
+}
+```
+
+Publish it from the operation that completes the export.
+
+```php
+\QUI::getEvents()->dispatch(new \Vendor\Package\Events\ExportCompletedEvent($exportId));
+```
+
+### Register A Listener
+
+Declare package listeners in `events.xml`. Set `listen` to the fully qualified event class or interface and `fire` to
+an autoloadable public static PHP method with one typed event parameter.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <quiqqer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="https://www.quiqqer.com/docs/schemas/2.x/events.xsd">
     <events>
-        <event on="onPackageSetup" fire="\Vendor\Package\EventHandler::onPackageSetup"/>
+        <event listen="Vendor\Package\Events\ExportCompletedEvent"
+               fire="\Vendor\Package\Events\ExportListener::onExportCompleted"/>
     </events>
 </quiqqer>
 ```
 
-Listener rules:
-
-- Use the `on...` event name form in XML.
-- Match the listener method signature to the event parameters.
-- Guard setup listeners against unrelated packages:
-
 ```php
-if ($Package->getName() !== 'vendor/package') {
-    return;
+<?php
+
+namespace Vendor\Package\Events;
+
+use QUI\System\Log;
+
+final class ExportListener
+{
+    public static function onExportCompleted(ExportCompletedEvent $Event): void
+    {
+        Log::addInfo('Export completed', [
+            'exportId' => $Event->exportId
+        ]);
+    }
 }
 ```
 
-- Use `priority` only when listener order matters.
-- Keep request-level listeners small and predictable.
-- Catch expected exceptions only when the event should not abort the workflow.
+Run `./console setup` in the development installation to import the declaration. For runtime registration, call
+`addListener()` before dispatch. Choose one registration path per listener.
+
+```php
+\QUI::getEvents()->addListener(
+    \Vendor\Package\Events\ExportCompletedEvent::class,
+    \Vendor\Package\Events\ExportListener::onExportCompleted(...)
+);
+```
+
+Core matches listeners by class, parent class, or interface. It runs them synchronously in ascending priority order,
+then in registration order for equal priorities. The default priority is `10` in XML and `0` for `addListener()`.
+`dispatch()` returns the original event, ignores listener return values, and propagates listener exceptions. For an
+event designed to collect changes, expose explicit methods on the event and read the resulting state after dispatch.
+For `PackageSetupEvent`, limit package-specific work to the intended package.
+
+### Existing Legacy Hooks
+
+Use `fireEvent()`, `addEvent()`, and `<event on="…">` only to maintain existing string-based event contracts. If a new
+integration needs a hook that exists only as a string, add a typed counterpart in the package that publishes it or
+identify that counterpart as a dependency when the publishing package is outside the task scope. During an emitter
+migration, dispatch the typed event after the existing hook and preserve the original hook's behavior. When replacing
+a listener, subscribe its behavior once so emitters that publish both events do not run it twice.
 
 ## Console Tools
 

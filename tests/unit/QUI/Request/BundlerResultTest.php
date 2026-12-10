@@ -6,6 +6,7 @@ namespace QUITests\QUI\Request;
 
 use PHPUnit\Framework\TestCase;
 use QUI;
+use QUI\Events\Ajax\AjaxResultEvent;
 use QUI\Request\Bundler;
 
 final class BundlerResultTest extends TestCase
@@ -30,6 +31,16 @@ final class BundlerResultTest extends TestCase
                 return [];
             }
         );
+        $Events->expects(self::once())->method('dispatch')->willReturnCallback(
+            static function (AjaxResultEvent $Event): AjaxResultEvent {
+                $result = $Event->getResult();
+                self::assertSame('new-session-token', $result['Jwt']);
+                $result['typed'] = true;
+                $Event->setResult($result);
+
+                return $Event;
+            }
+        );
         QUI::$Events = $Events;
         $_REQUEST = [
             'quiqqerBundle' => [
@@ -43,6 +54,7 @@ final class BundlerResultTest extends TestCase
             self::assertSame('new-session-token', $response['Jwt']);
             self::assertSame(['result' => true], $response['first']);
             self::assertSame(['result' => true], $response['second']);
+            self::assertTrue($response['typed']);
         } finally {
             QUI::$Events = $PreviousEvents;
             $_REQUEST = $previousRequest;
