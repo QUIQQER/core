@@ -57,6 +57,71 @@ class ProjectMediaDbalTest extends ProjectIntegrationTestCase
         $this->assertSame([], $Root->getImages(['where' => ['file' => 'not-existing.png']]));
     }
 
+    public function testImageFolderOrderIsAppliedBeforePaginationAndOnlyWhenRequested(): void
+    {
+        $Root = self::getTestProject()->getMedia()->firstChild();
+        $source = sys_get_temp_dir() . '/image-order-' . bin2hex(random_bytes(6)) . '.png';
+        $Image = imagecreatetruecolor(2, 2);
+        self::assertNotFalse($Image);
+        imagepng($Image, $source);
+
+        try {
+            ProjectTestHelper::runAsSystemUser(static function () use ($Root, $source): void {
+                $Folder = $Root->createFolder('order-' . bin2hex(random_bytes(6)));
+                $ids = [];
+
+                $priorities = ['d' => 2, 'b' => 0, 'c' => 3, 'a' => 2, 'e' => 1, 'inactive' => 4];
+                foreach ($priorities as $name => $priority) {
+                    $File = $Folder->uploadFile($source);
+                    $File->rename('image-' . $name);
+                    $File->setAttribute('priority', $priority);
+                    $File->save();
+
+                    if ($name !== 'inactive') {
+                        $File->activate();
+                        $ids[$name] = $File->getId();
+                    }
+                }
+
+                $imageIds = static fn(array $images): array => array_map(
+                    static fn($Image): int => $Image->getId(),
+                    $images
+                );
+                $options = ['order' => 'mediaFolder'];
+
+                $orders = [
+                    'priority DESC' => [$ids['c'], $ids['d'], $ids['a'], $ids['e'], $ids['b']],
+                    'priority ASC' => [$ids['b'], $ids['e'], $ids['d'], $ids['a'], $ids['c']],
+                    'id DESC' => array_reverse(array_values($ids)),
+                    'id ASC' => array_values($ids),
+                    'name DESC' => [$ids['e'], $ids['d'], $ids['c'], $ids['b'], $ids['a']],
+                    '' => [$ids['a'], $ids['b'], $ids['c'], $ids['d'], $ids['e']]
+                ];
+
+                foreach ($orders as $order => $expected) {
+                    $Folder->setAttribute('order', $order);
+                    self::assertSame($expected, $imageIds($Folder->getImages($options)), $order);
+                    $pages = [];
+
+                    foreach ([0, 2, 4] as $offset) {
+                        $page = $Folder->getImages($options + ['limit' => $offset . ',2']);
+                        array_push($pages, ...$imageIds($page));
+                    }
+
+                    self::assertSame($expected, $pages, $order);
+                }
+
+                // Preserve both the product image lookup and legacy PHP priority sorting.
+                $Folder->setAttribute('order', 'priority DESC');
+                $productImages = $Folder->getImages(['order' => 'priority ASC', 'limit' => 1]);
+                self::assertSame([$ids['b']], $imageIds($productImages));
+                self::assertSame($ids['e'], $Folder->getImages()[0]->getId());
+            });
+        } finally {
+            unlink($source);
+        }
+    }
+
     public function testMediaFolderCanBeRenamedCopiedAndFoundByNameAndPath(): void
     {
         $Project = self::getTestProject();

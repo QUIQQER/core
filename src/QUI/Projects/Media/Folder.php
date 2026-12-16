@@ -702,37 +702,7 @@ class Folder extends Item implements QUI\Interfaces\Projects\Media\File
     {
         $table = $this->Media->getTable();
         $tableRel = $this->Media->getTable("relations");
-        $order = "name";
-
-        if ($this->getAttribute("order")) {
-            $order = $this->getAttribute("order");
-        }
-
-        if (isset($params["order"])) {
-            $order = $params["order"];
-        }
-
-        switch ($order) {
-            case "priority":
-            case "priority ASC":
-            case "priority DESC":
-            case "c_date":
-            case "c_date ASC":
-            case "c_date DESC":
-            case "name":
-            case "name ASC":
-            case "name DESC":
-            case "title":
-            case "title ASC":
-            case "title DESC":
-            case "id":
-            case "id ASC":
-            case "id DESC":
-                break;
-
-            default:
-                $order = "name";
-        }
+        $order = $this->getChildrenOrder($params);
 
         $Connection = QUI::getDataBaseConnection();
         $Platform = $Connection->getDatabasePlatform();
@@ -792,6 +762,44 @@ class Folder extends Item implements QUI\Interfaces\Projects\Media\File
         }
 
         return $result;
+    }
+
+    /** @param array<string, mixed> $params */
+    private function getChildrenOrder(array $params): string
+    {
+        $order = "name";
+
+        if ($this->getAttribute("order")) {
+            $order = $this->getAttribute("order");
+        }
+
+        if (isset($params["order"])) {
+            $order = $params["order"];
+        }
+
+        switch ($order) {
+            case "priority":
+            case "priority ASC":
+            case "priority DESC":
+            case "c_date":
+            case "c_date ASC":
+            case "c_date DESC":
+            case "name":
+            case "name ASC":
+            case "name DESC":
+            case "title":
+            case "title ASC":
+            case "title DESC":
+            case "id":
+            case "id ASC":
+            case "id DESC":
+                break;
+
+            default:
+                $order = "name";
+        }
+
+        return $order;
     }
 
     /**
@@ -976,7 +984,8 @@ class Folder extends Item implements QUI\Interfaces\Projects\Media\File
     }
 
     /**
-     * Return the images from the folder
+     * Return the images from the folder. Pass 'mediaFolder' as order to
+     * apply the saved media folder order before limiting results.
      *
      * @param array<string, mixed> $params
      *
@@ -1066,6 +1075,8 @@ class Folder extends Item implements QUI\Interfaces\Projects\Media\File
             $order = $params["order"];
         }
 
+        $useFolderOrder = $type === 'image' && ($params['order'] ?? null) === 'mediaFolder';
+
         switch ($order) {
             case "title":
             case "title DESC":
@@ -1087,6 +1098,10 @@ class Folder extends Item implements QUI\Interfaces\Projects\Media\File
                 //  priority, title
                 break;
 
+            case "mediaFolder":
+                $order = $useFolderOrder ? $this->getChildrenOrder([]) : "title ASC";
+                break;
+
             default:
                 $order = "title ASC"; // title aufsteigend
                 break;
@@ -1099,6 +1114,10 @@ class Folder extends Item implements QUI\Interfaces\Projects\Media\File
         $QueryBuilder
             ->select("media." . $Platform->quoteSingleIdentifier("id"))
             ->orderBy("media." . $Platform->quoteSingleIdentifier($orderField), $orderDirection);
+
+        if ($useFolderOrder && $orderField !== 'id') {
+            $QueryBuilder->addOrderBy("media." . $Platform->quoteSingleIdentifier("id"), "ASC");
+        }
 
         try {
             $fetch = $QueryBuilder->executeQuery()->fetchAllAssociative();
@@ -1116,6 +1135,10 @@ class Folder extends Item implements QUI\Interfaces\Projects\Media\File
             } catch (QUI\Exception $Exception) {
                 QUI\System\Log::addDebug($Exception->getMessage());
             }
+        }
+
+        if ($useFolderOrder) {
+            return $result;
         }
 
         switch ($order) {
