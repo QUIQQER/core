@@ -8,6 +8,7 @@
  *
  *
  * @fires onClick
+ * @fires onFilterSelectionChange [Grid] - once when a local filter removes selected rows
  * @fires onDblClick
  * @fires onDblClickBegin [event, this]
  * @fires onContextMenu
@@ -958,7 +959,7 @@ define('controls/grid/Grid', [
                 if (evt.control || evt.meta) {
                     for (i = 0; i < selectedNum; i++) {
                         if (row == t.selected[i]) {
-                            t.elements[row].removeClass('selected');
+                            li.classList.remove('selected');
                             t.selected.splice(i, 1);
 
                             dontselect = true;
@@ -967,24 +968,19 @@ define('controls/grid/Grid', [
                 }
 
                 if (evt.shift && t.getAttribute('multipleSelection')) {
-                    let si = 0;
+                    // Range boundaries use display positions, selection stores data indices.
+                    const rows = Array.from(t.elements);
+                    const anchor = t.selected[t.selected.length - 1];
+                    const start = Math.max(0, rows.findIndex(el => Number(el.dataset.row) === anchor));
+                    const end = rows.indexOf(li);
 
-                    if (t.selected.length > 0) {
-                        si = t.selected[selectedNum - 1];
-                    }
-
-                    let endindex = row;
-                    let startindex = Math.min(si, endindex);
-
-                    endindex = Math.max(si, endindex);
-
-                    for (i = startindex; i <= endindex; i++) {
-                        if (t.elements[i].hasClass('hide')) {
+                    for (i = Math.min(start, end); i <= Math.max(start, end); i++) {
+                        if (t.isHidden(i)) {
                             continue;
                         }
 
                         t.elements[i].addClass('selected');
-                        t.selected.push(Number(i));
+                        t.selected.push(Number(t.elements[i].dataset.row));
                     }
                 }
 
@@ -2994,7 +2990,7 @@ define('controls/grid/Grid', [
                 if (this.getAttribute('filterInput')) {
                     if ((o = pDiv2.getElement('input.cfilter'))) {
                         pDiv2.getElement('input.cfilter').addEvents({
-                            keyup: this.filerData.bind(this), // goto 1 & refresh
+                            input: this.filerData.bind(this),
                             mousedown: function () {
                                 this.focus();
                             }
@@ -3284,17 +3280,14 @@ define('controls/grid/Grid', [
                 return;
             }
 
-            let i, c, len, clen, data, dat, cml, el, columnModel;
-
-            clen = this.$columnModel.length;
-            len = this.$data.length;
-            data = this.$data;
+            const hiddenRows = new Set();
             key = key.toString().toLowerCase();
 
-            columnModel = this.$columnModel;
-
-            for (i = 0; i < len; i++) {
-                el = this.elements[i];
+            for (let i = 0; i < this.elements.length; i++) {
+                const el = this.elements[i];
+                // Local sorting changes the display order, not the underlying data indices.
+                const row = Number(el.dataset.row);
+                const dat = this.$data[row];
 
                 if (filterHide) {
                     el.removeClass('erow');
@@ -3302,11 +3295,8 @@ define('controls/grid/Grid', [
 
                 el.addClass(filterHideCls);
 
-                dat = data[i];
-
-                for (c = 0; c < clen; c++) {
-                    cml = columnModel[c];
-
+                for (let c = 0; c < this.$columnModel.length; c++) {
+                    const cml = this.$columnModel[c];
                     if (cml.type === 'checkbox') {
                         continue;
                     }
@@ -3327,14 +3317,24 @@ define('controls/grid/Grid', [
 
                     if (haystack.indexOf(key) > -1) {
                         el.removeClass(filterHideCls);
-                        this.unSelectRow(el);
                         break;
                     }
+                }
+
+                if (el.classList.contains(filterHideCls)) {
+                    el.classList.remove('selected');
+                    hiddenRows.add(row);
                 }
             }
 
             this.altRow();
             this.filtered = true;
+
+            const remaining = this.selected.filter(row => !hiddenRows.has(Number(row)));
+            if (remaining.length !== this.selected.length) {
+                this.selected = remaining;
+                this.fireEvent('filterSelectionChange', [this]);
+            }
         },
 
         // API
