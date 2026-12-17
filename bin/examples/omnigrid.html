@@ -1,0 +1,301 @@
+<!doctype html>
+<meta charset="utf-8">
+<!--
+    Open /packages/quiqqer/core/bin/examples/omnigrid.html over HTTP(S) in a QUIQQER
+    installation, or paste the entire file into a test page's HTML source.
+    Preserve inline scripts and styles. Grid loads Grid.css in both cases.
+-->
+<div class="grid-demo" lang="de">
+    <h1 class="fs-3">OmniGrid im Frontend</h1>
+    <p data-name="intro">Wechsle im Template zwischen Hell und Dunkel und vergleiche die Tabellen mit fiktiven Daten.</p>
+    <div class="grid-demo__settings" data-name="settings" role="group" aria-label="Tabelleneinstellungen">
+        <label hidden data-name="appearance">Darstellung
+            <select data-name="scheme">
+                <option value="light dark">System</option>
+                <option value="light">Hell</option>
+                <option value="dark">Dunkel</option>
+            </select>
+        </label>
+        <label>Design
+            <select data-name="design">
+                <option>simple</option>
+                <option>clean</option>
+            </select>
+        </label>
+        <label>Rahmen
+            <select data-name="border">
+                <option>column</option>
+                <option>row</option>
+                <option>all</option>
+                <option>none</option>
+            </select>
+        </label>
+        <label>Zeilenhöhe
+            <select data-name="density">
+                <option>normal</option>
+                <option>small</option>
+            </select>
+        </label>
+        <label>Zustand
+            <select data-name="state">
+                <option value="ready">Mit Daten</option>
+                <option value="empty">Leer</option>
+                <option value="loading">Lädt</option>
+                <option value="disabled">Deaktiviert</option>
+            </select>
+        </label>
+        <label><input type="checkbox" data-name="stripes" checked> Zeilen abwechseln</label>
+        <label><input type="checkbox" data-name="header" checked> Tabellenkopf</label>
+        <label><input type="checkbox" data-name="multi"> Mehrfachauswahl</label>
+        <label data-name="font-option"><input type="checkbox" data-name="font"> Verdana zum Vergleich</label>
+    </div>
+    <div data-name="playground">
+        <p role="status">Tabellen werden geladen …</p>
+    </div>
+    <p class="fs-sm">Klicke zum Sortieren auf einen Spaltentitel. Ziehe die Spaltengrenzen zum Anpassen der Breite. Der Filter durchsucht die aktuelle Seite.</p>
+    <h2>Designs und Rahmen im Vergleich</h2>
+    <p>Alle acht Beispiele verwenden die Standardschrift des Grids und die normale Zeilenhöhe. Probiere Hover und Auswahl direkt in den Tabellen aus.</p>
+    <div class="grid-demo__compare" data-name="compare"></div>
+</div>
+<script data-no-cache="1">
+(function (root) {
+    'use strict';
+
+    const field = name => root.querySelector('[data-name="' + name + '"]');
+    const standalone = typeof window.whenQuiLoaded !== 'function';
+
+    function showError(error) {
+        field('playground').textContent = 'Grid konnte nicht geladen werden. Bitte in einer QUIQQER-Installation aufrufen.';
+        console.error(error);
+    }
+
+    async function loadStandalone() {
+        const path = location.pathname.match(/^(.*?\/)(?:packages\/quiqqer\/core\/)?bin\/examples\/omnigrid\.html$/);
+        if (!path || !/^https?:$/.test(location.protocol)) {
+            throw new Error('Open the example via its QUIQQER installation URL.');
+        }
+
+        document.title = 'OmniGrid im Frontend';
+        document.documentElement.lang = 'de';
+        document.documentElement.classList.add('grid-demo-page');
+        const viewport = document.createElement('meta');
+        viewport.name = 'viewport';
+        viewport.content = 'width=device-width, initial-scale=1';
+        document.head.append(viewport);
+        field('intro').textContent = 'Vergleiche die Tabellen mit den Standardwerten des Grids ohne Template.';
+        field('appearance').hidden = false;
+        field('font-option').hidden = true;
+
+        const packages = path[1] + 'packages/';
+        window.URL_OPT_DIR = packages;
+        const qui = packages + 'bin/qui/qui';
+        for (const file of ['mootools-core', 'mootools-more', 'moofx', 'requirejs']) {
+            await new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = qui + '/lib/' + file + '.js';
+                script.onload = resolve;
+                script.onerror = reject;
+                document.head.append(script);
+            });
+        }
+
+        require.config({
+            baseUrl: packages + 'quiqqer/core/bin/QUI/',
+            paths: {qui, locale: path[1] + 'var/locale/bin'},
+            map: {'*': {css: 'qui/lib/css', text: 'qui/lib/text'}}
+        });
+        const icons = 'css!' + packages + 'bin/fontawesome/css/';
+        await new Promise((resolve, reject) => {
+            require(['Locale', 'locale/quiqqer/core/de', icons + 'all.css', icons + 'v4-shims.css'], Locale => {
+                Locale.setCurrent('de');
+                resolve();
+            }, reject);
+        });
+    }
+
+    const ready = standalone ? loadStandalone() : window.whenQuiLoaded();
+    ready.then(() => require(['qui/QUI', 'controls/grid/Grid'], init, showError)).catch(showError);
+
+    function init(QUI, Grid) {
+        const designs = ['simple', 'clean'];
+        const borders = ['column', 'row', 'all', 'none'];
+        const names = ['Nora Berg', 'Kian Roth', 'Mia Sommer', 'Luis Kern', 'Lea Stern', 'Theo Bach',
+            'Hanna Wolf', 'Tom Winter', 'Amira Lang', 'Lina Klein', 'David Blum', 'Max Neumann'];
+        // The CMS may encode non-ASCII characters as HTML entities inside scripts.
+        const cities = ['Bonn', 'K\u00f6ln', 'Aachen', 'D\u00fcsseldorf', 'Wuppertal'];
+        const rows = names.map((name, index) => ({
+            id: 1001 + index,
+            name,
+            city: cities[index % cities.length],
+            email: name.toLowerCase().replace(' ', '.') + '@example.org',
+            team: ['Redaktion', 'Vertrieb', 'Service'][index % 3]
+        }));
+
+        function columns() {
+            return [
+                {header: 'ID', dataIndex: 'id', dataType: 'number', width: 76},
+                {header: 'Name', dataIndex: 'name', dataType: 'string', width: 154},
+                {header: 'Ort', dataIndex: 'city', dataType: 'string', width: 136},
+                {header: 'E-Mail', dataIndex: 'email', dataType: 'string', width: 248},
+                {header: 'Bereich', dataIndex: 'team', dataType: 'string', width: 142}
+            ];
+        }
+
+        function fillPage(grid) {
+            const {page, perPage, sortOn, sortBy} = grid.getPaginationData();
+            const data = rows.slice();
+            if (sortOn) {
+                const direction = sortBy === 'ASC' ? 1 : -1;
+                data.sort((a, b) => direction * String(a[sortOn]).localeCompare(String(b[sortOn]), 'de'));
+            }
+            const start = (page - 1) * perPage;
+            grid.setData({page, total: data.length, data: data.slice(start, start + Number(perPage))});
+        }
+
+        function mount(host, options) {
+            const container = document.createElement('div');
+            host.append(container);
+            return new Grid(container, {width: '100%', buttons: false, ...options});
+        }
+
+        function compare(host) {
+            for (const border of borders) {
+                for (const design of designs) {
+                    const section = document.createElement('section');
+                    const heading = document.createElement('h3');
+                    heading.className = 'fs-lg';
+                    heading.textContent = design + ' \u00b7 ' + border;
+                    section.append(heading);
+                    host.append(section);
+                    const grid = mount(section, {
+                        design, border, height: 214, filterInput: false, resizeColumns: false,
+                        columnModel: columns().slice(0, 3)
+                    });
+                    grid.setData({data: rows.slice(0, 3)});
+                }
+            }
+        }
+
+        const host = field('playground');
+        let grid;
+
+        function updateFont() {
+            if (field('font').checked) {
+                host.style.setProperty('--grid-fontFamily', 'Verdana, Geneva, Arial, Helvetica, sans-serif');
+            } else {
+                host.style.removeProperty('--grid-fontFamily');
+            }
+        }
+
+        function render() {
+            if (grid) {
+                grid.destroy();
+                QUI.Controls.destroy(grid);
+            }
+            host.replaceChildren();
+
+            const state = field('state').value;
+            grid = mount(host, {
+                height: 400,
+                design: field('design').value,
+                border: field('border').value,
+                tablesizing: field('density').value,
+                alternaterows: field('stripes').checked,
+                showHeader: field('header').checked,
+                multipleSelection: field('multi').checked,
+                columnModel: columns(),
+                pagination: state !== 'empty',
+                filterInput: state !== 'empty',
+                serverSort: true,
+                perPage: 5,
+                perPageOptions: [5, 10, 20],
+                onrefresh: state === 'empty' ? null : fillPage
+            });
+            if (state === 'empty') {
+                grid.setData({data: []});
+                return;
+            }
+
+            fillPage(grid);
+            if (state === 'loading') {
+                grid.showLoader();
+            } else if (state === 'disabled') {
+                grid.disable();
+            }
+        }
+
+        field('settings').addEventListener('change', event => {
+            if (standalone && event.target === field('scheme')) {
+                document.documentElement.style.colorScheme = event.target.value;
+            } else if (event.target === field('font')) {
+                updateFont();
+            } else {
+                render();
+            }
+        });
+        updateFont();
+        render();
+        compare(field('compare'));
+    }
+})(document.currentScript.previousElementSibling);
+</script>
+
+<style>
+/* Only the demo layout. The grids load their own stylesheet. */
+.grid-demo-page {
+    color-scheme: light dark;
+    font: 100%/1.5 system-ui, sans-serif;
+}
+
+.grid-demo-page body {
+    max-width: 75rem;
+    margin: 2rem auto;
+    padding-inline: 1rem;
+}
+
+.grid-demo-page * {
+    box-sizing: border-box;
+}
+
+.grid-demo-page .grid-demo__settings select {
+    font: inherit;
+    padding: 0.375rem;
+}
+
+.grid-demo__settings,
+.grid-demo__compare {
+    display: grid;
+    gap: var(--qui-spacing-lg, 1.5rem);
+    margin-block: var(--qui-spacing-lg, 1.5rem);
+}
+
+.grid-demo__settings {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    background: var(--qui-colors-surface-subtle, transparent);
+    border-radius: var(--qui-radius-card, 0.75rem);
+    padding: var(--qui-spacing-lg, 1.5rem);
+    font-size: var(--qui-fs-sm, 0.875rem);
+}
+
+.grid-demo__settings select {
+    display: block;
+    margin-top: var(--qui-spacing-xs, 0.25rem);
+    width: 100%;
+}
+
+.grid-demo__settings label {
+    cursor: pointer;
+}
+
+.grid-demo__compare {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(25rem, 45%)), 1fr));
+}
+
+.grid-demo__compare > section {
+    min-width: 0;
+}
+
+.grid-demo__compare > section > h3:first-child {
+    margin-block-start: 0;
+}
+</style>
