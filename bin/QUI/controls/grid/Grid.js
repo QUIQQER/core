@@ -1540,7 +1540,7 @@ define('controls/grid/Grid', [
             let gBlock;
             let container = this.container;
 
-            // white overflow & loader
+            // Replace the previous loading overlay.
             if ((gBlock = container.getElement('.gBlock'))) {
                 gBlock.dispose();
             }
@@ -1551,7 +1551,6 @@ define('controls/grid/Grid', [
                     top: 0,
                     left: 0,
                     zIndex: 999,
-                    background: 'rgba(255, 255, 255, 0.5)',
                     width: '100%',
                     height: '100%'
                 }
@@ -4181,8 +4180,8 @@ define('controls/grid/Grid', [
                                             pos = Target.getPosition(Target.getParent('ul'));
 
                                         return new Element('div', {
+                                            'class': 'grid-dd-preview',
                                             styles: {
-                                                background: 'rgba(0,0,0,0.5)',
                                                 height: size.y,
                                                 top: pos.y,
                                                 width: size.x,

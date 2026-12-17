@@ -1,9 +1,22 @@
-.omnigrid {
-    --_grid-fontFamily: var(--grid-fontFamily, Verdana, Geneva, Arial, Helvetica, sans-serif);
-    --_grid-fontSize: var(--grid-fontSize, 11px);
-    --_grid-fontColor: var(--grid-fontColor, inherit);
+/* Grid dialogs and the drag preview are mounted outside the grid. */
+.omnigrid,
+.omni-drag-drop,
+.grid-settingsWindow,
+.qui-window-popup--exportType {
+    --_grid-surface: var(--qui-colors-surface, light-dark(#fff, #1c2128));
+    --_grid-subtle: var(--qui-colors-surface-subtle, light-dark(#f2f2f2, #252c35));
+    --_grid-text: var(--qui-colors-text, light-dark(#212527, #e5e7eb));
+    --_grid-line: var(--qui-border-color, light-dark(#ddd, #515c6a));
+    --_grid-accent: var(--qui-colors-primary, light-dark(#2f8fc6, #79c5f0));
+    --_grid-on-accent: var(--qui-colors-primary-contrast, var(--qui-colors-primary--accent, light-dark(#fff, #15191f)));
+}
 
-    --_grid-border-color: var(--grid-border-color, rgba(0, 0, 0, 0.05));
+.omnigrid {
+    --_grid-fontFamily: var(--grid-fontFamily, var(--qui-font-family, Verdana, Geneva, Arial, Helvetica, sans-serif));
+    --_grid-fontSize: var(--grid-fontSize, var(--qui-fs-xs, 11px));
+    --_grid-fontColor: var(--grid-fontColor, var(--_grid-text));
+    --_grid-muted: color-mix(in srgb, var(--qui-colors-text-muted, light-dark(#777, #aeb7c2)) 60%, var(--_grid-text));
+    --_grid-border-color: var(--grid-border-color, var(--qui-border-color, light-dark(rgb(0 0 0 / 5%), #515c6a)));
     --_grid-border-width: var(--grid-border-width, 1px);
 
     /* cell */
@@ -12,8 +25,18 @@
     --_grid-cellPaddingTop: var(--grid-cellPaddingTop, 0.75rem);
     --_grid-cellPaddingBottom: var(--grid-cellPaddingBottom, 0.75rem);
 
-    /* body (bDiv) */
-    --_grid-bBg: var(--grid-bBg, #ffffff);
+    /* Header, rows and pagination */
+    --_grid-hBg: var(--grid-hBg, var(--qui-colors-surface-subtle, light-dark(#eee, #252c35)));
+    --_grid-hBgHover: var(--grid-hBgHover, color-mix(in srgb, var(--_grid-text) 8%, transparent));
+    --_grid-hBorderColor: var(--grid-hBorderColor, var(--_grid-line));
+    --_grid-hBorderWidth: var(--grid-hBorderWidth, 0);
+    --_grid-bBg: var(--grid-bBg, var(--_grid-surface));
+    --_grid-hover-bg: var(--grid-hover-bg, color-mix(in srgb, var(--_grid-accent) 11%, var(--_grid-surface)));
+    --_grid-selected-bg: var(--grid-selected-bg, color-mix(in srgb, var(--_grid-accent) 23%, var(--_grid-surface)));
+    --_grid-pBg: var(--grid-pBg, var(--qui-colors-surface-subtle, light-dark(#efefef, #252c35)));
+    --_grid-field-bg: var(--qui-input-backgroundColor, var(--_grid-surface));
+    --_grid-field-color: var(--qui-input-color, var(--_grid-fontColor));
+    --_grid-field-border: var(--qui-input-borderColor, var(--_grid-line));
 
     /**
      Control sizing of the grid table. This value affect top and bottom cell padding.
@@ -22,37 +45,23 @@
     --_grid-sizingMultiplier: var(--grid-sizingMultiplier, 1);
 
     --_grid-dragElmWidth: var(--grid-dragElmWidth, 8px);
-    --_grid-dragElmColor: var(--grid-dragElmColor, #333);
+    --_grid-dragElmColor: var(--grid-dragElmColor, var(--_grid-text));
 
     font-family: var(--_grid-fontFamily);
     font-size: var(--_grid-fontSize);
     position: relative;
-    border: 0 solid #eee;
+    border: 0;
     overflow: hidden;
     color: var(--_grid-fontColor);
     clear: both;
 }
 
-/* template: simple */
 .omnigrid--design-simple {
-    --_grid-oddRow-bg: #f7f7f7;
-
-    /* header (hDiv) */
-    --_grid-hBg: var(--grid-hBg, #eee);
-    --_grid-hBgHover: var(--grid-hBgHover, rgba(0, 0, 0, 0.05));
-    --_grid-hBorderColor: var(--grid-hBorderColor, #ddd);
-    --_grid-hBorderWidth: var(--grid-hBorderWidth, 0);
+    --_grid-oddRow-bg: var(--grid-oddRow-bg, var(--qui-colors-surface-subtle, light-dark(#f7f7f7, #252c35)));
 }
 
-/* template: clean */
 .omnigrid--design-clean {
     --_grid-oddRow-bg: transparent;
-
-    /* header (hDiv) */
-    --_grid-hBg: var(--grid-hBg, #eee);
-    --_grid-hBgHover: var(--grid-hBgHover, rgba(0, 0, 0, 0.05));
-    --_grid-hBorderColor: var(--grid-hBorderColor, #ddd);
-    --_grid-hBorderWidth: var(--grid-hBorderWidth, 0);
 }
 
 /* border: none */
@@ -64,14 +73,6 @@
     --_grid-cellBorderRightColor: var(--grid-cellBorderRightColor, transparent);
     --_grid-cellBorderBottomWidth: var(--grid-cellBorderBottomWidth, 0);
     --_grid-cellBorderBottomColor: var(--grid-cellBorderBottomColor, transparent);
-
-    /* header (hDiv) */
-    --_grid-hBorderColor: var(--grid-hBorderColor, #ddd);
-    --_grid-hBorderWidth: var(--grid-hBorderWidth, 0);
-
-    /* body (bDiv) */
-    --_grid-bCellBottomColor: var(--_grid-bCellBottomColor, #f1f1f1);
-    --_grid-bCellBottom: var(--_grid-bCellBottomColor, #f1f1f1);
 }
 
 /* border: column */
@@ -251,8 +252,8 @@
 }
 
 .omnigrid div.bDiv .td.clickable:hover {
-    background: #2F8FC6;
-    color: #fff;
+    background: var(--_grid-accent);
+    color: var(--_grid-on-accent);
 }
 
 .omnigrid div.bDiv .td img {
@@ -286,16 +287,17 @@
     background-color: var(--_grid-oddRow-bg);
 }
 
-.omnigrid li.selected {
-    background-color: #d9e6f4 !important;
+.omnigrid li.over {
+    background-color: var(--_grid-hover-bg);
 }
 
-.omnigrid li.over {
-    background-color: #eaeff4;
+.omnigrid li.selected {
+    background-color: var(--_grid-selected-bg) !important;
+    box-shadow: inset 3px 0 var(--_grid-accent);
 }
 
 .omnigrid .data-empty {
-    color: #999;
+    color: var(--_grid-muted);
     height: 100%;
     left: 0;
     position: absolute;
@@ -325,9 +327,8 @@
 
 .omnigrid div.bDiv ul li.section {
     display: none;
-    border-right: 1px solid #ddd;
-    border-bottom: 1px solid #eeeeee;
-    border-top: 1px solid #eeeeee;
+    border-right: 1px solid var(--_grid-line);
+    border-block: 1px solid var(--_grid-subtle);
     position: relative;
 }
 
@@ -402,22 +403,22 @@
 
 .omnigrid div.fbutton.fbOver {
     padding: 0;
-    border: 1px solid #E2E8F0;
+    border: 1px solid var(--_grid-line);
 }
 
 .omnigrid div.fbutton.fbOver div {
     padding: 0 2px;
-    border-left: 1px solid #fff;
-    border-top: 1px solid #fff;
-    border-right: 1px solid #eee;
-    border-bottom: 1px solid #eee;
+    border-left: 1px solid var(--_grid-surface);
+    border-top: 1px solid var(--_grid-surface);
+    border-right: 1px solid var(--_grid-subtle);
+    border-bottom: 1px solid var(--_grid-subtle);
 }
 
 .omnigrid div.btnseparator {
     float: left;
     height: 22px;
-    border-left: 1px solid #E2E8F0;
-    border-right: 1px solid #fff;
+    border-left: 1px solid var(--_grid-line);
+    border-right: 1px solid var(--_grid-surface);
     margin: 2px;
 }
 
@@ -460,17 +461,21 @@
 }
 
 .omnigrid div.cDrag .dragElm.dragging {
-    background-image: linear-gradient(90deg, transparent calc(50% - 1px), black calc(50% - 1px), black calc(50% + 1px), transparent calc(50% + 1px));
+    background-image: linear-gradient(90deg, transparent calc(50% - 1px), var(--_grid-dragElmColor) calc(50% - 1px), var(--_grid-dragElmColor) calc(50% + 1px), transparent calc(50% + 1px));
 
 }
 
 /* ************************************** */
 /* ************** Sort ****************** */
 /* ************************************** */
+.omnigrid div.hDiv div.th:hover {
+    background-color: var(--_grid-hBgHover);
+}
+
 .omnigrid div.hDiv div.DESC,
 .omnigrid div.hDiv div.ASC {
     background-color: var(--_grid-hBgHover);
-    position: relative;;
+    position: relative;
 }
 
 .omnigrid div.hDiv div.DESC:after,
@@ -491,7 +496,7 @@
 /* ************** Pagination ************ */
 /* ************************************** */
 .omnigrid .pDiv {
-    background: #EFEFEF;
+    background: var(--_grid-pBg);
     overflow: hidden;
     white-space: nowrap;
     line-height: 1.5;
@@ -517,15 +522,40 @@
 
 .omnigrid .pDiv .pcontrol {
     overflow: visible;
-    color: #777777;
+    color: var(--_grid-muted);
 }
 
 .omnigrid .pDiv .pPageStat {
-    opacity: 0.5;
+    color: var(--_grid-muted);
     overflow: visible;
 }
 
+.omnigrid .pDiv :is(input, select):where(:not(:disabled)),
+.omnigrid :is(input, textarea).inline:where(:not(:disabled)) {
+    background-color: var(--_grid-field-bg);
+    border-color: var(--_grid-field-border);
+    color: var(--_grid-field-color);
+}
+
+.omnigrid .pDiv :is(input, select):hover {
+    color: var(--qui-input-color--hover, var(--_grid-field-color));
+    background-color: var(--qui-input-backgroundColor--hover, var(--_grid-field-bg));
+    border-color: var(--qui-input-borderColor--hover, var(--_grid-muted));
+}
+
+.omnigrid .pDiv :is(input, select):focus {
+    color: var(--qui-input-color--focus, var(--_grid-field-color));
+    background-color: var(--qui-input-backgroundColor--focus, var(--_grid-field-bg));
+    border-color: var(--qui-input-borderColor--focus, var(--_grid-accent));
+}
+
+.omnigrid .pDiv input::placeholder {
+    color: var(--_grid-muted);
+}
+
 .omnigrid .pDiv select {
+    background-position: calc(100% - 0.65em) center;
+    background-size: 1em auto;
     line-height: inherit;
     padding: var(--inputPadding);
     padding-right: 2em;
@@ -553,7 +583,6 @@
     padding: var(--inputPadding);
     line-height: inherit;
     border-radius: 0.5rem;
-    opacity: 0.5;
     aspect-ratio: 1/1;
     display: inline-flex;
     align-items: center;
@@ -562,12 +591,12 @@
     font-size: 1.25em;
     font-weight: inherit;
     background-color: transparent;
-    color: inherit;
+    color: var(--_grid-muted);
 }
 
 .omnigrid .pDiv .pButton:hover {
-    background-color: rgba(0, 0, 0, 0.075);
-    opacity: 1;
+    background-color: var(--_grid-hBgHover);
+    color: var(--_grid-fontColor);
 }
 
 .omnigrid .pDiv .pButton > .fa {
@@ -577,7 +606,7 @@
 
 .omnigrid2 .pDiv .pButton:hover,
 .omnigrid2 .pDiv .pButton.pBtnOver {
-    border: 1px solid #E2E8F0;
+    border: 1px solid var(--_grid-line);
     cursor: pointer;
     padding: var(--inputPadding);
 }
@@ -639,17 +668,18 @@
     content: "\f009";
 }
 
-.omnigrid .pSelectAll {
-    background: url("omnigrid/selAll.png") no-repeat center;
-}
-
-.omnigrid .pUnselectAll {
-    background: url("omnigrid/selNone.png") no-repeat center;
-}
-
-.omnigrid .pSelectAll:after,
-.omnigrid .pUnselectAll:after {
+.omnigrid .pSelectAll::after,
+.omnigrid .pUnselectAll::after {
     content: '';
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask: url("omnigrid/selAll.png") no-repeat center;
+}
+
+.omnigrid .pUnselectAll::after {
+    mask-image: url("omnigrid/selNone.png");
 }
 
 /* ************************************************************************************ */
@@ -665,6 +695,7 @@
 }
 
 .omnigrid .elementloader {
+    color: var(--_grid-fontColor);
     align-items: center;
     display: flex;
     font-size: 3rem;
@@ -694,12 +725,12 @@
 
 /* **** Section Table **** */
 
-.section caption {
+.omnigrid .section caption {
     text-align: center;
     font: bold 16px arial, helvetica, sans-serif;
     background: transparent;
     padding: 6px 4px 8px 0;
-    color: #CC00FF;
+    color: var(--_grid-fontColor);
     text-transform: uppercase;
 }
 
@@ -710,8 +741,9 @@
 .omni-drag-drop {
     min-width: 100px;
     height: 20px;
-    border: 5px solid #ddd;
-    background-color: #fff;
+    border: 5px solid var(--_grid-line);
+    background-color: var(--_grid-surface);
+    color: var(--_grid-text);
     line-height: 20px;
     padding: 0 10px;
 
@@ -726,13 +758,14 @@
 }
 
 .omnigrid .qui-buttons-separator {
-    border-right: 2px solid #CCCFD5;
+    border-right: 2px solid var(--_grid-line);
     float: left;
     height: 30px;
 }
 
+.omnigrid .gBlock,
 .omnigrid .grid-disabled {
-    background: #fff;
+    background: var(--_grid-bBg);
     height: 100%;
     opacity: 0.5;
     position: absolute;
@@ -748,14 +781,14 @@
     position: relative;
     top: 50%;
     transform: translateY(-50%);
-    box-shadow: 0 0 0px 1px #ddd;
+    box-shadow: 0 0 0 1px var(--_grid-line);
 
     display: flex;
     flex-wrap: nowrap;
 }
 
-.qui-switch-button {
-    box-shadow: 0 0 3px 0 #585858;
+.omnigrid .qui-switch-button {
+    box-shadow: 0 0 3px 0 var(--_grid-muted);
 }
 
 .omnigrid .qui-switch-text-on,
@@ -778,9 +811,10 @@
 }
 
 :where(.grid-settingsWindow .resetGrid-container .btn) {
-    background: #dc4139;
-    border-color: #dc4139;
-    color: #fff;
+    --_grid-danger: var(--qui-colors-danger, light-dark(#dc4139, #be3731));
+    background: var(--_grid-danger);
+    border-color: var(--_grid-danger);
+    color: var(--qui-colors-danger-contrast, white);
     border-style: solid;
     border-radius: 0.25em;
     cursor: pointer;
@@ -802,6 +836,12 @@
     margin-top: 0.5rem;
 }
 
+.grid-dd,
+.qui-window-popup--exportType .qui-window-sidebar {
+    color: var(--_grid-text);
+    background-color: var(--_grid-surface);
+}
+
 .grid-dd {
     margin-bottom: 1rem;
     position: relative;
@@ -809,7 +849,7 @@
 }
 
 .grid-dd ul {
-    border-top: 1px solid #dedede;
+    border-top: 1px solid var(--_grid-line);
     margin: 0;
     padding: 0;
     position: relative;
@@ -817,9 +857,9 @@
 }
 
 .grid-dd li {
-    border-bottom: 1px solid #dedede;
-    border-left: 1px solid #dedede;
-    border-right: 1px solid #dedede;
+    border-bottom: 1px solid var(--_grid-line);
+    border-left: 1px solid var(--_grid-line);
+    border-right: 1px solid var(--_grid-line);
     cursor: pointer;
     list-style-type: none;
     line-height: 30px;
@@ -834,11 +874,15 @@
 }
 
 .grid-dd li:hover {
-    background: #ededed;
+    background: var(--_grid-subtle);
+}
+
+.grid-dd-preview {
+    background: var(--grid-sort-preview, light-dark(rgb(0 0 0 / 50%), rgb(255 255 255 / 35%)));
 }
 
 .grid-dd-placeholder {
-    background: #fff;
+    background: var(--_grid-surface);
     cursor: pointer;
     height: 100%;
     left: 0;
@@ -849,8 +893,8 @@
 }
 
 .grid-dd-active .grid-dd-placeholder {
-    background: #2f8fc6;
-    color: #fff;
+    background: var(--_grid-accent);
+    color: var(--_grid-on-accent);
 }
 
 /**********/
@@ -870,7 +914,7 @@
     flex-shrink: 0;
     flex-grow: 0;
     width: max(30%, 250px);
-    background: #f2f2f2;
+    background: var(--_grid-subtle);
     padding: 1rem;
 }
 
@@ -910,9 +954,9 @@ li.nav__item {
     color: inherit;
 }
 
-.nav__link.active {
-    color: inherit;
-    background-color: #fff;
+.qui-window-popup--exportType .nav__link.active {
+    color: var(--_grid-text);
+    background-color: var(--_grid-surface);
 }
 
 .nav__link > .fa {
@@ -943,7 +987,7 @@ li.nav__item {
 
 .export-item {
     border-radius: 0.5rem;
-    background: #f2f2f2;
+    background: var(--_grid-subtle);
     border: none;
     padding: 0.25rem 0.75rem;
     display: flex;
@@ -968,8 +1012,8 @@ li.nav__item {
 :where(.export-button > button) {
     border: none;
     border-radius: 3px;
-    background: #ededed;
-    color: #606060;
+    background: var(--_grid-subtle);
+    color: var(--_grid-text);
     cursor: pointer;
     float: left;
     line-height: 30px;
@@ -981,9 +1025,7 @@ li.nav__item {
     -ms-transition: all 0.2s ease;
     -o-transition: all 0.2s ease;
     transition: all 0.2s ease;
-    box-shadow: 0 0 2px #999;
-    -moz-box-shadow: 0 0 2px #999;
-    -webkit-box-shadow: 0 0 2px #999;
+    box-shadow: 0 0 2px var(--_grid-line);
 }
 
 :where(.export-button > button:disabled) {
@@ -1028,7 +1070,7 @@ li.nav__item {
 
 label.export-fileFormat__item {
     margin-bottom: 0;
-    background: #f8f8f8;
+    background: var(--_grid-subtle);
     padding: 1rem;
     border-radius: 0.75rem;
     display: flex;
@@ -1075,10 +1117,9 @@ label.export-fileFormat__item {
     --_animation-duration: var(--animation-duration, 3s);
     --_animation-timing: var(--animation-timing, linear);
     --_animation-delay: var(--animation-delay, 0.25s);
-    --_flash-color-bg-fallback: 255,255,160;
-    --_flash-color-bg: var(--flash-color-bg, var(--_flash-color-bg-fallback));
-    --_flash-color-text-fallback: 226,226,158;
-    --_flash-color-text: var(--flash-color-text, var(--_flash-color-text-fallback));
+    /* Existing flash overrides contain comma-separated RGB channels. */
+    --_flash-color-bg: light-dark(rgb(var(--flash-color-bg, 255,255,160)), rgb(var(--flash-color-bg, 94,82,24)));
+    --_flash-color-text: light-dark(rgb(var(--flash-color-text, 90,78,10)), rgb(var(--flash-color-text, 255,255,195)));
 
     position: relative;
     overflow: visible !important;
@@ -1108,31 +1149,31 @@ label.export-fileFormat__item {
 
 @keyframes flash-bg {
     0% {
-        background-color: rgba(var(--_flash-color-bg), 0);
-        box-shadow: 0 0 0 0 rgba(var(--_flash-color-bg), 1);
+        background-color: transparent;
+        box-shadow: 0 0 0 0 var(--_flash-color-bg);
     }
 
     5% {
-        background-color: rgba(var(--_flash-color-bg), 1);
-        box-shadow: 0 0 0 2px rgba(var(--_flash-color-bg), 1);
+        background-color: var(--_flash-color-bg);
+        box-shadow: 0 0 0 2px var(--_flash-color-bg);
     }
 
     10% {
-        background-color: rgba(var(--_flash-color-bg), 1);
-        box-shadow: 0 0 0 10px rgba(var(--_flash-color-bg), 1);
+        background-color: var(--_flash-color-bg);
+        box-shadow: 0 0 0 10px var(--_flash-color-bg);
     }
 
     25% {
-        box-shadow: 0 0 0 15px rgba(var(--_flash-color-bg), 0.3);
+        box-shadow: 0 0 0 15px color-mix(in srgb, var(--_flash-color-bg) 30%, transparent);
     }
 
     40% {
-        box-shadow: 0 0 0 20px rgba(var(--_flash-color-bg), 0);
+        box-shadow: 0 0 0 20px transparent;
     }
 
     100% {
-        background-color: rgba(var(--_flash-color-bg), 0);
-        box-shadow: 0 0 0 60px rgba(var(--_flash-color-bg), 0);
+        background-color: transparent;
+        box-shadow: 0 0 0 60px transparent;
     }
 }
 
@@ -1142,6 +1183,6 @@ label.export-fileFormat__item {
     }
 
     5%, 8% {
-        color: rgba(var(--_flash-color-text), 0.5);
+        color: var(--_flash-color-text);
     }
 }
