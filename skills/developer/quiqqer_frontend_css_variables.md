@@ -1,6 +1,6 @@
 ---
 name: quiqqer_frontend_css_variables
-description: Use for CSS and styling decisions in QUIQQER controls, bricks, modules, and templates, including backend and shared backend/frontend controls. Covers styling ownership, readable selectors and variants, cascade, design tokens, centralized fallbacks, and the three-layer pattern for setting-backed properties.
+description: Use for CSS and styling decisions in QUIQQER controls, bricks, modules, and templates, including backend and shared backend/frontend controls. Covers styling ownership, diagnosing visual issues across code and project settings, readable selectors and variants, cascade, design tokens, centralized fallbacks, and the three-layer pattern for setting-backed properties.
 category: developer
 ---
 
@@ -50,6 +50,26 @@ usage context.
 
 Apply this distinction to new work and the requested change; do not turn a focused task into a general
 restyling or migration of existing controls and templates.
+
+## Diagnose Visual Issues In Context
+
+Before attributing a visual issue to a package, trace both the rule that applies a value and the
+source of its inputs.
+
+1. Reproduce the affected state in the browser. Check the active theme, viewport and interaction
+   state. Inspect the computed property and identify the winning declaration and its source.
+2. Follow inheritance, custom properties, fallbacks and calculations back to their inputs. Check
+   component, template or backend styles, including generated CSS, inline styles and project overrides.
+3. Compare the effective settings for the affected project, page or component with the shipped
+   defaults. Resolve references such as palette entries. A template can calculate a value from
+   project-defined inputs even when the winning declaration comes from the template.
+4. If the cause remains unclear, isolate the relevant input in a temporary browser comparison with
+   the default value. Leave stored project settings unchanged.
+
+Report the observed result separately from its cause. Explain which inputs the project supplies and
+whether the code handles them as intended. A supported configuration can expose a code defect even
+when defaults work. If settings or runtime evidence are unavailable, state what remains unverified.
+Avoid compensating for a project-specific choice in shared component CSS.
 
 ## Readable Selectors, Defaults And Variants
 
@@ -314,6 +334,7 @@ a token from the currently installed template alone does not establish cross-tem
 ## Checklist
 
 - [ ] Inferred the supported usage contexts and separated component layout from environment-owned design.
+- [ ] For visual issues, traced the applied rule and its inputs and identified any unverified assumptions.
 - [ ] Inspected actual template/backend components; any custom design has a concrete reason.
 - [ ] Backend-specific appearance stays out of shared frontend assets; referenced classes and tokens are
   available in their intended contexts.
